@@ -1,0 +1,46 @@
+Before implementation, finalize:
+1. Tech Stack:
+   * Backend: FastAPI? Flask? Django? - FastAPI
+   * Database: PostgreSQL version? (Recommend 14+) - PostgreSQL 18.1
+   * Worker Queue: Celery? RQ? Temporal? - Celery
+   * Object Storage: MinIO? S3? Azure Blob? - MinIO
+2. Authentication:
+   * OAuth 2.0 provider? (Auth0, Keycloak, custom) - Auth0
+   * JWT expiration: 24 hours?
+      * Access Token - All Settings Configurable - Defaults given below
+         * 15 minutes
+         * Used on every API call
+         * Short-lived = safer
+   * Refresh token strategy?
+      * Refresh Token - All Settings Configurable - Defaults given below
+         * 24 hours (or 7 days)
+         * Used only to get a new access token
+         * Stored securely (httpOnly cookie or Auth0-managed)
+      * What not to do
+         * Single JWT valid for 24h
+         * Storing JWT in localStorage
+         * No refresh tokens
+         * Rolling your own refresh logic insecurely
+3. Deployment:
+   * Containers: Docker + Docker Compose? Kubernetes? - Docker + Docker Compose
+   * Cloud: AWS? Azure? GCP? On-premise? On-premise - Linux Server - Dev: Windows/Linux Containers
+   * CI/CD: GitHub Actions? GitLab? Jenkins? - GitHub Actions
+4. Monitoring:
+   * Logging: Structured JSON to ELK? CloudWatch? - Structured JSON to ELK
+   * Metrics: Prometheus + Grafana? Datadog? - Prometheus + Grafana
+   * Alerts: PagerDuty? Slack? - Slack alerts
+5. Logging:
+   1. Structlog
+
+
+Lets start building. Start from Basic deployment scripts 
+All external jars or any offline files required should be in third-party folders
+Copied during deployment.
+No after deployment manuals runs/copies etc.
+All modules have their own pytests
+All deployment happens from root with respective components individually deployed.
+Clear Documentation under dfAI-docs folder - C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\dfAI-docs
+Root of the project: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos
+Staging: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\dfAI-staging - used for any temporary copying all the time.
+
+Now we are building the DataForgeAI - DASM module under  C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\

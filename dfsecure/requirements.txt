@@ -1,0 +1,4 @@
+# DFSecure — Extra Dependencies
+# Base image (dasm-base) already provides: FastAPI, SQLAlchemy, Alembic, Celery,
+# Redis, httpx, cryptography, PyJWT, psycopg2, uvicorn, pydantic
+# httpx is used for Oracle Fusion REST API calls (already in dasm-base)

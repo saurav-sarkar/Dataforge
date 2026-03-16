@@ -1,0 +1,21 @@
+Lets start the UI designs. before we start i have defined some documents for us to follow. Then we will have to go into technical details like UI Tech Stack etc. 
+
+
+
+We need to review each of the document and then validate our Tech stack document which is the final document. Then we plan and proceed with next steps in terms of 
+
+
+
+React folder & component architecture aligned to our current workspace
+
+Sprint-wise UI backlog derived
+
+Wireframes
+
+API-UI contract definitions (states ↔ responses)
+
+Check Current API documentation and see the gaps to make api compatible to UI
+
+DB Schema updates
+
+Tool stack updates etc. Not necessarily in the same order 

@@ -1,0 +1,2165 @@
+[
+  {
+    "rule_id": "ADDR-AU-001",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-AU-002",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-CA-001",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-CA-002",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-001",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-002",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-003",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-004",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-005",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-006",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-007",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-G-008",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-IN-001",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-IN-002",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-UK-001",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-US-001",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-US-002",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-US-003",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "ADDR-US-004",
+    "module": "Address Normalization",
+    "module_id": "MOD-01",
+    "prefix": "ADDR",
+    "chapter": 2
+  },
+  {
+    "rule_id": "AP-DATE-001",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-DATE-002",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-DATE-003",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-DUPE-001",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-DUPE-002",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-DUPE-003",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-G-001",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-G-002",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-G-003",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-G-004",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-LINE-001",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-LINE-002",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-LINE-003",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-SUPP-001",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-SUPP-002",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AP-SUPP-003",
+    "module": "AP Invoices",
+    "module_id": "MOD-11",
+    "prefix": "AP",
+    "chapter": 12
+  },
+  {
+    "rule_id": "AR-CUST-001",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-CUST-002",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-CUST-003",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-DATE-001",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-DATE-002",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-DATE-003",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-DUPE-001",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-DUPE-002",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-DUPE-003",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-G-001",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-G-002",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-G-003",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-G-004",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-LINE-001",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-LINE-002",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "AR-LINE-003",
+    "module": "AR Invoices",
+    "module_id": "MOD-10",
+    "prefix": "AR",
+    "chapter": 11
+  },
+  {
+    "rule_id": "ASSET-ACCT-001",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-ACCT-002",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-ACCT-003",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-ATTR-001",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-ATTR-002",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-ATTR-003",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-DUPE-001",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-DUPE-002",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-DUPE-003",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-G-001",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-G-002",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-G-003",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-LINK-001",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-LINK-002",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-LINK-003",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-LOC-001",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-LOC-002",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "ASSET-LOC-003",
+    "module": "Assets",
+    "module_id": "MOD-12",
+    "prefix": "ASSET",
+    "chapter": 13
+  },
+  {
+    "rule_id": "CASH-BANK-001",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-BANK-002",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-BANK-003",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-BS-001",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-BS-002",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-BS-003",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-CONTROL-001",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-CONTROL-002",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-CONTROL-003",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-OBAL-001",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-OBAL-002",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-OBAL-003",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-TXN-001",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-TXN-002",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CASH-TXN-003",
+    "module": "Cash / Bank",
+    "module_id": "MOD-14",
+    "prefix": "CASH",
+    "chapter": 15
+  },
+  {
+    "rule_id": "CUST-COMM-001",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-COMM-002",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-COMM-003",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-DUPE-001",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-DUPE-002",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-001",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-002",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-003",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-004",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-005",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-010",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-011",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-G-012",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-TAX-001",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-TAX-002",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "CUST-TAX-003",
+    "module": "Customer Master",
+    "module_id": "MOD-02",
+    "prefix": "CUST",
+    "chapter": 3
+  },
+  {
+    "rule_id": "EMP-ASG-001",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-ASG-002",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-ASG-003",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-ASG-004",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-CONTACT-001",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-CONTACT-002",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-CONTACT-003",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-DUPE-001",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-DUPE-002",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-G-001",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-G-002",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-G-003",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-G-004",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-ORG-001",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-ORG-002",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "EMP-ORG-003",
+    "module": "Employees",
+    "module_id": "MOD-05",
+    "prefix": "EMP",
+    "chapter": 6
+  },
+  {
+    "rule_id": "GL-AUD-001",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-002",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-003",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-010",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-011",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-012",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-020",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-021",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-022",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-801",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-802",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-803",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-804",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-810",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-811",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-812",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-820",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-821",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-AUD-822",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-001",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-002",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-003",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-010",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-011",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-012",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-020",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-021",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-BAL-022",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-001",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-002",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-003",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-004",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-010",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-011",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-012",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-020",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-021",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-022",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-101",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-102",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-103",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-110",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-111",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-201",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-202",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-203",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-210",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-211",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-COA-212",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-701",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-702",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-703",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-710",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-711",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-712",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-720",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-LDG-721",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-001",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-002",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-003",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-004",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-010",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-011",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-012",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-020",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-021",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-MAP-022",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-RPT-001",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-RPT-002",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-RPT-003",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-RPT-010",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-RPT-011",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "GL-RPT-012",
+    "module": "GL / Chart of Accounts",
+    "module_id": "MOD-15",
+    "prefix": "GL",
+    "chapter": 16
+  },
+  {
+    "rule_id": "INV-COST-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-COST-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-COST-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-DUPE-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-DUPE-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-DUPE-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-G-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-G-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-G-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-LOC-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-LOC-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-LOC-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-LOT-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-LOT-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-LOT-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-QTY-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-QTY-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-QTY-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-RES-001",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-RES-002",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "INV-RES-003",
+    "module": "Inventory",
+    "module_id": "MOD-13",
+    "prefix": "INV",
+    "chapter": 14
+  },
+  {
+    "rule_id": "ITEM-CAT-001",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-CAT-002",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-DUPE-001",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-DUPE-002",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-001",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-002",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-003",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-004",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-010",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-011",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-G-012",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-UOM-001",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-UOM-002",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-UOM-003",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-XOPCO-001",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "ITEM-XOPCO-002",
+    "module": "Item Master",
+    "module_id": "MOD-04",
+    "prefix": "ITEM",
+    "chapter": 5
+  },
+  {
+    "rule_id": "OPP-DUPE-001",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-DUPE-002",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-DUPE-003",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-FIN-001",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-FIN-002",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-FIN-003",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-G-001",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-G-002",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-G-003",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-G-004",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-LINK-001",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-LINK-002",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-LINK-003",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-STAGE-001",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-STAGE-002",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "OPP-STAGE-003",
+    "module": "Opportunities",
+    "module_id": "MOD-07",
+    "prefix": "OPP",
+    "chapter": 8
+  },
+  {
+    "rule_id": "PO-ADDR-001",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-ADDR-002",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-ADDR-003",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-DIST-001",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-DIST-002",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-DIST-003",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-DUPE-001",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-DUPE-002",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-DUPE-003",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-G-001",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-G-002",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-G-003",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-G-004",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-LINE-001",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-LINE-002",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-LINE-003",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PO-LINE-004",
+    "module": "Purchase Orders",
+    "module_id": "MOD-09",
+    "prefix": "PO",
+    "chapter": 10
+  },
+  {
+    "rule_id": "PROJ-DUPE-001",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-DUPE-002",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-FIN-001",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-FIN-002",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-FIN-003",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-G-001",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-G-002",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-G-003",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-G-004",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-STRUCT-001",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-STRUCT-002",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-STRUCT-003",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-XOPCO-001",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "PROJ-XOPCO-002",
+    "module": "Projects",
+    "module_id": "MOD-06",
+    "prefix": "PROJ",
+    "chapter": 7
+  },
+  {
+    "rule_id": "SO-ADDR-001",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-ADDR-002",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-ADDR-003",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-DUPE-001",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-DUPE-002",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-DUPE-003",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-G-001",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-G-002",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-G-003",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-G-004",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-LINE-001",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-LINE-002",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-LINE-003",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-LINE-004",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-STAT-001",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-STAT-002",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SO-STAT-003",
+    "module": "Sales Orders",
+    "module_id": "MOD-08",
+    "prefix": "SO",
+    "chapter": 9
+  },
+  {
+    "rule_id": "SUPP-BANK-001",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-BANK-002",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-BANK-003",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-COMM-001",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-COMM-002",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-COMM-003",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-DUPE-001",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-DUPE-002",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-001",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-002",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-003",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-004",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-005",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-010",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-011",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-G-012",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-TAX-001",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-TAX-002",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  },
+  {
+    "rule_id": "SUPP-TAX-003",
+    "module": "Supplier Master",
+    "module_id": "MOD-03",
+    "prefix": "SUPP",
+    "chapter": 4
+  }
+]

@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: dataforge-dev
+
+resources:
+  - ../../base
+  - ingress.yaml
+images:
+  - name: dataforge-api
+    newTag: dev
+
+  - name: dasm-worker
+    newTag: dev
+
+  - name: dasm-frontend
+    newTag: dev
+
+replicas:
+  - name: dataforge-api
+    count: 1
+
+  - name: dataforge-worker
+    count: 1
+
+  - name: dataforge-frontend
+    count: 1

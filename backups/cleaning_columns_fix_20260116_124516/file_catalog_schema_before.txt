@@ -1,0 +1,119 @@
+         column_name         |        data_type         | is_nullable |  column_default   
+-----------------------------+--------------------------+-------------+-------------------
+ file_id                     | uuid                     | NO          | gen_random_uuid()
+ project_id                  | uuid                     | NO          | 
+ project_code                | character varying        | NO          | 
+ project_name                | character varying        | YES         | 
+ wave_id                     | uuid                     | YES         | 
+ wave_name                   | character varying        | YES         | 
+ wave_sequence               | integer                  | YES         | 
+ operating_company_id        | uuid                     | YES         | 
+ operating_company_code      | character varying        | YES         | 
+ operating_company_name      | character varying        | YES         | 
+ batch_id                    | uuid                     | YES         | 
+ batch_name                  | character varying        | YES         | 
+ dataset_id                  | uuid                     | YES         | 
+ dataset_name                | character varying        | YES         | 
+ entity_type_id              | uuid                     | YES         | 
+ entity_type_name            | character varying        | YES         | 
+ original_filename           | character varying        | NO          | 
+ stored_filename             | character varying        | NO          | 
+ file_path                   | text                     | NO          | 
+ minio_bucket                | character varying        | NO          | 
+ minio_object_key            | text                     | NO          | 
+ minio_object_url            | text                     | YES         | 
+ file_size_bytes             | bigint                   | NO          | 
+ file_size_mb                | numeric                  | YES         | 
+ mime_type                   | character varying        | YES         | 
+ file_extension              | character varying        | YES         | 
+ file_encoding               | character varying        | YES         | 
+ sha256_hash                 | character varying        | NO          | 
+ md5_hash                    | character varying        | YES         | 
+ file_purpose                | character varying        | YES         | 
+ file_category               | character varying        | YES         | 
+ file_type                   | character varying        | YES         | 
+ file_source                 | character varying        | YES         | 
+ file_description            | text                     | YES         | 
+ file_tags                   | jsonb                    | YES         | 
+ record_count                | integer                  | YES         | 
+ column_count                | integer                  | YES         | 
+ has_header                  | boolean                  | YES         | 
+ delimiter                   | character varying        | YES         | 
+ sheet_name                  | character varying        | YES         | 
+ data_profile                | jsonb                    | YES         | 
+ processing_status           | character varying        | NO          | 
+ processing_stage            | character varying        | YES         | 
+ processing_started_at       | timestamp with time zone | YES         | 
+ processing_completed_at     | timestamp with time zone | YES         | 
+ processing_duration_seconds | integer                  | YES         | 
+ processing_error            | text                     | YES         | 
+ processing_logs             | jsonb                    | YES         | 
+ is_validated                | boolean                  | NO          | 
+ validation_status           | character varying        | YES         | 
+ validation_score            | numeric                  | YES         | 
+ validation_timestamp        | timestamp with time zone | YES         | 
+ validated_by                | uuid                     | YES         | 
+ validation_rules_applied    | jsonb                    | YES         | 
+ validation_results          | jsonb                    | YES         | 
+ validation_errors           | jsonb                    | YES         | 
+ validation_warnings         | jsonb                    | YES         | 
+ completeness_score          | numeric                  | YES         | 
+ accuracy_score              | numeric                  | YES         | 
+ consistency_score           | numeric                  | YES         | 
+ duplicate_count             | integer                  | YES         | 
+ null_count                  | integer                  | YES         | 
+ error_record_count          | integer                  | YES         | 
+ uploaded_by                 | uuid                     | NO          | 
+ uploaded_by_username        | character varying        | YES         | 
+ uploaded_by_email           | character varying        | YES         | 
+ upload_timestamp            | timestamp with time zone | NO          | now()
+ upload_ip_address           | character varying        | YES         | 
+ upload_user_agent           | text                     | YES         | 
+ upload_session_id           | character varying        | YES         | 
+ is_confidential             | boolean                  | YES         | 
+ is_pii                      | boolean                  | YES         | 
+ is_encrypted                | boolean                  | YES         | 
+ encryption_algorithm        | character varying        | YES         | 
+ access_level                | character varying        | YES         | 
+ retention_days              | integer                  | YES         | 
+ expiry_date                 | timestamp with time zone | YES         | 
+ parent_file_id              | uuid                     | YES         | 
+ version_number              | integer                  | YES         | 
+ is_latest_version           | boolean                  | YES         | 
+ replaced_by_file_id         | uuid                     | YES         | 
+ source_file_ids             | ARRAY                    | YES         | 
+ lineage_path                | text                     | YES         | 
+ business_owner              | uuid                     | YES         | 
+ business_owner_name         | character varying        | YES         | 
+ technical_owner             | uuid                     | YES         | 
+ technical_owner_name        | character varying        | YES         | 
+ data_steward                | uuid                     | YES         | 
+ data_steward_name           | character varying        | YES         | 
+ target_erp_system_id        | uuid                     | YES         | 
+ target_erp_name             | character varying        | YES         | 
+ target_module               | character varying        | YES         | 
+ target_object               | character varying        | YES         | 
+ load_method                 | character varying        | YES         | 
+ load_template               | character varying        | YES         | 
+ download_count              | integer                  | YES         | 
+ last_downloaded_at          | timestamp with time zone | YES         | 
+ last_downloaded_by          | uuid                     | YES         | 
+ view_count                  | integer                  | YES         | 
+ last_viewed_at              | timestamp with time zone | YES         | 
+ custom_attributes           | jsonb                    | YES         | 
+ metadata                    | jsonb                    | YES         | 
+ created_at                  | timestamp with time zone | NO          | now()
+ created_by                  | uuid                     | NO          | 
+ updated_at                  | timestamp with time zone | YES         | 
+ updated_by                  | uuid                     | YES         | 
+ is_deleted                  | boolean                  | NO          | 
+ deleted_at                  | timestamp with time zone | YES         | 
+ deleted_by                  | uuid                     | YES         | 
+ deletion_reason             | text                     | YES         | 
+ cleaning_execution_id       | uuid                     | YES         | 
+ quality_score               | numeric                  | YES         | 
+ cleaning_status             | character varying        | YES         | 
+ cleaned_at                  | timestamp with time zone | YES         | 
+ error_message               | text                     | YES         | 
+(115 rows)
+

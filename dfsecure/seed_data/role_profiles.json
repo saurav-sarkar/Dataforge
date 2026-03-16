@@ -1,0 +1,157 @@
+[
+  {
+    "name": "AP Clerk",
+    "description": "Accounts Payable data entry — invoice creation, supplier lookup, payment inquiry",
+    "module": "AP",
+    "items": [
+      { "role_code": "ORA_AP_ACCOUNTS_PAYABLE_SPECIALIST", "is_required": true },
+      { "role_code": "ORA_AP_SUPPLIER_MANAGER", "is_required": false }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "AP Business Unit access", "is_required": true }
+    ]
+  },
+  {
+    "name": "AP Manager",
+    "description": "Accounts Payable manager — full AP operations including approvals and payment runs",
+    "module": "AP",
+    "items": [
+      { "role_code": "ORA_AP_ACCOUNTS_PAYABLE_MANAGER", "is_required": true },
+      { "role_code": "ORA_AP_PAYMENTS_ADMINISTRATOR", "is_required": true },
+      { "role_code": "ORA_AP_SUPPLIER_MANAGER", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "AP Business Unit access", "is_required": true }
+    ]
+  },
+  {
+    "name": "AR Manager",
+    "description": "Accounts Receivable manager — billing, receipts, collections, customer management",
+    "module": "AR",
+    "items": [
+      { "role_code": "ORA_AR_RECEIVABLES_MANAGER", "is_required": true },
+      { "role_code": "ORA_AR_BILLING_MANAGER", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "AR Business Unit access", "is_required": true },
+      { "security_context": "Reference Set", "description": "Customer set access", "is_required": false }
+    ]
+  },
+  {
+    "name": "GL Accountant",
+    "description": "General Ledger accountant — journal entry, period close, reconciliation",
+    "module": "GL",
+    "items": [
+      { "role_code": "ORA_GL_GENERAL_ACCOUNTANT", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Ledger", "description": "Primary ledger access", "is_required": true }
+    ]
+  },
+  {
+    "name": "GL Manager",
+    "description": "General Ledger manager — full GL operations including close, revaluation, consolidation",
+    "module": "GL",
+    "items": [
+      { "role_code": "ORA_GL_GENERAL_ACCOUNTING_MANAGER", "is_required": true },
+      { "role_code": "ORA_GL_GENERAL_ACCOUNTANT", "is_required": false }
+    ],
+    "data_access": [
+      { "security_context": "Ledger", "description": "Primary ledger access", "is_required": true }
+    ]
+  },
+  {
+    "name": "Procurement Buyer",
+    "description": "Procurement buyer — purchase orders, requisitions, supplier negotiation",
+    "module": "PO",
+    "items": [
+      { "role_code": "ORA_PO_BUYER", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "Procurement BU access", "is_required": true }
+    ]
+  },
+  {
+    "name": "Procurement Manager",
+    "description": "Procurement manager — full procurement operations and approval authority",
+    "module": "PO",
+    "items": [
+      { "role_code": "ORA_PO_PROCUREMENT_MANAGER", "is_required": true },
+      { "role_code": "ORA_PO_BUYER", "is_required": false }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "Procurement BU access", "is_required": true }
+    ]
+  },
+  {
+    "name": "Inventory Manager",
+    "description": "Inventory management — item master, transactions, cycle counts, shipping/receiving",
+    "module": "INV",
+    "items": [
+      { "role_code": "ORA_INV_INVENTORY_MANAGER", "is_required": true },
+      { "role_code": "ORA_INV_WAREHOUSE_MANAGER", "is_required": false },
+      { "role_code": "ORA_INV_PRODUCT_DATA_STEWARD", "is_required": false }
+    ],
+    "data_access": [
+      { "security_context": "Inventory Organization", "description": "Inventory org access", "is_required": true }
+    ]
+  },
+  {
+    "name": "FA Accountant",
+    "description": "Fixed Assets accountant — asset additions, depreciation, transfers, retirements",
+    "module": "FA",
+    "items": [
+      { "role_code": "ORA_FA_ASSETS_ACCOUNTANT", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "FA Business Unit access", "is_required": true }
+    ]
+  },
+  {
+    "name": "FA Manager",
+    "description": "Fixed Assets manager — full asset operations and period close",
+    "module": "FA",
+    "items": [
+      { "role_code": "ORA_FA_ASSET_ACCOUNTING_MANAGER", "is_required": true },
+      { "role_code": "ORA_FA_ASSETS_ACCOUNTANT", "is_required": false }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "FA Business Unit access", "is_required": true }
+    ]
+  },
+  {
+    "name": "HCM Specialist",
+    "description": "Human Capital Management — employee records, absence, benefits",
+    "module": "HCM",
+    "items": [
+      { "role_code": "ORA_HCM_HUMAN_RESOURCE_SPECIALIST", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Legal Entity", "description": "Legal entity access", "is_required": true }
+    ]
+  },
+  {
+    "name": "Implementation Consultant",
+    "description": "Functional setup and implementation — broad access for configuration",
+    "module": "FUN",
+    "items": [
+      { "role_code": "ORA_FUN_APPLICATION_IMPLEMENTATION_CONSULTANT", "is_required": true },
+      { "role_code": "ORA_FUN_FUNCTIONAL_SETUP_MANAGER", "is_required": false }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "All BU access for setup", "is_required": true },
+      { "security_context": "Ledger", "description": "Ledger access for setup", "is_required": true }
+    ]
+  },
+  {
+    "name": "Cash Manager",
+    "description": "Cash Management — bank accounts, cash positioning, reconciliation",
+    "module": "CE",
+    "items": [
+      { "role_code": "ORA_CE_CASH_MANAGER", "is_required": true }
+    ],
+    "data_access": [
+      { "security_context": "Business Unit", "description": "CE Business Unit access", "is_required": true }
+    ]
+  }
+]

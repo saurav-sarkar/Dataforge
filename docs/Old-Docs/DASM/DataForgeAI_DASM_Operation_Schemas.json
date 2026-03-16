@@ -1,0 +1,67 @@
+{
+  "RENAME_COLUMN": {
+    "input_columns": [
+      "string"
+    ],
+    "output_columns": [
+      "string"
+    ],
+    "parameters": {
+      "display_name": "string"
+    }
+  },
+  "REORDER_COLUMNS": {
+    "parameters": {
+      "order": [
+        "logical_column_key"
+      ]
+    }
+  },
+  "TRIM": {
+    "input_columns": [
+      "string"
+    ]
+  },
+  "SPLIT_COLUMN": {
+    "input_columns": [
+      "string"
+    ],
+    "output_columns": [
+      "string"
+    ],
+    "parameters": {
+      "strategy": "string",
+      "strict": "boolean"
+    }
+  },
+  "MERGE_COLUMNS": {
+    "input_columns": [
+      "string"
+    ],
+    "output_columns": [
+      "string"
+    ],
+    "parameters": {
+      "delimiter": "string"
+    }
+  },
+  "SWAP_VALUES": {
+    "parameters": {
+      "colA": "string",
+      "colB": "string"
+    }
+  },
+  "SHIFT_COLUMNS": {
+    "parameters": {
+      "direction": "LEFT|RIGHT",
+      "steps": "integer"
+    }
+  },
+  "EXTRACT_PATTERN": {
+    "parameters": {
+      "source": "string",
+      "regex": "string",
+      "target": "string"
+    }
+  }
+}

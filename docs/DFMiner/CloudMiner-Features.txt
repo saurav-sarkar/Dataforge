@@ -1,0 +1,72 @@
+Tool: CloudMiner
+
+Work with your Oracle Cloud data instantly and securely. Query, filter, and export from
+one simple desktop app.
+
+All the Functionalities You Need to Query Oracle SaaS Smarter! 
+From advanced security to smart query suggestions, every feature is developed to make your work faster, safer, and more efficient.
+
+Advanced Table-Level Security
+You can give precise access to the right people. Anyone can see only the data meant for them, keeping information safe and well-organized.
+
+Intellisense (Smart Suggestions)
+As you write queries, CloudMiner helps with real-time suggestions, auto-completion, and highlights. This makes writing queries faster, easier, and more accurate.
+
+Multiple Connections
+You can connect to multiple Oracle Cloud instances from one place. Switching between systems is smooth, helping you manage everything efficiently without extra steps. 
+
+Advanced Data Grid
+Large datasets are easy to handle with CloudMiner’s data grid. You can scroll, filter, and analyze information quickly, making your work more productive and efficient. 
+
+Smart Code Completion
+CloudMiner predicts and completes your commands as you type, helping you finish queries faster and with confidence. 
+
+Multiformat Query Results Export
+Your results are ready in the format you choose (Excel, HTML, CSV, JSON, and more) making it simple to use and share data in the way that works best for you. 
+
+Single Sign-On (SSO Login)
+You can log in securely with your regular enterprise ID. Access is always secure. 
+
+Background Execution
+You can keep working while queries run in the background. Results are ready for you when you need them, so your workflow stays smooth and uninterrupted. 
+
+Experience a smarter way to query Oracle SaaS!
+
+Query, Access, Analyze Oracle SaaS Data Easily! 
+Extracting actionable data from Oracle SaaS is critical but not simple. Functional teams face scattered tables, cloud restrictions, and the need for specialized reporting skills, all of which slow down insights.  
+
+CloudMiner closes this gap with a secure, user-friendly IDE built for Oracle SaaS. Without heavy SQL expertise, teams can connect across multiple PODs, run ad-hoc queries, validate results, and export clean data in seconds. It simplifies the work in a way functional analysts and SQL developers expect from an ideal Oracle database query tool.
+
+The result? Ready-to-use data from ERP, HCM, SCM, and other Fusion Cloud modules, delivered faster, simpler, and more reliably.
+
+Query, analyze, and export Oracle Cloud data the smarter way!
+Secured - Data Access
+Reduced - Reporting Overheads
+Simple - and User-friendly
+Faster - Report Development
+
+
+Tool: SQL Connect
+
+Features 
+Run a query, check the results, export with a click. That is all it takes! 
+
+Real-Time Rapid Access
+Unlock instant access to your data with SQL Connect’s Real-Time Rapid Access feature. Connect seamlessly to Oracle ERP/SCM/HCM Pods for swift SQL query execution, data extraction to CSV or Excel, and cloud database browsing—all in real-time. Experience the efficiency of immediate data access without the wait
+
+Advanced Table level Security
+Enhance data governance with SQL Connect’s Advanced Table Level Security, providing precise control over who can access data at the table level. Tailor security policies to user roles and ensure compliance, reinforcing your data’s safety and integrity.
+
+Intellisense
+Boost query efficiency with SQL Connect’s Intellisense, offering real-time SQL command suggestions and auto-completion. This feature not only minimizes errors but also streamlines complex query crafting across Oracle ERP/SCM/HCM Pods. With added syntax and error highlighting, identifying and fixing issues becomes effortless.
+
+Minimap
+Enhance your SQL Connect experience with our Minimap feature, offering a panoramic view of your SQL code to streamline navigation and bolster understanding. This tool simplifies locating and comprehending sections of code, making your work with Oracle ERP/SCM/HCM Pods more efficient and intuitive. Perfect for those seeking a macroscopic perspective for faster, more effective code analysis.
+
+Refined Syntax Handling
+Empower developers with real-time syntax error detection and highlighting before executing queries. SQL Connect’s refined syntax handling ensures that you catch errors early, streamlining the coding process and reducing debugging time. With intuitive error alerts and clear highlights, you can easily identify and correct mistakes, resulting in more efficient and accurate SQL coding. Enhance your development workflow and produce cleaner, error-free code with SQL Connect.
+
+
+Advanced Data Grid
+Experience a significant boost in performance with SQL Connect’s revamped data grid. This feature ensures smoother data handling and in-depth analysis, enabling expedited workflows. The advanced data grid is designed to efficiently manage large datasets, providing quick access and manipulation of your data. Enhance your productivity and streamline your SQL operations with our optimized data grid technology.
+

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "AP Invoice Create / AP Payment Approve",
+    "description": "User who creates invoices should not approve payments — risk of fraudulent vendor payments",
+    "role_code_a": "ORA_AP_ACCOUNTS_PAYABLE_SPECIALIST",
+    "role_code_b": "ORA_AP_PAYMENTS_ADMINISTRATOR",
+    "severity": "CRITICAL",
+    "category": "Financial"
+  },
+  {
+    "name": "AP Supplier Manage / AP Payment Approve",
+    "description": "User who manages suppliers should not approve payments — risk of ghost vendor creation + payment",
+    "role_code_a": "ORA_AP_SUPPLIER_MANAGER",
+    "role_code_b": "ORA_AP_PAYMENTS_ADMINISTRATOR",
+    "severity": "CRITICAL",
+    "category": "Financial"
+  },
+  {
+    "name": "PO Requisitioner / PO Buyer",
+    "description": "User who creates requisitions should not approve/convert to purchase orders — risk of unauthorized procurement",
+    "role_code_a": "ORA_PO_BUYER",
+    "role_code_b": "ORA_PO_PROCUREMENT_MANAGER",
+    "severity": "HIGH",
+    "category": "Procurement"
+  },
+  {
+    "name": "GL Journal Entry / GL Journal Approval",
+    "description": "User who enters journals should not approve them — risk of unauthorized adjustments",
+    "role_code_a": "ORA_GL_GENERAL_ACCOUNTANT",
+    "role_code_b": "ORA_GL_GENERAL_ACCOUNTING_MANAGER",
+    "severity": "HIGH",
+    "category": "Financial"
+  },
+  {
+    "name": "AR Billing / AR Receipts",
+    "description": "User who creates invoices/bills should not process receipts — risk of lapping fraud",
+    "role_code_a": "ORA_AR_BILLING_MANAGER",
+    "role_code_b": "ORA_AR_RECEIVABLES_MANAGER",
+    "severity": "MEDIUM",
+    "category": "Financial"
+  },
+  {
+    "name": "FA Asset Create / FA Asset Retire",
+    "description": "User who adds assets should not retire them — risk of asset misappropriation",
+    "role_code_a": "ORA_FA_ASSETS_ACCOUNTANT",
+    "role_code_b": "ORA_FA_ASSET_ACCOUNTING_MANAGER",
+    "severity": "MEDIUM",
+    "category": "Financial"
+  },
+  {
+    "name": "HCM Employee Manage / AP Payment Approve",
+    "description": "User who manages employee records should not approve payments — risk of payroll fraud via ghost employees",
+    "role_code_a": "ORA_HCM_HUMAN_RESOURCE_SPECIALIST",
+    "role_code_b": "ORA_AP_PAYMENTS_ADMINISTRATOR",
+    "severity": "HIGH",
+    "category": "Cross-Module"
+  },
+  {
+    "name": "HCM Employee Manage / HCM Manager Approve",
+    "description": "User who manages employee data should not have manager approval authority — risk of unauthorized changes",
+    "role_code_a": "ORA_HCM_HUMAN_RESOURCE_SPECIALIST",
+    "role_code_b": "ORA_HCM_HUMAN_RESOURCE_MANAGER",
+    "severity": "MEDIUM",
+    "category": "HCM"
+  },
+  {
+    "name": "INV Inventory Receive / INV Inventory Issue",
+    "description": "User who receives inventory should not issue it — risk of inventory theft",
+    "role_code_a": "ORA_INV_WAREHOUSE_MANAGER",
+    "role_code_b": "ORA_INV_INVENTORY_MANAGER",
+    "severity": "MEDIUM",
+    "category": "Supply Chain"
+  },
+  {
+    "name": "Setup Manager / GL Manager",
+    "description": "User with functional setup authority should not have GL transactional access — risk of setup changes enabling unauthorized transactions",
+    "role_code_a": "ORA_FUN_FUNCTIONAL_SETUP_MANAGER",
+    "role_code_b": "ORA_GL_GENERAL_ACCOUNTING_MANAGER",
+    "severity": "HIGH",
+    "category": "Cross-Module"
+  }
+]

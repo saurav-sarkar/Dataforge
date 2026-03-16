@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DEV Deployment Announcement</title>
+</head>
+
+<body style="font-family:Segoe UI, Arial, sans-serif; background:#ffffff; color:#000000;">
+
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center">
+
+<table width="900" cellpadding="10" cellspacing="0" style="border:1px solid #cccccc;">
+
+<tr style="background:#f2f2f2;">
+<td>
+<b>Deployment Announcement – DataForge AI (DASM)</b><br>
+Environment: <b>DEV</b><br>
+Generated: 02 Jan 2026 17:52
+</td>
+</tr>
+
+<tr>
+<td>
+
+<p>Hello Team,</p>
+
+<p>
+The <b>DataForge AI – DASM</b> application has been successfully deployed in the <b>DEV environment</b>.
+Below are the complete access details and operational information.
+</p>
+
+<h3>Application Access</h3>
+<table width="100%" border="1" cellpadding="6" cellspacing="0">
+<tr><td>Backend API</td><td>http://localhost:8000</td></tr>
+<tr><td>Swagger</td><td>http://localhost:8000/docs</td></tr>
+<tr><td>Flower</td><td>http://localhost:5555</td></tr>
+<tr><td>Grafana</td><td>http://localhost:3000</td></tr>
+<tr><td>MinIO Console</td><td>http://localhost:9001</td></tr>
+</table>
+
+<br>
+
+<h3>Database Credentials</h3>
+<table width="100%" border="1" cellpadding="6" cellspacing="0">
+<tr><td>Platform DB</td><td>postgresql://dataforge:dataforge_secure_password_change_me@postgres:5432/dataforge_platform</td></tr>
+<tr><td>Client DB</td><td>postgresql://dataforge_client:client_secure_password_change_me@postgres-clientdata:5432/dataforge_clientdata</td></tr>
+</table>
+
+<br>
+
+<h3>Docker Services</h3>
+<table width="100%" border="1" cellpadding="6" cellspacing="0">
+<tr style="background:#e6e6e6;">
+<th>Service</th>
+<th>Container</th>
+<th>Image</th>
+<th>Ports</th>
+<th>Healthcheck</th>
+</tr>
+
+    <tr>
+      <td>postgres</td>
+      <td>df-dasm-postgres</td>
+      <td>postgres:17</td>
+      <td>-5432} → 5432</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>postgres-clientdata</td>
+      <td>df-dasm-postgres-clientdata</td>
+      <td>postgres:17</td>
+      <td>-5433} → 5432</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>redis</td>
+      <td>df-dasm-redis</td>
+      <td>redis:7.2-alpine</td>
+      <td>-6379} → 6379</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>minio</td>
+      <td>df-dasm-minio</td>
+      <td>minio/minio:latest</td>
+      <td>-9000} → 9000, -9001} → 9001</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>api</td>
+      <td>df-dasm-api</td>
+      <td>dasm-api:latest</td>
+      <td>-8000} → 8000, -9090} → 9090</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>worker</td>
+      <td>df-dasm-worker</td>
+      <td>dasm-worker:latest</td>
+      <td>—</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>flower</td>
+      <td>df-dasm-flower</td>
+      <td>dasm-worker:latest</td>
+      <td>-5555} → 5555</td>
+      <td>No</td>
+    </tr>
+    
+    <tr>
+      <td>prometheus</td>
+      <td>df-dasm-prometheus</td>
+      <td>prom/prometheus:latest</td>
+      <td>-9091} → 9090</td>
+      <td>No</td>
+    </tr>
+    
+    <tr>
+      <td>grafana</td>
+      <td>df-dasm-grafana</td>
+      <td>grafana/grafana:latest</td>
+      <td>-3000} → 3000</td>
+      <td>No</td>
+    </tr>
+    
+    <tr>
+      <td>elasticsearch</td>
+      <td>df-dasm-elasticsearch</td>
+      <td>docker.elastic.co/elasticsearch/elasticsearch:8.11.0</td>
+      <td>-9200} → 9200</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>logstash</td>
+      <td>df-dasm-logstash</td>
+      <td>docker.elastic.co/logstash/logstash:8.11.0</td>
+      <td>-5000} → 5000/tcp, -5000} → 5000/udp</td>
+      <td>No</td>
+    </tr>
+    
+    <tr>
+      <td>kibana</td>
+      <td>df-dasm-kibana</td>
+      <td>docker.elastic.co/kibana/kibana:8.11.0</td>
+      <td>-5601} → 5601</td>
+      <td>Yes</td>
+    </tr>
+    
+    <tr>
+      <td>nginx</td>
+      <td>df-dasm-nginx</td>
+      <td>dasm-nginx:latest</td>
+      <td>-80} → 80, -443} → 443</td>
+      <td>No</td>
+    </tr>
+    
+</table>
+
+<br>
+
+<h3>Health Check Commands</h3>
+<pre>
+docker ps
+docker inspect --format='{{.Name}} => {{.State.Health.Status}}' $(docker ps -q)
+</pre>
+
+<p>
+This deployment is intended for <b>DEV use only</b>.
+All credentials are DEV defaults.
+</p>
+
+<p>
+Regards,<br>
+<b>Software Configuration Team</b>
+</p>
+
+</td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

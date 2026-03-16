@@ -1,0 +1,525 @@
+(_python-env) PS C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM> .\test-address-validation-complete-workflow.ps1
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 ADDRESS VALIDATION COMPLETE TESTING WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 File: DORSE-Customers.xlsx
+   Size: 21.09 KB
+
+NOTICE:  truncate cascades to table "transformation_results"
+NOTICE:  truncate cascades to table "osm_validation_results"
+TRUNCATE TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1: Authentication
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Logged in successfully
+   User: System Administrator
+   Token expires in: 3600 seconds
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2: Create Project
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Project created successfully
+   Project ID: 0856ed78-acc4-467a-921d-cdd44f5ff6a0
+   Project Code: ADDRVAL_20260120_164624
+   Project Name: Address Validation Testing
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3: Upload File
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Uploading file...
+❌ FILE UPLOAD FAILED!
+   Error: Response status code does not indicate success: 500 (Internal Server Error).
+(_python-env) PS C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM> docker logs df-dasm-api
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 DataForge AI - API Container Starting...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ℹ️  Container: API Service
+ℹ️  Date: 2026-01-20 11:15:33 UTC
+ℹ️  Environment: development
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Waiting for PostgreSQL Platform DB...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Platform DB is ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Waiting for PostgreSQL Client Data DB...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Client Data DB is ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔄 Running Database Migrations (Platform DB)...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ℹ️  Migration directory found
+ℹ️  Found 15 migration scripts
+ℹ️  Executing: alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20260102_0000_enum_types_v1, DataForge AI - ENUM Type Definitions
+================================================================================
+🚀 DataForge AI - Creating ENUM Types
+================================================================================
+🔧 Fixing alembic_version table...
+✅ alembic_version.version_num increased to VARCHAR(255)
+--------------------------------------------------------------------------------
+✅ All ENUM types created successfully
+   Total ENUMs: 19
+================================================================================
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0000_enum_types_v1 -> 20260102_0001_core_platform_v1, DataForge AI - Core Platform and Configuration
+================================================================================
+🚀 DataForge AI - Core Platform and Configuration
+================================================================================
+✅ Core Platform and Configuration created successfully
+   Tables: 6
+   ENUMs: 0
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0001_core_platform_v1 -> 20260102_0002_data_management_v1, DataForge AI - Data Management and Versioning
+================================================================================
+🚀 DataForge AI - Data Management and Versioning
+================================================================================
+✅ Data Management and Versioning created successfully
+   Tables: 11
+   ENUMs: 0
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0002_data_management_v1 -> 20260102_0003_rules_governance_v1, DataForge AI - Rules Engine and Governance
+================================================================================
+🚀 DataForge AI - Rules Engine and Governance
+================================================================================
+✅ Rules Engine and Governance created successfully
+   Tables: 17
+   ENUMs: 0
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0003_rules_governance_v1 -> 20260102_0004_oracle_integration_v1, DataForge AI - Oracle Fusion Integration
+================================================================================
+🚀 DataForge AI - Oracle Fusion Integration
+================================================================================
+✅ Oracle Fusion Integration created successfully
+   Tables: 12
+   ENUMs: 0
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0004_oracle_integration_v1 -> 20260102_0005_workflow_reporting_v1, DataForge AI - Workflow and Reporting
+================================================================================
+🚀 DataForge AI - Workflow and Reporting
+================================================================================
+✅ Workflow and Reporting created successfully
+   Tables: 13
+   ENUMs: 0
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0005_workflow_reporting_v1 -> 20260102_0006_add_foreign_keys, DataForge AI - Foreign Key Constraints (CORRECTED)
+================================================================================
+🚀 DataForge AI - Adding Foreign Key Constraints (Corrected)
+================================================================================
+
+📌 Core Platform FKs...
+📌 Data Management FKs...
+📌 Rules & Governance FKs...
+📌 Oracle Integration FKs...
+📌 Workflow & Reporting FKs...
+
+✅ All foreign key constraints added successfully
+   Total constraints: 110
+================================================================================
+INFO  [alembic.runtime.migration] Running upgrade 20260102_0006_add_foreign_keys -> 20260105_0008_add_file_attribution, Alembic migration: Add file attribution columns
+Revision ID: 20260105_0008_add_file_attribution
+Revises: 20260102_0006_add_foreign_keys
+Create Date: 2026-01-05
+✅ Added file attribution columns and indexes
+INFO  [alembic.runtime.migration] Running upgrade 20260105_0008_add_file_attribution -> 20260107_0009_create_files_catalog, Create comprehensive file_catalog table (avoiding conflict with existing files table)
+✅ Created comprehensive file_catalog table with 100+ attributes
+INFO  [alembic.runtime.migration] Running upgrade 20260107_0009_create_files_catalog -> 20260112_0010_add_file_cleaning_metadata, Add file cleaning metadata columns
+✓ Added column: cleaning_execution_id
+✓ Added foreign key: fk_file_catalog_cleaning_execution
+✓ Added column: quality_score
+✓ Added column: cleaning_status
+✓ Added column: cleaning_started_at
+✓ Added column: cleaning_completed_at
+✓ Added column: cleaning_duration_seconds
+✓ Added column: cleaning_records_processed
+✓ Added column: cleaning_records_modified
+✓ Added column: cleaning_error_message
+✓ Created index: ix_file_catalog_cleaning_status
+✓ Created index: ix_file_catalog_quality_score
+✓ Created index: ix_file_catalog_cleaning_started_at
+✓ Created index: ix_file_catalog_cleaning_completed_at
+✓ Added file cleaning metadata columns to file_catalog
+INFO  [alembic.runtime.migration] Running upgrade 20260112_0010_add_file_cleaning_metadata -> 20260113_0011_add_user_roles_audit_columns, Add missing audit columns to user_roles table
+INFO  [alembic.runtime.migration] Running upgrade 20260113_0011_add_user_roles_audit_columns -> 20260118_0012_add_transformation_tracking, Add transformation tracking to file_catalog
+INFO  [alembic.runtime.migration] Running upgrade 20260118_0012_add_transformation_tracking -> 20260118_0013_add_osm_validation_tracking, Add OSM validation tracking to file_catalog
+INFO  [alembic.runtime.migration] Running upgrade 20260118_0013_add_osm_validation_tracking -> 20260118_0014_create_transformation_results, Create transformation_results table with per-rule timing tracking
+INFO  [alembic.runtime.migration] Running upgrade 20260118_0014_create_transformation_results -> 20260118_0015_create_osm_validation_results, Create osm_validation_results table with per-address timing tracking
+✅ Migrations completed successfully!
+ℹ️  Current schema version: 20260118_0015_create_osm_validation_results (head)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🌱 Executing Seed Data (Platform DB)...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ℹ️  Seed data directory found: /app/migrations/seed_data
+ℹ️  Loading: 01-seed-platformdb-erp-systems.sql
+✅ 01-seed-platformdb-erp-systems.sql loaded
+ℹ️  Loading: 02-seed-platformdb-raci-roles.sql
+✅ 02-seed-platformdb-raci-roles.sql loaded
+ℹ️  Loading: 03-seed-platformdb-admin-user.sql
+✅ 03-seed-platformdb-admin-user.sql loaded
+ℹ️  Loading: 04-seed-platformdb-default-project.sql
+✅ 04-seed-platformdb-default-project.sql loaded
+ℹ️  Loading: 05-seed-platformdb-data_cleaning_rules.sql
+✅ 05-seed-platformdb-data_cleaning_rules.sql loaded
+✅ Platform DB seed data complete!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🌱 Executing Seed Data (Client Data DB)...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ℹ️  Loading Client Data DB metadata tables...
+✅ Client Data DB metadata tables created!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 Database Verification...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ℹ️  Platform DB tables: 63
+✅ Table exists: users
+✅ Table exists: roles
+✅ Table exists: projects
+✅ Table exists: waves
+✅ Table exists: erp_systems
+✅ Table exists: entity_types
+✅ Admin user exists with 16 roles
+ℹ️  Client Data DB metadata tables: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Database Initialization Complete!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📊 DEPLOYMENT SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ Platform DB: Connected & Migrated
+  ✅ Client Data DB: Connected & Initialized
+  ✅ Migrations: Applied (15 scripts)
+  ✅ Platform DB Tables: 63
+  ✅ Client Data DB Tables: 0
+  ✅ Admin User: Ready
+  ✅ Seed Data: Loaded
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🔐 DEFAULT CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  👤 Username: Admin
+  🔑 Password: Admin
+  📧 Email: admin@dataforge.local
+
+  ⚠️  CHANGE PASSWORD IMMEDIATELY IN PRODUCTION!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Starting FastAPI Application...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ℹ️  Command: uvicorn main:app --host 0.0.0.0 --port 8000
+ℹ️  Development mode: Auto-reload enabled
+INFO:     Will watch for changes in these directories: ['/app']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [1] using WatchFiles
+/usr/local/lib/python3.12/site-packages/pydantic/_internal/_config.py:341: UserWarning: Valid config keys have changed in V2:
+* 'schema_extra' has been renamed to 'json_schema_extra'
+  warnings.warn(message, UserWarning)
+{"timestamp": "2026-01-20T11:15:44.251966Z", "level": "INFO", "logger": "services.minio_service", "message": "MinIO service configured: endpoint=minio:9000, bucket=dataforge-files", "module": "minio_service", "function": "__init__", "line": 42, "process_id": 63, "thread_id": 128347056835456, "thread_name": "MainThread", "endpoint": "minio:9000", "bucket": "dataforge-files", "secure": false, "levelno": 20, "taskName": "Task-1"}
+🔧 Celery App Path Setup:
+   Current file: /app/src/workers/celery_app.py
+   Project root: /app
+   celeryconfig should be at: /app/celeryconfig.py
+⚠️  celeryconfig.py not found at /app/celeryconfig.py
+   Using fallback inline configuration...
+✅ Fallback inline configuration loaded successfully
+✅ Oracle Fusion test tasks imported successfully
+✅ Data Cleaning tasks imported successfully
+✅ Address Enrichment tasks imported successfully
+INFO:     Started server process [63]
+INFO:     Waiting for application startup.
+2026-01-20 11:15:48,877 - main - INFO - 🚀 Starting DataForge AI - DASM API
+2026-01-20 11:15:48,877 - main - INFO - Platform DB: postgres:5432/dataforge_platform
+2026-01-20 11:15:48,877 - main - INFO - Client Data DB: postgres-clientdata:5432/dataforge_clientdata
+2026-01-20 11:15:48,901 - main - INFO - ✅ Platform Database connected
+2026-01-20 11:15:48,912 - main - INFO - ✅ Client Data Database connected
+INFO:     Application startup complete.
+2026-01-20 11:15:53,497 - main - INFO - ➡️  GET /health
+2026-01-20 11:15:53,500 - main - INFO - ⬅️  GET /health - Status: 200 - Duration: 0.003s
+INFO:     127.0.0.1:53626 - "GET /health HTTP/1.1" 200 OK
+2026-01-20 11:16:23,560 - main - INFO - ➡️  GET /health
+2026-01-20 11:16:23,565 - main - INFO - ⬅️  GET /health - Status: 200 - Duration: 0.005s
+INFO:     127.0.0.1:53872 - "GET /health HTTP/1.1" 200 OK
+2026-01-20 11:16:24,355 - main - INFO - ➡️  POST /api/v1/users/login
+2026-01-20 11:16:24,778 - main - INFO - ⬅️  POST /api/v1/users/login - Status: 200 - Duration: 0.423s
+INFO:     172.30.0.1:52356 - "POST /api/v1/users/login HTTP/1.1" 200 OK
+2026-01-20 11:16:24,802 - main - INFO - ➡️  POST /api/v1/projects/
+2026-01-20 11:16:24,823 - main - INFO - ⬅️  POST /api/v1/projects/ - Status: 201 - Duration: 0.021s
+INFO:     172.30.0.1:52364 - "POST /api/v1/projects/ HTTP/1.1" 201 Created
+2026-01-20 11:16:24,837 - main - INFO - ➡️  POST /api/v1/files/upload
+2026-01-20 11:16:24,839 - python_multipart.multipart - WARNING - Skipping data after last boundary
+{"timestamp": "2026-01-20T11:16:24.844022Z", "level": "INFO", "logger": "api.v1.endpoints.files", "message": "File upload initiated: DORSE-Customers.xlsx by user Admin", "module": "files", "function": "upload_file", "line": 316, "process_id": 63, "thread_id": 128347056835456, "thread_name": "MainThread", "levelno": 20, "taskName": "starlette.middleware.base.BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro"}
+{"timestamp": "2026-01-20T11:16:24.850925Z", "level": "ERROR", "logger": "services.file_catalog_service", "message": "\u274c File upload failed: 'batch_status' is an invalid keyword argument for Batch", "module": "file_catalog_service", "function": "upload_file", "line": 285, "process_id": 63, "thread_id": 128347056835456, "thread_name": "MainThread", "exception": {"type": "TypeError", "message": "'batch_status' is an invalid keyword argument for Batch", "traceback": ["Traceback (most recent call last):\n", "  File \"/app/services/file_catalog_service.py\", line 128, in upload_file\n    batch = await self._get_or_create_batch(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", "  File \"/app/services/file_catalog_service.py\", line 308, in _get_or_create_batch\n    batch = Batch(\n            ^^^^^^\n", "  File \"<string>\", line 4, in __init__\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state.py\", line 571, in _initialize_instance\n    with util.safe_reraise():\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py\", line 146, in __exit__\n    raise exc_value.with_traceback(exc_tb)\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state.py\", line 569, in _initialize_instance\n    manager.original_init(*mixed[1:], **kwargs)\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/decl_base.py\", line 2177, in _declarative_constructor\n    raise TypeError(\n", "TypeError: 'batch_status' is an invalid keyword argument for Batch\n"]}, "levelno": 40, "taskName": "starlette.middleware.base.BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro"}
+{"timestamp": "2026-01-20T11:16:24.853081Z", "level": "ERROR", "logger": "api.v1.endpoints.files", "message": "File upload failed: 'batch_status' is an invalid keyword argument for Batch", "module": "files", "function": "upload_file", "line": 363, "process_id": 63, "thread_id": 128347056835456, "thread_name": "MainThread", "exception": {"type": "TypeError", "message": "'batch_status' is an invalid keyword argument for Batch", "traceback": ["Traceback (most recent call last):\n", "  File \"/app/api/v1/endpoints/files.py\", line 357, in upload_file\n    result = await service.upload_file(file, upload_request, current_user)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", "  File \"/app/services/file_catalog_service.py\", line 128, in upload_file\n    batch = await self._get_or_create_batch(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", "  File \"/app/services/file_catalog_service.py\", line 308, in _get_or_create_batch\n    batch = Batch(\n            ^^^^^^\n", "  File \"<string>\", line 4, in __init__\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state.py\", line 571, in _initialize_instance\n    with util.safe_reraise():\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py\", line 146, in __exit__\n    raise exc_value.with_traceback(exc_tb)\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state.py\", line 569, in _initialize_instance\n    manager.original_init(*mixed[1:], **kwargs)\n", "  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/decl_base.py\", line 2177, in _declarative_constructor\n    raise TypeError(\n", "TypeError: 'batch_status' is an invalid keyword argument for Batch\n"]}, "levelno": 40, "taskName": "starlette.middleware.base.BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro"}
+2026-01-20 11:16:24,854 - main - INFO - ⬅️  POST /api/v1/files/upload - Status: 500 - Duration: 0.017s
+INFO:     172.30.0.1:52366 - "POST /api/v1/files/upload HTTP/1.1" 500 Internal Server Error
+(_python-env) PS C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM> docker logs df-dasm-worker
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 DataForge AI - Celery Worker Starting...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ℹ️  Container: Celery Worker
+ℹ️  Date: 2026-01-20 11:15:33 UTC
+ℹ️  Python: Python 3.12.0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Waiting for Redis...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Redis is ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Waiting for PostgreSQL Platform DB...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Platform DB is ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📂 Verifying Critical Files...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Found: /app/celeryconfig.py
+✅ Found: /app/src/workers/celery_app.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️  Celery Worker Configuration
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Worker Name: dasm-worker-1
+   Concurrency: 4
+   Max Tasks Per Child: 100
+   Task Time Limit: 600s
+   Log Level: INFO
+   🔧 Queues: default,data_cleaning,osm_validation,transformation,profiling,schema_extraction,validation,data_load
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 Testing Celery App Import...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 Celery App Path Setup:
+   Current file: /app/src/workers/celery_app.py
+   Project root: /app
+   celeryconfig should be at: /app/celeryconfig.py
+✅ celeryconfig.py loaded successfully
+✅ Oracle Fusion test tasks imported successfully
+✅ Data Cleaning tasks imported successfully
+✅ Address Enrichment tasks imported successfully
+✅ Celery app imported successfully
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Starting Celery Worker...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 Celery App Path Setup:
+   Current file: /app/src/workers/celery_app.py
+   Project root: /app
+   celeryconfig should be at: /app/celeryconfig.py
+✅ celeryconfig.py loaded successfully
+✅ Oracle Fusion test tasks imported successfully
+✅ Data Cleaning tasks imported successfully
+✅ Address Enrichment tasks imported successfully
+============================================================
+📋 Discovered 20 application tasks:
+   • data_cleaning.batch_clean_files
+   • data_cleaning.clean_dataset
+   • data_cleaning.clean_with_callback
+   • data_cleaning.cleanup_old_files
+   • oracle_fusion.load_tasks.execute_full_load
+   • oracle_fusion.load_tasks.load_batch_records
+   • oracle_fusion.load_tasks.load_single_record
+   • oracle_fusion.schema_tasks.extract_rest_schema
+   • oracle_fusion.schema_tasks.extract_soap_schema
+   • oracle_fusion.schema_tasks.generate_endpoint_template
+   • oracle_fusion.test_celery
+   • oracle_fusion.test_database
+   • oracle_fusion.test_models
+   • oracle_fusion.validation_tasks.test_endpoint_connectivity
+   • oracle_fusion.validation_tasks.validate_endpoint_configuration
+   • oracle_fusion.validation_tasks.validate_payload
+   • src.workers.celery_app.test_task
+   • tasks.address_enrichment.osm_validate
+   • tasks.health_check
+   • tasks.transformation.apply_rules_engine
+============================================================
+
+ -------------- dasm-worker-1@c04b44c3a125 v5.4.0 (opalescent)
+--- ***** -----
+-- ******* ---- Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 2026-01-20 11:15:39
+- *** --- * ---
+- ** ---------- [config]
+- ** ---------- .> app:         dasm_worker:0x78564366f020
+- ** ---------- .> transport:   redis://:**@redis:6379/1
+- ** ---------- .> results:     redis://:**@redis:6379/2
+- *** --- * --- .> concurrency: 4 (prefork)
+-- ******* ---- .> task events: ON
+--- ***** -----
+ -------------- [queues]
+                .> data_cleaning    exchange=default(direct) key=data_cleaning
+                .> data_load        exchange=default(direct) key=data_load
+                .> default          exchange=default(direct) key=default
+                .> osm_validation   exchange=default(direct) key=osm_validation
+                .> profiling        exchange=default(direct) key=profiling
+                .> schema_extraction exchange=default(direct) key=schema_extraction
+                .> transformation   exchange=default(direct) key=transformation
+                .> validation       exchange=default(direct) key=validation
+
+[tasks]
+  . data_cleaning.batch_clean_files
+  . data_cleaning.clean_dataset
+  . data_cleaning.clean_with_callback
+  . data_cleaning.cleanup_old_files
+  . oracle_fusion.load_tasks.execute_full_load
+  . oracle_fusion.load_tasks.load_batch_records
+  . oracle_fusion.load_tasks.load_single_record
+  . oracle_fusion.schema_tasks.extract_rest_schema
+  . oracle_fusion.schema_tasks.extract_soap_schema
+  . oracle_fusion.schema_tasks.generate_endpoint_template
+  . oracle_fusion.test_celery
+  . oracle_fusion.test_database
+  . oracle_fusion.test_models
+  . oracle_fusion.validation_tasks.test_endpoint_connectivity
+  . oracle_fusion.validation_tasks.validate_endpoint_configuration
+  . oracle_fusion.validation_tasks.validate_payload
+  . src.workers.celery_app.test_task
+  . tasks.address_enrichment.osm_validate
+  . tasks.health_check
+  . tasks.transformation.apply_rules_engine
+
+[2026-01-20 11:15:40,372: INFO/MainProcess] Connected to redis://:**@redis:6379/1
+[2026-01-20 11:15:40,388: INFO/MainProcess] mingle: searching for neighbors
+[2026-01-20 11:15:41,409: INFO/MainProcess] mingle: sync with 1 nodes
+[2026-01-20 11:15:41,410: INFO/MainProcess] mingle: sync complete
+[2026-01-20 11:15:41,441: INFO/MainProcess] dasm-worker-1@c04b44c3a125 ready.
+(_python-env) PS C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM> docker logs df-dasm-flower
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 DataForge AI - Celery Worker Starting...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ℹ️  Container: Celery Worker
+ℹ️  Date: 2026-01-20 11:15:33 UTC
+ℹ️  Python: Python 3.12.0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Waiting for Redis...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Redis is ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏳ Waiting for PostgreSQL Platform DB...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Platform DB is ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📂 Verifying Critical Files...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Found: /app/celeryconfig.py
+✅ Found: /app/src/workers/celery_app.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️  Celery Worker Configuration
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Worker Name: dasm-worker-1
+   Concurrency: 4
+   Max Tasks Per Child: 100
+   Task Time Limit: 600s
+   Log Level: INFO
+   🔧 Queues: default,data_cleaning,osm_validation,transformation,profiling,schema_extraction,validation,data_load
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 Testing Celery App Import...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 Celery App Path Setup:
+   Current file: /app/src/workers/celery_app.py
+   Project root: /app
+   celeryconfig should be at: /app/celeryconfig.py
+✅ celeryconfig.py loaded successfully
+✅ Oracle Fusion test tasks imported successfully
+✅ Data Cleaning tasks imported successfully
+✅ Address Enrichment tasks imported successfully
+✅ Celery app imported successfully
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Starting Celery Worker...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 Celery App Path Setup:
+   Current file: /app/src/workers/celery_app.py
+   Project root: /app
+   celeryconfig should be at: /app/celeryconfig.py
+✅ celeryconfig.py loaded successfully
+✅ Oracle Fusion test tasks imported successfully
+✅ Data Cleaning tasks imported successfully
+✅ Address Enrichment tasks imported successfully
+============================================================
+📋 Discovered 20 application tasks:
+   • data_cleaning.batch_clean_files
+   • data_cleaning.clean_dataset
+   • data_cleaning.clean_with_callback
+   • data_cleaning.cleanup_old_files
+   • oracle_fusion.load_tasks.execute_full_load
+   • oracle_fusion.load_tasks.load_batch_records
+   • oracle_fusion.load_tasks.load_single_record
+   • oracle_fusion.schema_tasks.extract_rest_schema
+   • oracle_fusion.schema_tasks.extract_soap_schema
+   • oracle_fusion.schema_tasks.generate_endpoint_template
+   • oracle_fusion.test_celery
+   • oracle_fusion.test_database
+   • oracle_fusion.test_models
+   • oracle_fusion.validation_tasks.test_endpoint_connectivity
+   • oracle_fusion.validation_tasks.validate_endpoint_configuration
+   • oracle_fusion.validation_tasks.validate_payload
+   • src.workers.celery_app.test_task
+   • tasks.address_enrichment.osm_validate
+   • tasks.health_check
+   • tasks.transformation.apply_rules_engine
+============================================================
+
+ -------------- dasm-worker-1@f8452d6c5c30 v5.4.0 (opalescent)
+--- ***** -----
+-- ******* ---- Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 2026-01-20 11:15:38
+- *** --- * ---
+- ** ---------- [config]
+- ** ---------- .> app:         dasm_worker:0x7860059c21b0
+- ** ---------- .> transport:   redis://:**@redis:6379/1
+- ** ---------- .> results:     redis://:**@redis:6379/2
+- *** --- * --- .> concurrency: 4 (prefork)
+-- ******* ---- .> task events: ON
+--- ***** -----
+ -------------- [queues]
+                .> data_cleaning    exchange=default(direct) key=data_cleaning
+                .> data_load        exchange=default(direct) key=data_load
+                .> default          exchange=default(direct) key=default
+                .> osm_validation   exchange=default(direct) key=osm_validation
+                .> profiling        exchange=default(direct) key=profiling
+                .> schema_extraction exchange=default(direct) key=schema_extraction
+                .> transformation   exchange=default(direct) key=transformation
+                .> validation       exchange=default(direct) key=validation
+
+[tasks]
+  . data_cleaning.batch_clean_files
+  . data_cleaning.clean_dataset
+  . data_cleaning.clean_with_callback
+  . data_cleaning.cleanup_old_files
+  . oracle_fusion.load_tasks.execute_full_load
+  . oracle_fusion.load_tasks.load_batch_records
+  . oracle_fusion.load_tasks.load_single_record
+  . oracle_fusion.schema_tasks.extract_rest_schema
+  . oracle_fusion.schema_tasks.extract_soap_schema
+  . oracle_fusion.schema_tasks.generate_endpoint_template
+  . oracle_fusion.test_celery
+  . oracle_fusion.test_database
+  . oracle_fusion.test_models
+  . oracle_fusion.validation_tasks.test_endpoint_connectivity
+  . oracle_fusion.validation_tasks.validate_endpoint_configuration
+  . oracle_fusion.validation_tasks.validate_payload
+  . src.workers.celery_app.test_task
+  . tasks.address_enrichment.osm_validate
+  . tasks.health_check
+  . tasks.transformation.apply_rules_engine
+
+[2026-01-20 11:15:38,840: INFO/MainProcess] Connected to redis://:**@redis:6379/1
+[2026-01-20 11:15:38,844: INFO/MainProcess] mingle: searching for neighbors
+[2026-01-20 11:15:39,862: INFO/MainProcess] mingle: all alone
+[2026-01-20 11:15:39,893: INFO/MainProcess] dasm-worker-1@f8452d6c5c30 ready.
+[2026-01-20 11:15:40,403: INFO/MainProcess] sync with dasm-worker-1@c04b44c3a125

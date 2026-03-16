@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataModel xmlns="http://xmlns.oracle.com/oxp/xmlp" version="2.0"
+           defaultDataSourceRef="ApplicationDB_FSCM">
+  <description>DFMiner SQL Passthrough</description>
+  <dataProperties>
+    <property name="include_parameters" value="true"/>
+    <property name="include_null_Element" value="true"/>
+    <property name="xml_tag_case" value="upper"/>
+  </dataProperties>
+  <dataSets>
+    <dataSet name="DS1" type="complex">
+      <sql dataSourceRef="ApplicationDB_FSCM" nsQuery="true" xmlRowTagName="ROW"
+           bindMultiValueAsCommaSepStr="false">
+        <![CDATA[&p_sql]]>
+      </sql>
+    </dataSet>
+  </dataSets>
+  <parameters>
+    <parameter name="p_sql" dataType="xsd:string" defaultValue="SELECT 1 FROM DUAL">
+      <input label="SQL Query" size="100"/>
+    </parameter>
+    <parameter name="p_max_rows" dataType="xsd:integer" defaultValue="100000">
+      <input label="Max Rows" size="10"/>
+    </parameter>
+  </parameters>
+  <valueSets/>
+  <bursting/>
+</dataModel>

@@ -1,0 +1,14 @@
+
+FUNCTION materialize_transform_set(transform_set_id):
+    load parent_version
+    create new_version (DRAFT)
+    for each operation in transform_set ordered by step_order:
+        for each data_chunk in parent_version rows:
+            apply operation deterministically
+            write to new_version rows
+    apply cell_overrides if any
+    compute profiles and readiness checks
+    if checks pass:
+        mark new_version READY
+    log audit trail
+    return new_version_id

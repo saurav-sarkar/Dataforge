@@ -1,0 +1,37 @@
+1. Create Project
+   ↓
+1a. Data Acquisition - Get Client Data Example Supplier data in csv/xlsx format and save into MinIO and tag meta data for Data lineage and Audit Tracking, after qualifying the dataset.
+   ↓
+2. Create DATA_MAPPING sign-offs (Data Steward + Functional)
+   ↓
+3. Approve DATA_MAPPING (2 approvals)
+   ↓ Gate Opens
+4. Create LOAD_PREPARATION sign-offs
+   ↓
+5. Approve LOAD_PREPARATION (2 approvals)
+   ↓ Gate Opens
+6. Create sample dataset (≤10 records)
+   ↓
+7. Submit sample load job
+   ↓
+8. Create SAMPLE_LOAD sign-offs
+   ↓
+9. Approve SAMPLE_LOAD with metrics
+   ↓ Gate Opens
+10. Submit full load job
+    ↓
+11. Trigger reconciliation
+    ↓
+12. Create FULL_LOAD sign-offs
+    ↓
+13. Approve FULL_LOAD
+    ↓ Gate Opens
+14. Create POST_LOAD_VALIDATION sign-offs
+    ↓
+15. Approve POST_LOAD_VALIDATION
+    ↓ Gate Opens
+16. Create PRODUCTION_RELEASE sign-offs
+    ↓
+17. Approve PRODUCTION_RELEASE (3 approvals)
+    ↓
+18. Production Go-Live! 

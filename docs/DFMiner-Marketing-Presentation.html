@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DFMiner — Product Overview & Competitive Analysis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --brand-blue: #3b82f6;
+    --brand-gold: #D4A574;
+    --brand-indigo: #6366f1;
+    --brand-purple: #8b5cf6;
+    --brand-emerald: #10b981;
+    --brand-amber: #f59e0b;
+    --brand-rose: #f43f5e;
+    --brand-teal: #0d9488;
+    --brand-cyan: #06b6d4;
+    --brand-slate: #0f172a;
+    --brand-muted: #64748b;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #1a1a2e 70%, #16213e 100%);
+    --gradient-brand: linear-gradient(135deg, #3b82f6, #D4A574);
+    --gradient-accent: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    --gradient-warm: linear-gradient(135deg, #D4A574, #f59e0b);
+    --gradient-cool: linear-gradient(135deg, #10b981, #3b82f6);
+    --gradient-danger: linear-gradient(135deg, #ef4444, #f97316);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--brand-slate);
+    background: var(--surface);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-number {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-muted);
+    opacity: 0.4;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- TITLE SLIDE ---- */
+  .slide-title {
+    background: var(--gradient-hero);
+    color: white;
+    text-align: center;
+    padding: 80px;
+  }
+
+  .dfm-logo {
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .dfm-logo .df { color: #60a5fa; }
+  .dfm-logo .miner { color: #D4A574; }
+
+  .slide-title .tagline {
+    font-size: 24px;
+    font-weight: 300;
+    color: #94a3b8;
+    margin-top: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .slide-title .subtitle-box {
+    display: inline-block;
+    margin-top: 36px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #64748b;
+    border: 1px solid #334155;
+    border-radius: 30px;
+    padding: 10px 28px;
+  }
+
+  .slide-title .powered-by {
+    margin-top: 50px;
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .slide-title .powered-by strong { color: #60a5fa; }
+
+  /* ---- SECTION SLIDES ---- */
+  .slide-section {
+    background: var(--gradient-hero);
+    color: white;
+    text-align: center;
+  }
+
+  .slide-section .section-num {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #D4A574;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .slide-section h2 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: white;
+  }
+
+  .slide-section .section-desc {
+    font-size: 18px;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ---- CONTENT SLIDES ---- */
+  .slide h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    color: var(--brand-slate);
+  }
+
+  .slide h2 .accent { color: var(--brand-blue); }
+  .slide h2 .gold { color: var(--brand-gold); }
+
+  .slide .slide-subtitle {
+    font-size: 15px;
+    color: var(--brand-muted);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  /* ---- STAT CARDS ---- */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+  }
+
+  .stats-row-5 { grid-template-columns: repeat(5, 1fr); }
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  .stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 800;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+  }
+
+  .stat-card .stat-label {
+    font-size: 13px;
+    color: var(--brand-muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* ---- FEATURE GRID ---- */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .feature-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .feature-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    background: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gradient-brand);
+  }
+
+  .feature-card .ficon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .feature-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--brand-slate);
+  }
+
+  .feature-card p {
+    font-size: 12px;
+    color: var(--brand-muted);
+    line-height: 1.5;
+  }
+
+  .icon-blue { background: #dbeafe; color: #2563eb; }
+  .icon-gold { background: #fef3c7; color: #b45309; }
+  .icon-purple { background: #ede9fe; color: #7c3aed; }
+  .icon-emerald { background: #d1fae5; color: #059669; }
+  .icon-amber { background: #fef3c7; color: #d97706; }
+  .icon-rose { background: #ffe4e6; color: #e11d48; }
+  .icon-indigo { background: #e0e7ff; color: #4f46e5; }
+  .icon-teal { background: #ccfbf1; color: #0d9488; }
+  .icon-cyan { background: #cffafe; color: #0891b2; }
+  .icon-slate { background: #e2e8f0; color: #334155; }
+
+  /* ---- BADGE ---- */
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .badge-live { background: #d1fae5; color: #065f46; }
+  .badge-new { background: #dbeafe; color: #1e40af; }
+  .badge-future { background: #fef3c7; color: #92400e; }
+  .badge-unique { background: #fce7f3; color: #9d174d; }
+
+  /* ---- TWO COL ---- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+
+  /* ---- PROBLEM BLOCK ---- */
+  .problem-block {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+
+  .problem-block h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #991b1b;
+    margin-bottom: 10px;
+  }
+
+  .problem-block p {
+    font-size: 13px;
+    color: #7f1d1d;
+    line-height: 1.5;
+  }
+
+  .problem-block .quote {
+    font-style: italic;
+    padding: 10px 16px;
+    border-left: 3px solid #f87171;
+    margin: 12px 0;
+    background: rgba(255,255,255,0.5);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #7f1d1d;
+  }
+
+  /* ---- SOLUTION BLOCK ---- */
+  .solution-block {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+
+  .solution-block h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 10px;
+  }
+
+  .solution-block p, .solution-block li {
+    font-size: 13px;
+    color: #14532d;
+    line-height: 1.6;
+  }
+
+  .solution-block ul { padding-left: 20px; }
+
+  /* ---- COMPARISON TABLE ---- */
+  .comp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    margin-top: 16px;
+  }
+
+  .comp-table thead th {
+    background: var(--brand-slate);
+    color: white;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .comp-table thead th:first-child {
+    text-align: left;
+    min-width: 160px;
+  }
+
+  .comp-table thead th.hl { background: #1e40af; }
+
+  .comp-table tbody td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    font-size: 12px;
+  }
+
+  .comp-table tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--brand-slate);
+    background: #f8fafc;
+    font-size: 11px;
+  }
+
+  .comp-table tbody tr:last-child td { border-bottom: none; }
+  .comp-table tbody tr:hover td { background: #f1f5f9; }
+
+  .hl-col { background: #eff6ff !important; }
+
+  .ck { color: #10b981; font-weight: bold; font-size: 15px; }
+  .cx { color: #ef4444; font-size: 14px; }
+  .cp { color: #f59e0b; font-size: 12px; font-weight: 600; }
+  .cu { color: #64748b; font-size: 11px; }
+
+  /* ---- COMPETITOR CARDS ---- */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .comp-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: white;
+  }
+
+  .comp-card .cc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .comp-card .cc-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-slate);
+  }
+
+  .comp-card .cc-type {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 16px;
+  }
+
+  .type-direct { background: #fee2e2; color: #dc2626; }
+  .type-bridge { background: #e0e7ff; color: #4f46e5; }
+  .type-native { background: #fef3c7; color: #d97706; }
+  .type-generic { background: #f1f5f9; color: #475569; }
+
+  .comp-card .cc-desc {
+    font-size: 12px;
+    color: var(--brand-muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .comp-card .cc-gap {
+    font-size: 11px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #166534;
+    line-height: 1.5;
+  }
+
+  .comp-card .cc-gap strong { color: #15803d; }
+
+  .comp-card .cc-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .cc-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  /* ---- MARKET STATS ---- */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .market-card {
+    text-align: center;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: white;
+  }
+
+  .market-card .mv { font-size: 34px; font-weight: 800; line-height: 1.2; }
+  .market-card .ml { font-size: 13px; color: var(--brand-muted); margin-top: 4px; font-weight: 500; }
+  .market-card .ms { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+
+  /* ---- DIFFERENTIATOR LIST ---- */
+  .diff-list { list-style: none; padding: 0; }
+
+  .diff-list li {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: flex-start;
+  }
+
+  .diff-list li:last-child { border-bottom: none; }
+
+  .diff-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--gradient-brand);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .diff-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .diff-content p { font-size: 12px; color: var(--brand-muted); line-height: 1.5; }
+
+  /* ---- ACCESS METHOD TABLE ---- */
+  .access-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .access-table th {
+    background: #1e293b;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .access-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .access-table tr:last-child td { border-bottom: none; }
+
+  /* ---- PIPELINE VIZ ---- */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 30px 0;
+  }
+
+  .pipe-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 12px;
+    min-width: 110px;
+    text-align: center;
+  }
+
+  .pipe-step .ps-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: white;
+  }
+
+  .pipe-step .ps-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-slate);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .pipe-step .ps-desc {
+    font-size: 10px;
+    color: var(--brand-muted);
+    margin-top: 3px;
+  }
+
+  .pipe-arrow { font-size: 22px; color: #cbd5e1; margin: 0 2px; flex-shrink: 0; }
+
+  /* ---- CODE BLOCK ---- */
+  .code-block {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 24px;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+
+  .code-block .comment { color: #64748b; }
+  .code-block .keyword { color: #60a5fa; }
+  .code-block .string { color: #34d399; }
+  .code-block .func { color: #f59e0b; }
+  .code-block .num { color: #f472b6; }
+
+  /* ---- SECURITY GRID ---- */
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .sec-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: white;
+    text-align: center;
+  }
+
+  .sec-card .sc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: 0 auto 10px;
+  }
+
+  .sec-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .sec-card p { font-size: 11px; color: var(--brand-muted); line-height: 1.4; }
+
+  /* ---- CONNECTOR BADGES ---- */
+  .connector-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+  }
+
+  .conn-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-slate);
+    transition: transform 0.2s;
+  }
+
+  .conn-badge:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+  .conn-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ---- CTA SLIDE ---- */
+  .slide-cta {
+    background: var(--gradient-hero);
+    color: white;
+    text-align: center;
+  }
+
+  .slide-cta h2 { color: white; font-size: 44px; }
+
+  .cta-sub { font-size: 18px; color: #94a3b8; margin-bottom: 40px; font-weight: 300; }
+
+  .cta-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+
+  .cta-stat .cv {
+    font-size: 44px;
+    font-weight: 900;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cta-stat .cl { font-size: 13px; color: #64748b; font-weight: 500; }
+
+  /* ---- NAV DOTS ---- */
+  .nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+  }
+
+  .nav-dot:hover, .nav-dot.active { background: var(--brand-gold); transform: scale(1.5); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.3); }
+    50% { box-shadow: 0 0 20px 8px rgba(59,130,246,0); }
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { border-color: var(--brand-gold); }
+    50% { border-color: var(--brand-blue); }
+  }
+
+  @keyframes typeIn {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pipelineFlow {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+  }
+
+  /* Scroll-triggered animation classes */
+  .anim-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .anim-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered delays for grid children */
+  .anim-stagger > .anim-item:nth-child(1) { transition-delay: 0.05s; }
+  .anim-stagger > .anim-item:nth-child(2) { transition-delay: 0.1s; }
+  .anim-stagger > .anim-item:nth-child(3) { transition-delay: 0.15s; }
+  .anim-stagger > .anim-item:nth-child(4) { transition-delay: 0.2s; }
+  .anim-stagger > .anim-item:nth-child(5) { transition-delay: 0.25s; }
+  .anim-stagger > .anim-item:nth-child(6) { transition-delay: 0.3s; }
+  .anim-stagger > .anim-item:nth-child(7) { transition-delay: 0.35s; }
+  .anim-stagger > .anim-item:nth-child(8) { transition-delay: 0.4s; }
+  .anim-stagger > .anim-item:nth-child(9) { transition-delay: 0.45s; }
+  .anim-stagger > .anim-item:nth-child(10) { transition-delay: 0.5s; }
+  .anim-stagger > .anim-item:nth-child(11) { transition-delay: 0.55s; }
+  .anim-stagger > .anim-item:nth-child(12) { transition-delay: 0.6s; }
+  .anim-stagger > .anim-item:nth-child(13) { transition-delay: 0.65s; }
+  .anim-stagger > .anim-item:nth-child(14) { transition-delay: 0.7s; }
+
+  /* Title slide animations */
+  .slide-title .dfm-logo { animation: fadeInScale 1s ease-out; }
+  .slide-title .tagline { animation: fadeInUp 0.8s ease-out 0.3s both; }
+  .slide-title .subtitle-box { animation: fadeInUp 0.8s ease-out 0.5s both; }
+  .slide-title .powered-by { animation: fadeInUp 0.8s ease-out 0.7s both; }
+
+  /* Section slide animations */
+  .slide-section .section-num { animation: slideDown 0.6s ease-out 0.1s both; }
+  .slide-section h2 { animation: fadeInScale 0.8s ease-out 0.3s both; }
+  .slide-section .section-desc { animation: fadeInUp 0.6s ease-out 0.5s both; }
+
+  /* Pipeline arrow animation */
+  .pipe-arrow { animation: pipelineFlow 2s ease-in-out infinite; }
+  .pipe-arrow:nth-child(4) { animation-delay: 0.2s; }
+  .pipe-arrow:nth-child(6) { animation-delay: 0.4s; }
+  .pipe-arrow:nth-child(8) { animation-delay: 0.6s; }
+  .pipe-arrow:nth-child(10) { animation-delay: 0.8s; }
+
+  /* Connector badge hover */
+  .conn-badge { transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+  .conn-badge:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 24px rgba(0,0,0,0.1); border-color: var(--brand-blue); }
+
+  /* Feature card entrance via hover lift */
+  .feature-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+  .feature-card:hover::before { background: var(--gradient-warm); }
+
+  /* Stat card count animation */
+  .stat-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+
+  /* Security card hover */
+  .sec-card { transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+  .sec-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); border-color: var(--brand-blue); }
+  .sec-card:hover .sc-icon { animation: float 2s ease-in-out infinite; }
+
+  /* Competitor card */
+  .comp-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .comp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+  /* DFMiner logo shimmer on CTA */
+  .slide-cta .dfm-logo .miner {
+    background: linear-gradient(90deg, #D4A574, #f59e0b, #D4A574);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* CTA stat pulse */
+  .cta-stat { transition: transform 0.3s; }
+  .cta-stat:hover { transform: scale(1.1); }
+
+  /* Highlighted column pulse in comp table */
+  .hl-col { transition: background 0.3s; }
+  .comp-table tbody tr:hover .hl-col { background: #dbeafe !important; }
+
+  /* Problem/solution block entrance */
+  .problem-block, .solution-block {
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .problem-block:hover, .solution-block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  /* Code block typing cursor */
+  .code-block::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: #60a5fa;
+    font-weight: bold;
+  }
+
+  /* Market card */
+  .market-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .market-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+
+  /* Diff list items */
+  .diff-list li { transition: background 0.3s, padding-left 0.3s; border-radius: 8px; }
+  .diff-list li:hover { background: #f8fafc; padding-left: 8px; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: #f1f5f9; color: #475569; }
+  .tag-gold { background: #fef3c7; color: #92400e; }
+
+  .text-xs { font-size: 12px; }
+  .text-sm { font-size: 14px; }
+  .text-muted { color: var(--brand-muted); }
+  .text-center { text-align: center; }
+  .mt-4 { margin-top: 16px; }
+  .mt-6 { margin-top: 24px; }
+
+  @media print {
+    .slide { page-break-after: always; min-height: auto; padding: 40px; }
+    .nav-dots { display: none; }
+    html { scroll-snap-type: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- ============================================ -->
+<!-- SLIDE 1: TITLE -->
+<!-- ============================================ -->
+<section class="slide slide-title" id="s1">
+  <div class="dfm-logo"><span class="df">DF</span><span class="miner">Miner</span></div>
+  <div class="tagline">The SQL IDE Purpose-Built for Oracle Fusion Cloud</div>
+  <div class="subtitle-box">Product Deep-Dive & Competitive Analysis — 2026</div>
+  <div class="powered-by">
+    Part of the <strong>DataForge AI</strong> Data Conversion & Governance Platform<br>
+    <span style="font-size: 11px; color: #334155; margin-top: 6px; display: inline-block;">
+      Query &bull; Extract &bull; Govern &bull; Migrate
+    </span>
+  </div>
+  <div class="slide-number">01</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 2: THE PROBLEM -->
+<!-- ============================================ -->
+<section class="slide slide-content-alt" id="s2" style="background: var(--surface-alt);">
+  <h2>The <span class="accent">Oracle Fusion</span> Data Access Problem</h2>
+  <p class="slide-subtitle">Oracle Fusion Cloud is SaaS — customers cannot connect to their own database</p>
+
+  <div class="two-col">
+    <div>
+      <div class="problem-block">
+        <h3>&#x1F6AB; Direct Database Access is Blocked</h3>
+        <p>Unlike Oracle E-Business Suite where customers own their database, <strong>Oracle Fusion Cloud intentionally blocks all SQL*Net connections</strong>. This is a multi-tenant security decision, not a technical limitation.</p>
+        <div class="quote">"Why is Oracle not allowing to connect Oracle Fusion database using SQL Developer?" — Oracle Community Forums</div>
+        <p><strong>Result:</strong> SQL Developer, Toad, DBeaver, DataGrip — none of them can connect to Oracle Fusion Cloud. The entire universe of traditional SQL IDEs is locked out.</p>
+      </div>
+
+      <div class="problem-block" style="background: #fefce8; border-color: #fde047;">
+        <h3 style="color: #854d0e;">&#x26A0; Oracle's Supported Alternatives Have Severe Limits</h3>
+        <table class="access-table" style="margin-top: 12px;">
+          <tr><th>Method</th><th>Limitation</th></tr>
+          <tr><td><strong>OTBI</strong></td><td>25,000 row export cap, no custom SQL, fixed subject areas</td></tr>
+          <tr><td><strong>BICC</strong></td><td>Batch-only, no ad-hoc SQL, complex config, 10hr timeout</td></tr>
+          <tr><td><strong>REST APIs</strong></td><td>Limited to exposed endpoints, not arbitrary SQL</td></tr>
+          <tr><td><strong>BI Publisher</strong></td><td>Not an IDE — requires manual report setup per query</td></tr>
+          <tr><td><strong>Data Extraction Tool</strong></td><td>New (26A), SCM only, opt-in required</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="solution-block">
+        <h3>&#x2705; DFMiner Solves This</h3>
+        <p>DFMiner is the only SQL IDE purpose-built for Oracle Fusion Cloud that combines:</p>
+        <ul style="margin-top: 10px;">
+          <li><strong>BIP SOAP Passthrough</strong> — Execute arbitrary SQL via DBMS_XMLGEN bind parameter</li>
+          <li><strong>REST API Fallback</strong> — 70+ Oracle Fusion table mappings when BIP unavailable</li>
+          <li><strong>Smart Dual Execution</strong> — Auto-routes to best method, cached per pod</li>
+          <li><strong>AI SQL Generation</strong> — Claude AI with Fusion-specific schema context</li>
+          <li><strong>Enterprise Security</strong> — PGP encryption, data masking, MFA, full audit trail</li>
+          <li><strong>Migration Pipeline</strong> — Extract → Reference Table → Cleansing → Oracle Load</li>
+        </ul>
+      </div>
+
+      <div class="stats-row" style="grid-template-columns: 1fr 1fr; margin: 20px 0 0;">
+        <div class="stat-card">
+          <div class="stat-value" style="font-size: 28px;">14,000+</div>
+          <div class="stat-label">Oracle Fusion Cloud customers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="font-size: 28px;">$8.7B</div>
+          <div class="stat-label">Oracle ERP revenue (FY 2025)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">02</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 3: HOW DFMINER WORKS -->
+<!-- ============================================ -->
+<section class="slide" id="s3" style="background: var(--surface);">
+  <h2>How <span class="dfm-logo" style="font-size: 34px;"><span class="df">DF</span><span class="miner">Miner</span></span> Works</h2>
+  <p class="slide-subtitle">Dual execution engine with BIP SOAP passthrough and REST API fallback</p>
+
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="ps-icon" style="background: #2563eb;">&#x1F4DD;</div>
+      <div class="ps-label">Write SQL</div>
+      <div class="ps-desc">Monaco IDE with<br>autocomplete</div>
+    </div>
+    <div class="pipe-arrow">&#x276F;</div>
+    <div class="pipe-step">
+      <div class="ps-icon" style="background: #7c3aed;">&#x26A1;</div>
+      <div class="ps-label">Execute</div>
+      <div class="ps-desc">BIP SOAP or<br>REST fallback</div>
+    </div>
+    <div class="pipe-arrow">&#x276F;</div>
+    <div class="pipe-step">
+      <div class="ps-icon" style="background: #059669;">&#x1F4CA;</div>
+      <div class="ps-label">View Results</div>
+      <div class="ps-desc">OracleDataGrid<br>100K+ rows</div>
+    </div>
+    <div class="pipe-arrow">&#x276F;</div>
+    <div class="pipe-step">
+      <div class="ps-icon" style="background: #d97706;">&#x1F4BE;</div>
+      <div class="ps-label">Export</div>
+      <div class="ps-desc">Ref table, source<br>table, XLSX, HDL</div>
+    </div>
+    <div class="pipe-arrow">&#x276F;</div>
+    <div class="pipe-step">
+      <div class="ps-icon" style="background: #dc2626;">&#x2728;</div>
+      <div class="ps-label">Transform</div>
+      <div class="ps-desc">DataForge AI<br>cleansing pipeline</div>
+    </div>
+    <div class="pipe-arrow">&#x276F;</div>
+    <div class="pipe-step">
+      <div class="ps-icon" style="background: #4f46e5;">&#x1F680;</div>
+      <div class="ps-label">Load</div>
+      <div class="ps-desc">Oracle Fusion<br>orchestration</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top: 20px;">
+    <div class="code-block">
+      <div class="comment">-- DFMiner BIP SOAP Execution (behind the scenes)</div>
+      <div><span class="keyword">SELECT</span> <span class="func">DBMS_XMLGEN.GETXML</span>(<span class="string">:p_sql</span>)</div>
+      <div>&nbsp;&nbsp;<span class="keyword">AS</span> XML_DATA</div>
+      <div><span class="keyword">FROM</span> DUAL</div>
+      <br>
+      <div class="comment">-- Your SQL goes into :p_sql bind parameter</div>
+      <div class="comment">-- BIP executes it on Oracle Fusion's database</div>
+      <div class="comment">-- DFMiner parses XML response → JSON → Grid</div>
+      <br>
+      <div class="comment">-- REST API Fallback (70+ table mappings)</div>
+      <div><span class="keyword">GET</span> /fscmRestApi/resources/<span class="num">11.13.18.05</span></div>
+      <div>&nbsp;&nbsp;/suppliers?q=Status=<span class="string">'ACTIVE'</span></div>
+      <div>&nbsp;&nbsp;&limit=<span class="num">1000</span>&offset=<span class="num">0</span></div>
+    </div>
+    <div>
+      <div class="feature-card" style="margin-bottom: 12px;">
+        <h4>&#x26A1; BIP SOAP — Primary Engine</h4>
+        <p>Arbitrary SQL (JOINs, subqueries, functions, aggregations) via DBMS_XMLGEN. Transparent base64 XML parsing. ROWNUM wrapping for limits. Timeout: 3600s configurable.</p>
+      </div>
+      <div class="feature-card" style="margin-bottom: 12px;">
+        <h4>&#x1F504; REST API — Smart Fallback</h4>
+        <p>70+ pre-mapped Fusion REST tables (AR/AP/GL/HCM/Procurement/Inventory). Auto-detects BIP unavailability. Cached per pod. Zero configuration needed.</p>
+      </div>
+      <div class="feature-card">
+        <h4>&#x1F9E0; DML Guard — Read-Only Enforced</h4>
+        <p>Backend blocks INSERT/UPDATE/DELETE/DROP. Client-side visual warning. Allows WITH FUNCTION...SELECT and BEGIN...END read-only blocks.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">03</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 4: SECTION — FEATURES -->
+<!-- ============================================ -->
+<section class="slide slide-section" id="s4">
+  <div class="section-num">Section 01</div>
+  <h2>Complete Feature Set</h2>
+  <div class="section-desc">65+ API endpoints, 14 connectors, 248+ tests</div>
+  <div class="slide-number" style="color: #475569;">04</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 5: SQL IDE FEATURES -->
+<!-- ============================================ -->
+<section class="slide" id="s5" style="background: var(--surface);">
+  <h2>SQL IDE — <span class="accent">Professional Grade</span></h2>
+  <p class="slide-subtitle">Monaco-powered editor with Oracle syntax intelligence, multi-tab workspace, and live validation</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="ficon icon-blue">&#x1F4DD;</div>
+      <h4>Monaco SQL Editor <span class="badge badge-live">Live</span></h4>
+      <p>Oracle/PG/MSSQL/MySQL syntax highlighting. Schema-aware autocomplete (top 50 tables &times; 20 columns). SQL formatter (Ctrl+Shift+F). Code folding, minimap, find/replace.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-gold">&#x1F4CB;</div>
+      <h4>Multi-Tab Workspace <span class="badge badge-live">Live</span></h4>
+      <p>Unlimited tabs with persistent session state (localStorage). Per-tab connection selection. Select-and-execute (highlight SQL + Ctrl+Enter). Tab naming and reordering.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-purple">&#x1F50D;</div>
+      <h4>Schema Browser <span class="badge badge-live">Live</span></h4>
+      <p>300+ curated Fusion tables with module classification. Column browser with data types. View/Index/Package viewer. Drag-and-drop into editor. Glob pattern search.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-emerald">&#x26A1;</div>
+      <h4>Sync & Async Execution <span class="badge badge-live">Live</span></h4>
+      <p>Sync for quick previews (10/100 rows). Async via Celery for large queries (1K-100K rows). SSE real-time completion notifications. Cancel running queries.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-amber">&#x1F4CA;</div>
+      <h4>OracleDataGrid Results <span class="badge badge-live">Live</span></h4>
+      <p>Virtualized grid (100K+ rows). Column sort/filter/hide. Full-screen mode. Quick filter search. Record Detail Drawer (row transpose). Copy to clipboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-rose">&#x2699;</div>
+      <h4>Bind Variables <span class="badge badge-live">Live</span></h4>
+      <p>Auto-detect :param syntax. Type hints (string/number/date). Oracle TO_DATE formatting. LocalStorage persistence across sessions. Substitution preview.</p>
+    </div>
+  </div>
+
+  <div class="feature-grid feature-grid-4" style="margin-top: 14px;">
+    <div class="feature-card" style="padding: 14px;">
+      <h4 style="font-size: 12px;">Query Templates <span class="badge badge-live">Live</span></h4>
+      <p>40+ pre-built for GL, AP, AR, HCM, Procurement, Inventory, Projects, Assets</p>
+    </div>
+    <div class="feature-card" style="padding: 14px;">
+      <h4 style="font-size: 12px;">Saved Queries <span class="badge badge-live">Live</span></h4>
+      <p>Folder organization, team sharing, search, click-to-load</p>
+    </div>
+    <div class="feature-card" style="padding: 14px;">
+      <h4 style="font-size: 12px;">Query History <span class="badge badge-live">Live</span></h4>
+      <p>Auto-logged, searchable, one-click re-run, duration tracking</p>
+    </div>
+    <div class="feature-card" style="padding: 14px;">
+      <h4 style="font-size: 12px;">Snippet Manager <span class="badge badge-live">Live</span></h4>
+      <p>Folder-organized SQL fragments, search, insert-at-cursor</p>
+    </div>
+  </div>
+  <div class="slide-number">05</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 6: AI FEATURES -->
+<!-- ============================================ -->
+<section class="slide" id="s6" style="background: var(--surface-alt);">
+  <h2>AI-Powered <span class="accent">SQL Intelligence</span></h2>
+  <p class="slide-subtitle">Claude AI + Vanna RAG — self-improving AI trained specifically on Oracle Fusion schemas</p>
+
+  <div class="two-col">
+    <div>
+      <div class="feature-grid" style="grid-template-columns: 1fr;">
+        <div class="feature-card">
+          <div class="ficon icon-purple">&#x1F9E0;</div>
+          <h4>Natural Language to SQL <span class="badge badge-live">Live</span></h4>
+          <p><strong>Ask in English, get Oracle SQL.</strong> "Show all active suppliers with bank accounts in Business Unit ACME" &#8594; generates validated Oracle-compliant SQL. Schema-aware context (50 tables &times; 20 cols). Confidence scoring (low/medium/high).</p>
+        </div>
+        <div class="feature-card">
+          <div class="ficon icon-rose">&#x1F527;</div>
+          <h4>AI Error Fixing <span class="badge badge-live">Live</span></h4>
+          <p>Query fails? Click "Fix with AI." Analyzes ORA-* error codes + original SQL. Suggests corrected query. Handles ORA-00942 (table not found), ORA-00904 (invalid column), ORA-17128 (BIP limitations).</p>
+        </div>
+        <div class="feature-card">
+          <div class="ficon icon-emerald">&#x1F4AC;</div>
+          <h4>SQL Explanation <span class="badge badge-live">Live</span></h4>
+          <p>Structured breakdown: tables involved, filters, grouping, joins. Plus plain-language description for non-technical stakeholders. Great for query reviews.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="feature-card" style="margin-bottom: 14px; border: 2px solid #D4A574;">
+        <div class="ficon icon-gold">&#x1F393;</div>
+        <h4>Self-Improving RAG Training Pipeline <span class="badge badge-unique">Unique</span></h4>
+        <p>DFMiner's AI gets smarter over time with <strong>four training data sources:</strong></p>
+        <ul style="font-size: 12px; color: var(--brand-muted); line-height: 1.6; padding-left: 16px; margin-top: 8px;">
+          <li><strong>Schema Metadata</strong> — Auto-indexed tables, columns, relationships (hourly)</li>
+          <li><strong>Saved Queries</strong> — Template docs with name, description, SQL (on-demand)</li>
+          <li><strong>Query History</strong> — High-rated queries from users (daily)</li>
+          <li><strong>Manual Corpus</strong> — Admin-created glossary, business rules, Fusion patterns</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>PGVector RAG:</strong> 1536-dim embeddings (text-embedding-3-large). Cosine similarity search with keyword fallback. IVFFlat index auto-tuned.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon icon-blue">&#x1F504;</div>
+        <h4>Feedback Learning Loop <span class="badge badge-live">Live</span></h4>
+        <p>Rate AI suggestions (-1/0/+1). Positive &#8594; auto-approved training data. Negative + corrected SQL &#8594; admin-approved training. Continuous model improvement.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">06</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 7: DATA EXTRACTION & EXPORT -->
+<!-- ============================================ -->
+<section class="slide" id="s7" style="background: var(--surface);">
+  <h2>Data Extraction & <span class="gold">Export Pipeline</span></h2>
+  <p class="slide-subtitle">Extract from Oracle Fusion, save as reference tables, feed into the DataForge AI conversion pipeline</p>
+
+  <div class="feature-grid">
+    <div class="feature-card" style="border: 2px solid var(--brand-gold);">
+      <div class="ficon icon-gold">&#x1F4BE;</div>
+      <h4>Save as Reference Table <span class="badge badge-unique">Primary</span></h4>
+      <p>Query results &#8594; permanent table in Client Data DB (ref_dfm_*). Auto-registered in reference_table_definitions. <strong>Immediately available</strong> for DataForge AI transformation rules, crosswalk lookups, and enrichment.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-blue">&#x1F4E5;</div>
+      <h4>Save as Source Table <span class="badge badge-live">Live</span></h4>
+      <p>Create src_dfm_* tables in Client Data DB. All columns TEXT NULL (raw preservation). Registered in source_table_definitions. Full DASM cleansing pipeline available.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-purple">&#x1F4CB;</div>
+      <h4>Extraction Templates <span class="badge badge-live">Live</span></h4>
+      <p>30+ pre-built templates for common Fusion objects: Ledgers, Legal Entities, Business Units, Departments, Suppliers, Customers, GL Journals, AP Invoices, PO Headers, and more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-emerald">&#x1F4E6;</div>
+      <h4>Seed Packs <span class="badge badge-live">Live</span></h4>
+      <p>Pre-configured entity-to-source-object mappings. 32+ mappings across Oracle, SAP, Salesforce, Dynamics. Click-to-extract workflow. Data-driven (no code changes needed).</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-amber">&#x1F4C4;</div>
+      <h4>Multi-Format Export <span class="badge badge-live">Live</span></h4>
+      <p>Excel (.xlsx), CSV, JSON, HTML, and <strong>HDL (.dat)</strong> for HCM Data Loader with MERGE/UPDATE/DELETE actions + METADATA header. PGP-encrypted export option.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-teal">&#x1F4E4;</div>
+      <h4>File Import <span class="badge badge-new">New</span></h4>
+      <p>Upload CSV/XLSX files directly. Parse, preview, and export to reference or source tables. Drag-and-drop upload with progress tracking and type inference.</p>
+    </div>
+  </div>
+
+  <div class="feature-grid feature-grid-2" style="margin-top: 14px;">
+    <div class="feature-card">
+      <div class="ficon icon-rose">&#x1F4E1;</div>
+      <h4>Fusion Reference Snapshots <span class="badge badge-live">Live</span></h4>
+      <p>Time-based immutable snapshots of Fusion reference data. Multiple snapshots per project (DEV/UAT/PROD). Snapshot diff for configuration drift detection.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-indigo">&#x2197;</div>
+      <h4>Export to DASM (Optional) <span class="badge badge-live">Live</span></h4>
+      <p>Send query results to DataForge AI file catalog via MinIO S3 storage. Auto-register for profiling and qualification. Secondary export path.</p>
+    </div>
+  </div>
+  <div class="slide-number">07</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 8: SECURITY -->
+<!-- ============================================ -->
+<section class="slide" id="s8" style="background: var(--surface-alt);">
+  <h2>Enterprise <span class="accent">Security</span> Stack</h2>
+  <p class="slide-subtitle">The most comprehensive security suite of any Oracle Fusion SQL tool — built for SOX, GDPR, and HIPAA compliance</p>
+
+  <div class="security-grid">
+    <div class="sec-card">
+      <div class="sc-icon icon-rose">&#x1F512;</div>
+      <h4>PGP Encryption</h4>
+      <p>Per-user RSA 4096-bit keys. RFC 4880 compliant. Encrypt CSV/Excel exports. Upload or generate keys. Private key returned once only.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-purple">&#x1F3AD;</div>
+      <h4>Data Masking</h4>
+      <p>6 types: Full (***), Partial (12****89), Hash (SHA-256), Null, Redact. Column-level rules. Applied post-query. Admin-configured patterns.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-blue">&#x1F510;</div>
+      <h4>MFA / OAuth2</h4>
+      <p>TOTP (RFC 6238) per-connection MFA. OAuth2 Client Credentials (RFC 6749). Fernet-encrypted secrets. Auto-refresh tokens.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-emerald">&#x1F4CB;</div>
+      <h4>Full Audit Trail</h4>
+      <p>30+ action types logged. Every connection, query, export, config change. User ID + IP + timestamp. JSON details. Compliance-ready export.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-amber">&#x1F6E1;</div>
+      <h4>DML Guard</h4>
+      <p>Backend-enforced read-only. Blocks INSERT/UPDATE/DELETE/DROP. Dialect-aware (Oracle BEGIN..END, PG DO $$). Client-side visual warning.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-teal">&#x1F4DC;</div>
+      <h4>Table Access Control</h4>
+      <p>Allow/block list rules. SQL LIKE patterns. Per-connection or global. Priority system. Admin dashboard for rule management.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-indigo">&#x1F310;</div>
+      <h4>Proxy Support</h4>
+      <p>Per-connection proxy config (HTTP/HTTPS). Global fallback from env vars. Proxy auth. SSL bypass for corporate environments.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sc-icon icon-slate">&#x1F50F;</div>
+      <h4>Encryption at Rest</h4>
+      <p>Fernet + PBKDF2 for all credentials. Passwords, OAuth secrets, API keys, MFA secrets, proxy auth — all encrypted in DB.</p>
+    </div>
+  </div>
+
+  <div class="solution-block" style="margin-top: 20px;">
+    <h3>&#x1F3C6; Security Comparison: DFMiner vs. Every Competitor</h3>
+    <p style="margin-top: 8px;">No other Oracle Fusion SQL tool offers PGP encryption, column-level data masking, MFA, comprehensive audit logging, table access control, <strong>AND</strong> proxy support. Most competitors offer <strong>zero</strong> of these capabilities.</p>
+  </div>
+  <div class="slide-number">08</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 9: MULTI-SOURCE CONNECTORS -->
+<!-- ============================================ -->
+<section class="slide" id="s9" style="background: var(--surface);">
+  <h2>14 Source <span class="accent">Connectors</span></h2>
+  <p class="slide-subtitle">Not just Oracle Fusion — extract data from any legacy or cloud system for migration</p>
+
+  <div class="connector-row">
+    <div class="conn-badge"><span class="conn-dot" style="background: #ef4444;"></span> Oracle Fusion Cloud</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #f97316;"></span> Oracle Database</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #f59e0b;"></span> Oracle E-Business Suite</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #3b82f6;"></span> SQL Server</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #6366f1;"></span> PostgreSQL</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #06b6d4;"></span> MySQL</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #8b5cf6;"></span> IBM Db2</div>
+  </div>
+  <div class="connector-row">
+    <div class="conn-badge"><span class="conn-dot" style="background: #0ea5e9;"></span> SAP ECC (RFC + JDBC)</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #14b8a6;"></span> Salesforce (SOQL + Bulk)</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #22c55e;"></span> Workday (RaaS REST)</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #a855f7;"></span> Dynamics 365 (OData)</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #ec4899;"></span> QuickBooks (QBO REST)</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #64748b;"></span> GoldMine (ODBC)</div>
+    <div class="conn-badge"><span class="conn-dot" style="background: #475569;"></span> HTTP Microservice</div>
+  </div>
+
+  <div class="two-col" style="margin-top: 24px;">
+    <div class="feature-card">
+      <h4>&#x1F50C; Pluggable Adapter Framework</h4>
+      <p>All connectors implement <code>BaseSourceAdapter</code> ABC. Registry pattern for dynamic discovery. Add new connectors without code changes to the core. Per-connection schema browsing, test, and extraction.</p>
+    </div>
+    <div class="feature-card">
+      <h4>&#x1F4E6; Seed Packs Per System</h4>
+      <p>32+ entity-to-source mappings across Oracle, SAP, Salesforce, and Dynamics. Pre-configured extraction templates per legacy system. Click-to-extract workflow for rapid project setup.</p>
+    </div>
+  </div>
+  <div class="slide-number">09</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 10: ADMIN & OPERATIONS -->
+<!-- ============================================ -->
+<section class="slide" id="s10" style="background: var(--surface-alt);">
+  <h2>Admin Dashboard & <span class="accent">Operations</span></h2>
+  <p class="slide-subtitle">Real-time analytics, connection health monitoring, and Git version control</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="ficon icon-blue">&#x1F4CA;</div>
+      <h4>Query Analytics <span class="badge badge-live">Live</span></h4>
+      <p>Total queries (completed/failed/cancelled). Success rate %. Average + P95 execution time. Top users. Hourly distribution. 7/30/90-day trend views.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-emerald">&#x1F49A;</div>
+      <h4>Connection Health <span class="badge badge-live">Live</span></h4>
+      <p>Active/inactive connection count. BIP availability per pod. Last test result + latency. Authentication failure time-series. Real-time monitoring.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-purple">&#x1F6A6;</div>
+      <h4>Rate Limiting <span class="badge badge-live">Live</span></h4>
+      <p>120 queries/hour per user (configurable). Redis-backed with dynamic retry-after. Per-user usage dashboard. Graceful 429 responses.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-amber">&#x1F4C2;</div>
+      <h4>Git Integration <span class="badge badge-live">Live</span></h4>
+      <p>GitHub/GitLab/Bitbucket. Auto-commit SQL on save. Branch support + PRs. Browse repo files. Pull latest into editor. Commit history with diffs.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-rose">&#x23F0;</div>
+      <h4>Celery Scheduled Tasks <span class="badge badge-live">Live</span></h4>
+      <p>Schema refresh: daily 03:00 UTC. AI training: daily 04:00 UTC. Re-embedding: weekly Sunday 04:00. All configurable. Hard limit: 10 min per task.</p>
+    </div>
+    <div class="feature-card">
+      <div class="ficon icon-teal">&#x1F4E1;</div>
+      <h4>SSE Real-Time Events <span class="badge badge-live">Live</span></h4>
+      <p>Redis Pub/Sub per-user channel. Live notifications for query completion, export finished, errors. Fetch-based SSE reader with auth header support.</p>
+    </div>
+  </div>
+
+  <div class="stats-row" style="margin-top: 20px;">
+    <div class="stat-card">
+      <div class="stat-value" style="font-size: 28px;">65+</div>
+      <div class="stat-label">API Endpoints</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="font-size: 28px;">248+</div>
+      <div class="stat-label">Tests Passing</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="font-size: 28px;">14</div>
+      <div class="stat-label">DB Migrations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="font-size: 28px;">15+</div>
+      <div class="stat-label">Frontend Panels</div>
+    </div>
+  </div>
+  <div class="slide-number">10</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 11: SECTION — COMPETITIVE -->
+<!-- ============================================ -->
+<section class="slide slide-section" id="s11">
+  <div class="section-num">Section 02</div>
+  <h2>Competitive Analysis</h2>
+  <div class="section-desc">Only 6 tools can query Oracle Fusion Cloud — here's how DFMiner compares</div>
+  <div class="slide-number" style="color: #475569;">11</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 12: COMPETITOR MAP -->
+<!-- ============================================ -->
+<section class="slide" id="s12" style="background: var(--surface);">
+  <h2>The <span class="accent">Competitive Landscape</span></h2>
+  <p class="slide-subtitle">Traditional SQL IDEs can't connect to Fusion SaaS — only BIP passthrough tools work</p>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="cc-header">
+        <div class="cc-name">SplashBI SQL Tool</div>
+        <div class="cc-type type-direct">Direct</div>
+      </div>
+      <div class="cc-desc">Market leader with 10,000+ users across 30+ countries. Web-based, AI-powered (SplashAI). Enterprise subscription pricing (not public).</div>
+      <div class="cc-gap"><strong>Gap:</strong> Standalone tool — no migration pipeline, no reference table export, no data masking, no PGP, no Git integration.</div>
+      <div class="cc-tag-row">
+        <span class="cc-tag">BIP Passthrough</span>
+        <span class="cc-tag">AI SQL</span>
+        <span class="cc-tag">Web-based</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-header">
+        <div class="cc-name">DataFusing CloudSQL</div>
+        <div class="cc-type type-direct">Direct</div>
+      </div>
+      <div class="cc-desc">Free online tier + $20/user/month desktop (Windows-only beta). AI assistant for error fixing. HDL/FBDI export. Good SQL editor.</div>
+      <div class="cc-gap"><strong>Gap:</strong> No enterprise security (no MFA, no PGP, no masking, no audit). No migration integration. Windows-only desktop.</div>
+      <div class="cc-tag-row">
+        <span class="cc-tag">BIP Passthrough</span>
+        <span class="cc-tag">Free Tier</span>
+        <span class="cc-tag">AI Assistant</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-header">
+        <div class="cc-name">Fusion DB Connect</div>
+        <div class="cc-type type-bridge">Bridge</div>
+      </div>
+      <div class="cc-desc">JDBC driver enabling SQL Developer to connect to Fusion. Tiered subscription pricing. SSO in Pro tier.</div>
+      <div class="cc-gap"><strong>Gap:</strong> Requires SQL Developer as host. No AI, no extraction pipeline, no data masking, no encryption, no audit trail.</div>
+      <div class="cc-tag-row">
+        <span class="cc-tag">JDBC Bridge</span>
+        <span class="cc-tag">SQL Developer</span>
+        <span class="cc-tag">Subscription</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-header">
+        <div class="cc-name">OFJDBC (Open Source)</div>
+        <div class="cc-type type-bridge">Bridge</div>
+      </div>
+      <div class="cc-desc">Free open-source JDBC driver (GitHub). Works with DBeaver, IntelliJ. Claude MCP integration. Minimal viable implementation.</div>
+      <div class="cc-gap"><strong>Gap:</strong> Bare-bones driver — no IDE features, no security, no templates, no extraction pipeline. Requires technical setup.</div>
+      <div class="cc-tag-row">
+        <span class="cc-tag">Open Source</span>
+        <span class="cc-tag">JDBC Driver</span>
+        <span class="cc-tag">MCP Server</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-header">
+        <div class="cc-name">SQL4Fusion (Orbit Analytics)</div>
+        <div class="cc-type type-direct">Direct</div>
+      </div>
+      <div class="cc-desc">100% free community SQL editor + script library. Launched 2025. Gateway to Orbit's enterprise ETL platform ($50K+/month).</div>
+      <div class="cc-gap"><strong>Gap:</strong> Primarily a script library, not a full IDE. No security features. No extraction pipeline. Funnel to enterprise upsell.</div>
+      <div class="cc-tag-row">
+        <span class="cc-tag">Free Community</span>
+        <span class="cc-tag">Script Library</span>
+        <span class="cc-tag">Templates</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-header">
+        <div class="cc-name">Toad Data Studio Fusion</div>
+        <div class="cc-type type-bridge">Bridge</div>
+      </div>
+      <div class="cc-desc">New in TDS 2.0 (2025). Brings Fusion access to Toad ecosystem. Visual Query Builder. AI Explain. ~$928-1,388/year.</div>
+      <div class="cc-gap"><strong>Gap:</strong> New/unproven. Heavy desktop app. No migration workflow. No PGP, no masking, no reference table extraction.</div>
+      <div class="cc-tag-row">
+        <span class="cc-tag">BIP Bridge</span>
+        <span class="cc-tag">Desktop</span>
+        <span class="cc-tag">Enterprise</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-xs text-muted text-center mt-4">Generic SQL IDEs (SQL Developer, DBeaver, DataGrip, SQLcl) <strong>cannot connect to Oracle Fusion Cloud</strong> — they require SQL*Net, which is blocked.</p>
+  <div class="slide-number">12</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 13: COMPARISON MATRIX -->
+<!-- ============================================ -->
+<section class="slide" id="s13" style="background: var(--surface-alt);">
+  <h2>Feature <span class="accent">Comparison Matrix</span></h2>
+  <p class="slide-subtitle">25 capability dimensions across all Oracle Fusion SQL tools</p>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th class="hl">DFMiner</th>
+        <th>SplashBI SQL</th>
+        <th>CloudSQL</th>
+        <th>OFJDBC+DBeaver</th>
+        <th>FusionDB Connect</th>
+        <th>SQL4Fusion</th>
+        <th>Toad DS Fusion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Oracle Fusion SQL Execution</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+      </tr>
+      <tr>
+        <td>REST API Fallback (70+ tables)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Pro</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cu">?</span></td>
+      </tr>
+      <tr>
+        <td>AI SQL Generation</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="cp">MCP</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Explain</span></td>
+      </tr>
+      <tr>
+        <td>Self-Improving AI (RAG Training)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>PGP Encryption</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Column-Level Data Masking</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>MFA / OAuth2</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cu">?</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">SSO</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Full Audit Trail (30+ actions)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cu">?</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Git Version Control</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Reference Table Export (DB)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Source Table Creation</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Extraction Templates (30+)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Scripts</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>HDL Export (.dat)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Background Execution (Async)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cu">?</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Sched</span></td>
+      </tr>
+      <tr>
+        <td>Multi-Source Connectors (14)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Multi-DB</span></td>
+      </tr>
+      <tr>
+        <td>Data Migration Integration</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+      <tr>
+        <td>Self-Hosted (Docker)</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Desktop</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="cp">Desktop</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cp">Desktop</span></td>
+      </tr>
+      <tr>
+        <td>Web-Based IDE</td>
+        <td class="hl-col"><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+        <td><span class="ck">&#x2713;</span></td>
+        <td><span class="cx">&#x2717;</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="text-xs text-muted text-center mt-4">
+    <span class="ck">&#x2713;</span> Full Support &nbsp;
+    <span class="cp">Label</span> Partial &nbsp;
+    <span class="cx">&#x2717;</span> Not Available &nbsp;
+    <span class="cu">?</span> Unknown
+  </p>
+  <div class="slide-number">13</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 14: UNIQUE DIFFERENTIATORS -->
+<!-- ============================================ -->
+<section class="slide" id="s14" style="background: var(--surface);">
+  <h2>6 Things <span class="gold">Only DFMiner</span> Can Do</h2>
+  <p class="slide-subtitle">Capabilities no competitor can replicate without building an entire migration platform</p>
+
+  <div class="two-col">
+    <div>
+      <ul class="diff-list">
+        <li>
+          <div class="diff-num">1</div>
+          <div class="diff-content">
+            <h4>Extract &#8594; Reference Table &#8594; Cleanse &#8594; Load</h4>
+            <p>Query results flow directly into the Client Data DB as reference or source tables, feeding the full DataForge AI pipeline: profiling, cleansing, enrichment, load, reconciliation. <strong>Zero manual export/import steps.</strong></p>
+          </div>
+        </li>
+        <li>
+          <div class="diff-num">2</div>
+          <div class="diff-content">
+            <h4>BIP SOAP + REST Dual Execution</h4>
+            <p>The only tool with both BIP SOAP passthrough (arbitrary SQL) AND REST API fallback (70+ tables) with smart per-pod routing. Other tools offer BIP-only.</p>
+          </div>
+        </li>
+        <li>
+          <div class="diff-num">3</div>
+          <div class="diff-content">
+            <h4>Self-Improving AI with RAG Pipeline</h4>
+            <p>PGVector embeddings, 4 training data sources, feedback loops, auto-scheduled retraining. AI gets smarter the more your team uses it. No other tool has this.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <ul class="diff-list">
+        <li>
+          <div class="diff-num">4</div>
+          <div class="diff-content">
+            <h4>Complete Enterprise Security Stack</h4>
+            <p>PGP encryption + data masking (6 types) + MFA/OAuth2 + audit trail (30+ actions) + table access control + proxy support. Combined, no competitor offers even two of these.</p>
+          </div>
+        </li>
+        <li>
+          <div class="diff-num">5</div>
+          <div class="diff-content">
+            <h4>14 Multi-Source Connectors</h4>
+            <p>Not just Fusion — extract from Oracle EBS, SQL Server, SAP, Salesforce, Workday, Dynamics, and more. Pluggable adapter framework. Seed packs per legacy system.</p>
+          </div>
+        </li>
+        <li>
+          <div class="diff-num">6</div>
+          <div class="diff-content">
+            <h4>Git Version Control for SQL</h4>
+            <p>GitHub/GitLab/Bitbucket integration. Auto-commit queries. Branch support + PRs. Browse repo files. Full commit history. No other Fusion SQL tool offers this.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">14</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 15: MARKET OPPORTUNITY -->
+<!-- ============================================ -->
+<section class="slide" id="s15" style="background: var(--surface-alt);">
+  <h2>Market <span class="accent">Opportunity</span></h2>
+  <p class="slide-subtitle">Every Oracle Fusion implementation creates demand for data extraction tooling</p>
+
+  <div class="market-grid">
+    <div class="market-card">
+      <div class="mv" style="color: var(--brand-blue);">14,000+</div>
+      <div class="ml">Oracle Fusion Cloud Customers</div>
+      <div class="ms">22% YoY revenue growth</div>
+    </div>
+    <div class="market-card">
+      <div class="mv" style="color: var(--brand-gold);">50-100K</div>
+      <div class="ml">Potential Users (consultants)</div>
+      <div class="ms">5-20 technical users per implementation</div>
+    </div>
+    <div class="market-card">
+      <div class="mv" style="color: var(--brand-emerald);">$2.3B</div>
+      <div class="ml">Fusion Consulting Market (2033)</div>
+      <div class="ms">8.5% CAGR growth</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top: 20px;">
+    <div>
+      <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">&#x1F4C8; Why Now</h3>
+      <div class="feature-card" style="margin-bottom: 12px;">
+        <h4>Oracle Sunsetting EBS</h4>
+        <p>Oracle is pushing all E-Business Suite customers to Fusion Cloud. Every migration = a team that needs SQL access to their new system but can't use SQL Developer anymore.</p>
+      </div>
+      <div class="feature-card" style="margin-bottom: 12px;">
+        <h4>Cloud Migration Boom</h4>
+        <p>$0.3 trillion market in 2025 &#8594; $1.03 trillion by 2030. 85%+ of enterprises going cloud-first. Oracle Fusion ERP revenue up 22% YoY.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Compliance Pressure</h4>
+        <p>SOX, GDPR, DORA regulations demand audited, encrypted data extraction during migrations. DFMiner is the only Fusion SQL tool built for this.</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">&#x1F3AF; Strategic Positioning</h3>
+      <div class="solution-block">
+        <h3>Data Migration Teams</h3>
+        <p>DFMiner is the <strong>only SQL IDE that feeds directly into a data migration pipeline</strong>. Extract reference data from Fusion &#8594; save as ref table &#8594; use in transformation rules &#8594; load back to Fusion. No competitor can offer this without building an entire platform.</p>
+      </div>
+      <div class="solution-block" style="background: #eff6ff; border-color: #93c5fd;">
+        <h3 style="color: #1e40af;">Oracle Fusion Consultants</h3>
+        <p style="color: #1e3a5f;">Professional-grade SQL IDE with query templates, schema browser, AI assistance, and enterprise security. Self-hosted Docker deployment = data sovereignty for clients.</p>
+      </div>
+      <div class="solution-block" style="background: #fefce8; border-color: #fde047;">
+        <h3 style="color: #854d0e;">System Integrators</h3>
+        <p style="color: #713f12;">Standardized tooling across all Fusion projects. 14 multi-source connectors for legacy data extraction. Seed packs per legacy system (SAP, Oracle EBS, Salesforce).</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">15</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SLIDE 16: CTA -->
+<!-- ============================================ -->
+<section class="slide slide-cta" id="s16">
+  <div class="dfm-logo" style="font-size: 64px; margin-bottom: 12px;"><span class="df">DF</span><span class="miner">Miner</span></div>
+  <h2 style="font-size: 36px; margin-bottom: 8px;">The SQL IDE Oracle Fusion Cloud Deserves</h2>
+  <div class="cta-sub">Query. Extract. Govern. Migrate.</div>
+
+  <div class="cta-stats">
+    <div class="cta-stat">
+      <div class="cv">65+</div>
+      <div class="cl">API Endpoints</div>
+    </div>
+    <div class="cta-stat">
+      <div class="cv">14</div>
+      <div class="cl">Source Connectors</div>
+    </div>
+    <div class="cta-stat">
+      <div class="cv">30+</div>
+      <div class="cl">Extraction Templates</div>
+    </div>
+    <div class="cta-stat">
+      <div class="cv">248+</div>
+      <div class="cl">Tests Passing</div>
+    </div>
+    <div class="cta-stat">
+      <div class="cv">0</div>
+      <div class="cl">Competitors Match This</div>
+    </div>
+  </div>
+
+  <div style="max-width: 680px; margin: 0 auto 30px; padding: 24px; border: 1px solid #334155; border-radius: 14px; text-align: left;">
+    <div style="font-size: 13px; font-weight: 600; color: #D4A574; margin-bottom: 10px;">DFMiner capabilities no competitor can match:</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; color: #94a3b8;">
+      <div>&#x2713; BIP SOAP + REST Dual Execution</div>
+      <div>&#x2713; Self-Improving AI (RAG Pipeline)</div>
+      <div>&#x2713; Reference Table &#8594; Migration Pipeline</div>
+      <div>&#x2713; PGP Encryption + Data Masking</div>
+      <div>&#x2713; 14 Multi-Source Connectors</div>
+      <div>&#x2713; MFA/OAuth2 + Full Audit Trail</div>
+      <div>&#x2713; Git Version Control for SQL</div>
+      <div>&#x2713; Self-Hosted Docker Deployment</div>
+      <div>&#x2713; 30+ Extraction Templates + Seed Packs</div>
+      <div>&#x2713; HDL Export (.dat) for HCM Data Loader</div>
+    </div>
+  </div>
+
+  <div style="font-size: 13px; color: #475569; margin-top: 30px;">
+    Part of <strong style="color: #60a5fa;">DataForge AI</strong> — Data Conversion & Governance Workbench<br>
+    <span style="font-size: 11px; color: #334155;">Confidential &bull; March 2026</span>
+  </div>
+  <div class="slide-number" style="color: #334155;">16</div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navContainer = document.getElementById('navDots');
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot';
+    dot.title = `Slide ${i + 1}`;
+    dot.addEventListener('click', () => slide.scrollIntoView({ behavior: 'smooth' }));
+    navContainer.appendChild(dot);
+  });
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(slides).indexOf(entry.target);
+        document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+  slides.forEach(s => navObserver.observe(s));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const cur = Array.from(slides).find(s => { const r = s.getBoundingClientRect(); return r.top >= -100 && r.top < window.innerHeight / 2; });
+    const idx = Array.from(slides).indexOf(cur);
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') && idx < slides.length - 1) { e.preventDefault(); slides[idx + 1].scrollIntoView({ behavior: 'smooth' }); }
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowLeft') && idx > 0) { e.preventDefault(); slides[idx - 1].scrollIntoView({ behavior: 'smooth' }); }
+  });
+
+  // ---- SCROLL-TRIGGERED ANIMATIONS ----
+  // Auto-tag elements for animation
+  document.querySelectorAll('.feature-card, .stat-card, .comp-card, .sec-card, .market-card, .conn-badge, .problem-block, .solution-block, .code-block, .pipe-step, .diff-list > li, .access-table, .comp-table').forEach(el => {
+    el.classList.add('anim-item');
+  });
+
+  // Tag parents as stagger containers
+  document.querySelectorAll('.feature-grid, .stats-row, .comp-grid, .security-grid, .connector-row, .market-grid, .diff-list, .pipeline').forEach(el => {
+    el.classList.add('anim-stagger');
+  });
+
+  // Also animate headings and subtitles in content slides
+  document.querySelectorAll('.slide:not(.slide-title):not(.slide-section):not(.slide-cta) > h2, .slide:not(.slide-title):not(.slide-section):not(.slide-cta) > .slide-subtitle').forEach(el => {
+    el.classList.add('anim-item');
+  });
+
+  // Intersection Observer for scroll animations
+  const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  document.querySelectorAll('.anim-item').forEach(el => animObserver.observe(el));
+
+  // Animated number counting for stat values
+  function animateNumber(el) {
+    const text = el.textContent.trim();
+    const match = text.match(/^([\d,.]+)([+%BMKs]*\s*.*)$/);
+    if (!match) return;
+    const target = parseFloat(match[1].replace(/,/g, ''));
+    const suffix = match[2];
+    const duration = 1200;
+    const start = performance.now();
+    const step = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      const current = Math.round(target * eased);
+      el.textContent = current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = 'true';
+        animateNumber(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-value, .cv, .mv').forEach(el => statObserver.observe(el));
+</script>
+</body>
+</html>

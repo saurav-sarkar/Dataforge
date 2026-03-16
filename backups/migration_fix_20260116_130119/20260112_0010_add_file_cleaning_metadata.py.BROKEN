@@ -1,0 +1,132 @@
+"""Add file cleaning metadata columns
+
+Revision ID: 20260112_0010_add_file_cleaning_metadata
+Revises: 20260107_0009_create_files_catalog
+Create Date: 2026-01-12 10:00:00.000000
+
+"""
+from alembic import op
+import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
+
+# revision identifiers, used by Alembic.
+revision = '20260112_0010_add_file_cleaning_metadata'
+down_revision = '20260107_0009_create_files_catalog'  # Replace with actual previous revision
+branch_labels = None
+depends_on = None
+
+
+def upgrade():
+    """
+    Add columns to file_catalog table for tracking data cleaning operations
+    
+    New columns:
+    - cleaning_execution_id: Link to rule_executions table
+    - quality_score: Overall data quality score (0-100)
+    - cleaning_status: Status of cleaning operation
+    - cleaned_at: Timestamp when cleaning completed
+    - error_message: Error message if cleaning failed
+    """
+    # Add cleaning_execution_id column
+    op.add_column(
+        'file_catalog',
+        sa.Column(
+            'cleaning_execution_id',
+            postgresql.UUID(as_uuid=True),
+            nullable=True,
+            comment='Foreign key to rule_executions table'
+        )
+    )
+    
+    # Add foreign key constraint
+    op.create_foreign_key(
+        'fk_file_catalog_cleaning_execution',
+        'file_catalog',
+        'rule_executions',
+        ['cleaning_execution_id'],
+        ['id'],
+        ondelete='SET NULL'
+    )
+    
+    # Add quality_score column
+    op.add_column(
+        'file_catalog',
+        sa.Column(
+            'quality_score',
+            sa.DECIMAL(precision=5, scale=2),
+            nullable=True,
+            comment='Overall data quality score (0-100)'
+        )
+    )
+    
+    # Add cleaning_status column
+    op.add_column(
+        'file_catalog',
+        sa.Column(
+            'cleaning_status',
+            sa.VARCHAR(length=50),
+            nullable=True,
+            comment='Status: PENDING, RUNNING, COMPLETED, FAILED'
+        )
+    )
+    
+    # Add cleaned_at column
+    op.add_column(
+        'file_catalog',
+        sa.Column(
+            'cleaned_at',
+            sa.TIMESTAMP(timezone=True),
+            nullable=True,
+            comment='Timestamp when cleaning completed'
+        )
+    )
+    
+    # Add error_message column
+    op.add_column(
+        'file_catalog',
+        sa.Column(
+            'error_message',
+            sa.TEXT,
+            nullable=True,
+            comment='Error message if cleaning failed'
+        )
+    )
+    
+    # Create index on cleaning_status for faster queries
+    op.create_index(
+        'ix_file_catalog_cleaning_status',
+        'file_catalog',
+        ['cleaning_status'],
+        unique=False
+    )
+    
+    # Create index on quality_score for filtering
+    op.create_index(
+        'ix_file_catalog_quality_score',
+        'file_catalog',
+        ['quality_score'],
+        unique=False
+    )
+    
+    print("✓ Added file cleaning metadata columns to file_catalog")
+
+
+def downgrade():
+    """
+    Remove file cleaning metadata columns
+    """
+    # Drop indexes
+    op.drop_index('ix_file_catalog_quality_score', table_name='file_catalog')
+    op.drop_index('ix_file_catalog_cleaning_status', table_name='file_catalog')
+    
+    # Drop columns
+    op.drop_column('file_catalog', 'error_message')
+    op.drop_column('file_catalog', 'cleaned_at')
+    op.drop_column('file_catalog', 'cleaning_status')
+    op.drop_column('file_catalog', 'quality_score')
+    
+    # Drop foreign key and column
+    op.drop_constraint('fk_file_catalog_cleaning_execution', 'file_catalog', type_='foreignkey')
+    op.drop_column('file_catalog', 'cleaning_execution_id')
+    
+    print("✓ Removed file cleaning metadata columns from file_catalog")

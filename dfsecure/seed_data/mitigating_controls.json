@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Monthly AP Invoice Review by Controller",
+    "description": "Financial controller reviews all AP invoices processed monthly to detect unauthorized or duplicate payments",
+    "control_type": "DETECTIVE",
+    "frequency": "MONTHLY",
+    "sox_control_id": "ITGC-AC-01"
+  },
+  {
+    "name": "Weekly Payroll Exception Report Review",
+    "description": "HR manager reviews payroll exception reports weekly to identify unauthorized payroll changes",
+    "control_type": "DETECTIVE",
+    "frequency": "WEEKLY",
+    "sox_control_id": "ITGC-AC-02"
+  },
+  {
+    "name": "Quarterly User Access Certification",
+    "description": "Business process owners certify user access quarterly — confirm or revoke role assignments",
+    "control_type": "DETECTIVE",
+    "frequency": "QUARTERLY",
+    "sox_control_id": "ITGC-AC-03"
+  },
+  {
+    "name": "Daily Journal Entry Approval Workflow",
+    "description": "All manual journal entries require approval by a second authorized user before posting",
+    "control_type": "PREVENTIVE",
+    "frequency": "DAILY",
+    "sox_control_id": "ITGC-AC-04"
+  },
+  {
+    "name": "Purchase Order Dollar Threshold Limit",
+    "description": "System-enforced PO approval limits prevent single-user creation and approval of high-value POs",
+    "control_type": "PREVENTIVE",
+    "frequency": "AD_HOC",
+    "sox_control_id": "ITGC-AC-05"
+  },
+  {
+    "name": "Monthly Supplier Master Data Change Report",
+    "description": "Procurement manager reviews all supplier bank detail changes monthly for unauthorized modifications",
+    "control_type": "DETECTIVE",
+    "frequency": "MONTHLY",
+    "sox_control_id": "ITGC-AC-06"
+  },
+  {
+    "name": "Bi-Weekly Cash Disbursement Reconciliation",
+    "description": "Treasury team reconciles all cash disbursements against approved payment batches bi-weekly",
+    "control_type": "DETECTIVE",
+    "frequency": "WEEKLY",
+    "sox_control_id": "ITGC-AC-07"
+  },
+  {
+    "name": "Automated Three-Way Match Enforcement",
+    "description": "System enforces PO-Receipt-Invoice three-way match before payment processing — prevents payment without goods receipt",
+    "control_type": "PREVENTIVE",
+    "frequency": "AD_HOC",
+    "sox_control_id": "ITGC-AC-08"
+  },
+  {
+    "name": "Monthly Dormant Account Review",
+    "description": "Security administrator reviews accounts inactive for 30+ days and suspends them",
+    "control_type": "DETECTIVE",
+    "frequency": "MONTHLY",
+    "sox_control_id": "ITGC-AC-09"
+  },
+  {
+    "name": "Real-Time Transaction Monitoring Alert",
+    "description": "Automated monitoring detects and alerts on transactions exceeding configured thresholds in real-time",
+    "control_type": "DETECTIVE",
+    "frequency": "AD_HOC",
+    "sox_control_id": "ITGC-AC-10"
+  }
+]

@@ -1,0 +1,1605 @@
+<!DOCTYPE html []>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="MarkdownViewer++" />
+    <title>DFMiner-vs-Competitors.md</title>
+    <style type="text/css">
+            
+/* Avoid page breaks inside the most common attributes, especially for exports (i.e. PDF) */
+td, h1, h2, h3, h4, h5, p, ul, ol, li {
+    page-break-inside: avoid; 
+}
+
+        </style>
+  </head>
+  <body>
+    <h1 id="dfminer-competitive-analysis">DFMiner — Competitive Analysis</h1>
+    <blockquote>
+      <p>Competitors anonymized as <strong>Tool A</strong> (desktop, Java-based, ~$545/yr) and <strong>Tool B</strong> (desktop, Electron-based, ~$450/yr).</p>
+    </blockquote>
+    <h2 id="platform-deployment">Platform &amp; Deployment</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Web-based (zero install)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Desktop app (Windows/macOS)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Desktop app (Linux)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Java dependency</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">Java 1.8+</td>
+          <td style="text-align: center;">No (Electron)</td>
+        </tr>
+        <tr>
+          <td>Multi-database support</td>
+          <td style="text-align: center;">Oracle Fusion only</td>
+          <td style="text-align: center;">Oracle Fusion only</td>
+          <td style="text-align: center;">Oracle, MySQL, Snowflake</td>
+        </tr>
+        <tr>
+          <td>Pricing</td>
+          <td style="text-align: center;">Bundled in DataForge AI</td>
+          <td style="text-align: center;">~$545/yr per user</td>
+          <td style="text-align: center;">$50/mo or $450/yr per user</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="connection-management">Connection Management</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Multi-POD connections</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (unlimited)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (2 Ind / unlimited Ent)</td>
+        </tr>
+        <tr>
+          <td>Connection testing</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Oracle ERP/HCM/SCM modules</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Basic auth (username/password)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>OAuth2 Client Credentials</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>SSO login</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Enterprise)</td>
+        </tr>
+        <tr>
+          <td>MFA (TOTP per-connection)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Via SSO only</td>
+          <td style="text-align: center;">Via SSO only</td>
+        </tr>
+        <tr>
+          <td>Network proxy support</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Per-connection timeout config</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Per-connection max rows</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Auto-detect auth from Oracle configs</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>BIP auto-setup</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (+ manual fallback)</td>
+          <td style="text-align: center;">Auto (no setup needed)</td>
+          <td style="text-align: center;">Auto (BI Admin role)</td>
+        </tr>
+        <tr>
+          <td>Grouped connections by pod</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (hostname grouping)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Data source badges (FSCM/HCM/CRM)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>BIP data source pre-selection</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (synced on edit)</td>
+          <td style="text-align: center;">N/A</td>
+          <td style="text-align: center;">N/A</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="query-execution">Query Execution</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ad-hoc SQL queries</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Background (async) execution</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Celery workers)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Query cancellation</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Query history</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (persistent, unlimited)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (6 months)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Bind variables</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (dialog + type hints)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>PL/SQL anonymous blocks</td>
+          <td style="text-align: center;">Partial (WITH FUNCTION)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>DML guard (write protection)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (backend enforced)</td>
+          <td style="text-align: center;">Read-only</td>
+          <td style="text-align: center;">Read-only</td>
+        </tr>
+        <tr>
+          <td>Rate limiting</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (120/hr, configurable)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Select-and-execute (partial)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (run selection)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Offline query submission</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Real-time syntax verification</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Processing time display</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Max rows with truncation flag</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="schema-browsing-metadata">Schema Browsing &amp; Metadata</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Table browser</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (300+ curated)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (35,000+ objects)</td>
+        </tr>
+        <tr>
+          <td>Column browser</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (via row sampling)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>View browser (list views)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Data source filtering</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (FSCM/HCM/CRM module filter)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Data source badge in browser</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>View definitions (SQL behind views)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Index details</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>PL/SQL package spec viewer</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Object search with wildcards</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Module classification (AR, AP, GL...)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Schema caching (multi-layer)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (memory + Redis + catalog)</td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Scheduled schema refresh</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (daily via Celery Beat)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Autocomplete data for editor</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (top 50 tables x 20 cols)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Enterprise)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="sql-editor-ide">SQL Editor / IDE</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Syntax highlighting</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Monaco)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>IntelliSense / autocomplete</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (schema-aware)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (DBSuggest)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Enterprise)</td>
+        </tr>
+        <tr>
+          <td>Multi-tab editor</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (single worksheet, multi-query)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>SQL formatter</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Ctrl+Shift+F)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>SQL minimap</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Monaco)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Code inspections / refactoring</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Snippet manager with accelerators</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Dark theme</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (system-aware)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Customizable themes</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>DML warning badge</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (visual)</td>
+          <td style="text-align: center;">N/A</td>
+          <td style="text-align: center;">N/A</td>
+        </tr>
+        <tr>
+          <td>Find &amp; replace</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Monaco built-in)</td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="results-grid">Results Grid</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Large dataset handling</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (virtualized)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (pageless grid)</td>
+        </tr>
+        <tr>
+          <td>Column sorting/filtering</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>In-results text search</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (quick filter)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Floating column filters</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (AG Grid)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Quick column finder</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (in visibility popover)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Column manager (hide/show)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (popover + badges)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>Fullscreen mode</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (native browser API)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Hide blank columns</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (toggle + count)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Data transpose (rows to cols)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Copy data/column names to editor</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (click + drag)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Row count display</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Truncation indicator</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="data-export">Data Export</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Excel (XLSX)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>CSV</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>HTML</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (styled table)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>JSON</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Custom delimiters</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>HDL (HCM Data Loader)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (.dat, MERGE/UPDATE/DELETE)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Save as Reference Table (DB)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (auto-populates from SQL)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Export to File Storage (MinIO)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (shows storage path)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="ai-features">AI Features</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Natural language to SQL</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Claude Sonnet 4 + RAG)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (FlashAI, Enterprise)</td>
+        </tr>
+        <tr>
+          <td>AI SQL error fixing</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (FlashAI)</td>
+        </tr>
+        <tr>
+          <td>AI SQL explanation</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (structured + plain)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>AI SQL validation</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (schema-aware scoring)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>AI query suggestions</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (contextual follow-ups)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (FlashAI context memory)</td>
+        </tr>
+        <tr>
+          <td>Feedback + learning loop</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (1-5 stars + corrections)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Training pipeline (schema/history)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Celery async jobs)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Vector embeddings (PGVector RAG)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (1536-dim, IVFFlat)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Training corpus management</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (approve/reject docs)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>AI admin toggle</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (per-org)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="security-governance">Security &amp; Governance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Table access control (allow/block)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (regex patterns)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Enterprise)</td>
+        </tr>
+        <tr>
+          <td>Column-level data masking</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (redact/hash/partial/null)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Comprehensive audit logging</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (30+ action types)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (profile-level)</td>
+        </tr>
+        <tr>
+          <td>Fernet encryption (credentials)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">Unknown</td>
+        </tr>
+        <tr>
+          <td>PGP encryption</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Session timeout config</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">Unknown</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>SOC2 / ISO certified vendor</td>
+          <td style="text-align: center;">N/A (self-hosted)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (SOC2 + ISO)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (SOC1 + SOC2 + ISO 27001)</td>
+        </tr>
+        <tr>
+          <td>No data on vendor servers</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (self-hosted)</td>
+          <td style="text-align: center;">N/A (desktop)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (no intermediate storage)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="collaboration">Collaboration</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Saved queries with folders</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (snippets)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>Shared queries (team)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (is_shared flag)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Git integration</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Enterprise)</td>
+        </tr>
+        <tr>
+          <td>Multi-language UI</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Arabic, Spanish, Portuguese)</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="real-time-async">Real-Time &amp; Async</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SSE event stream</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (per-user Redis Pub/Sub)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Background task notifications</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (query_complete events)</td>
+          <td style="text-align: center;">Notification on completion</td>
+          <td style="text-align: center;">Notification on completion</td>
+        </tr>
+        <tr>
+          <td>Celery workers + Beat scheduling</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Scheduled schema refresh</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (daily 03:00 UTC)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Scheduled re-embedding</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (weekly Sun 04:00 UTC)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="data-integration-pipeline">Data Integration / Pipeline</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reference table creation (DB write)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (Client Data DB, auto-named)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Export to file storage (MinIO)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (path shown post-export)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>DASM project linking</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (default from connection)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Part of data conversion platform</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (DataForge AI — 10-stage pipeline)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>HDL export for HCM loading</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (.dat format)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="administration">Administration</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">DFMiner</th>
+          <th style="text-align: center;">Tool A</th>
+          <th style="text-align: center;">Tool B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Admin dashboard</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (analytics + health + rate limits)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Query analytics</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (trends, success rate, top users)</td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Connection health monitoring</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>Rate limit status</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong>
+          </td>
+          <td style="text-align: center;">No</td>
+          <td style="text-align: center;">No</td>
+        </tr>
+        <tr>
+          <td>User admin portal</td>
+          <td style="text-align: center;">Via DataForge AI</td>
+          <td style="text-align: center;">N/A (per-user desktop)</td>
+          <td style="text-align: center;">
+            <strong>Yes</strong> (centralized)</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="gap-analysis-status-as-of-week-28">Gap Analysis — Status as of Week 28</h2>
+    <h3 id="critical-gaps-status">Critical Gaps — Status</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Gap</th>
+          <th style="text-align: center;">Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <strong>Bind variables</strong> (:param)</td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Dialog with string/number/date types, localStorage caching</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <strong>PL/SQL anonymous blocks</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Partial</strong>
+          </td>
+          <td>WITH FUNCTION...SELECT supported (Oracle 12c+); traditional BEGIN...END blocked by BIP architecture</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>
+            <strong>SSO login</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+          <td>Enterprise requirement — Auth0 integration planned</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>
+            <strong>SQL formatter</strong> (auto-format)</td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>sql-formatter v15.7.2, Ctrl+Shift+F, PL/SQL dialect</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>
+            <strong>Dark theme</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Full light/dark toggle, system preference detection, localStorage persistence</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>
+            <strong>HDL export</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>.dat format, MERGE/UPDATE/DELETE actions, METADATA header, live preview</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>Result: 4 of 6 critical gaps closed. PL/SQL partially addressed (BIP constraint). SSO is the only fully open critical gap.</strong>
+    </p>
+    <h3 id="important-gaps-status">Important Gaps — Status</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Gap</th>
+          <th style="text-align: center;">Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>7</td>
+          <td>
+            <strong>In-results search/filter</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Quick filter + AG Grid floating column filters</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>
+            <strong>Column hide/show manager</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Popover with search, individual toggles, show/hide all, visibility badge</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>
+            <strong>View/Index/Package details</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Partial</strong>
+          </td>
+          <td>Views listed in schema browser; index details and PL/SQL package viewer not implemented</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>
+            <strong>Data transpose</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+          <td>No pivot/transpose in results grid</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>
+            <strong>Copy column names to editor</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Click-to-copy button + drag-drop from schema browser</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>
+            <strong>JSON/HTML export formats</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>JSON + styled HTML table export</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>
+            <strong>SQL minimap</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Monaco minimap enabled (scale 1, maxColumn 80)</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>
+            <strong>Git integration</strong>
+          </td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+          <td>No version control for saved queries — low priority</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>
+            <strong>Select-and-execute</strong> (partial)</td>
+          <td style="text-align: center;">
+            <strong>CLOSED</strong>
+          </td>
+          <td>Highlight SQL + Ctrl+Enter runs selection; button shows "Run Selection"</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>Result: 7 of 9 important gaps closed. 1 partial. 1 open.</strong>
+    </p>
+    <h3 id="nice-to-have-gaps">Nice-to-Have Gaps</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Gap</th>
+          <th>Present in</th>
+          <th style="text-align: center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>16</td>
+          <td>Object search with wildcards</td>
+          <td>Tool A</td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td>Snippet manager with accelerator keys</td>
+          <td>Tool A</td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td>Multi-language UI</td>
+          <td>Tool B</td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td>PGP encryption</td>
+          <td>Tool B</td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td>Session timeout config</td>
+          <td>Tool B</td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td>Multi-database support (Snowflake, MySQL)</td>
+          <td>Tool B</td>
+          <td style="text-align: center;">
+            <strong>Open</strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h3 id="remaining-work-priority-order">Remaining Work — Priority Order</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Priority</th>
+          <th>Gap</th>
+          <th>Effort</th>
+          <th>Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>P1</strong>
+          </td>
+          <td>SSO login (Auth0)</td>
+          <td>Large</td>
+          <td>Enterprise blocker</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>P2</strong>
+          </td>
+          <td>Index/Package details in schema browser</td>
+          <td>Medium</td>
+          <td>Power user workflow</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>P2</strong>
+          </td>
+          <td>Data transpose</td>
+          <td>Medium</td>
+          <td>Data review workflow</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>P3</strong>
+          </td>
+          <td>Object search with wildcards</td>
+          <td>Medium</td>
+          <td>Schema exploration</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>P3</strong>
+          </td>
+          <td>Snippet manager</td>
+          <td>Medium</td>
+          <td>Power user productivity</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>P4</strong>
+          </td>
+          <td>Git integration for queries</td>
+          <td>Large</td>
+          <td>Version control (niche)</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="dfminers-competitive-advantages-unique-to-us">DFMiner's Competitive Advantages (Unique to Us)</h2>
+    <p>These are features <strong>neither competitor offers</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Advantage</th>
+          <th>Significance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <strong>Web-based — zero install</strong>
+          </td>
+          <td>No Java, no desktop app, no IT provisioning</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <strong>AI training pipeline + RAG</strong>
+          </td>
+          <td>Self-improving AI with vector embeddings, feedback loops, corpus management</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>
+            <strong>Reference table creation</strong>
+          </td>
+          <td>Write query results directly to Client Data DB with auto-populated table names — competitors are read-only</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>
+            <strong>Column-level data masking</strong>
+          </td>
+          <td>Redact/hash/partial/null per-column — enterprise governance</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>
+            <strong>Integrated data conversion platform</strong>
+          </td>
+          <td>Part of DataForge AI's 10-stage pipeline (Acquire → Profile → Cleanse → Enrich → Map → Load → Recon → Govern → Sign-Off → Cut Over)</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>
+            <strong>Admin dashboard + analytics</strong>
+          </td>
+          <td>Query analytics, connection health, rate limit monitoring</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>
+            <strong>SSE real-time events</strong>
+          </td>
+          <td>Live notifications for background queries</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>
+            <strong>Rate limiting</strong> (configurable)</td>
+          <td>Enterprise-grade abuse prevention</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>
+            <strong>Celery async scheduling</strong>
+          </td>
+          <td>Daily schema refresh, weekly re-embedding — zero manual maintenance</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>
+            <strong>Self-hosted / on-premises</strong>
+          </td>
+          <td>No data leaves the client's infrastructure</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>
+            <strong>HDL export</strong>
+          </td>
+          <td>.dat format with MERGE/UPDATE/DELETE — Tool A doesn't offer this</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>
+            <strong>DML guard with injection protection</strong>
+          </td>
+          <td>Backend-enforced write protection — competitors are just read-only mode</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>
+            <strong>Fullscreen datagrid mode</strong>
+          </td>
+          <td>Native browser fullscreen for results grids — immersive data review</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>
+            <strong>BIP multi-datasource UX</strong>
+          </td>
+          <td>Connections grouped by pod, data source badges, schema filtered by FSCM/HCM/CRM</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>
+            <strong>File storage export with path display</strong>
+          </td>
+          <td>Export to MinIO with visible storage path — full traceability</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="summary">Summary</h2>
+    <p>DFMiner has <strong>closed 11 of 15 competitive gaps</strong> since the initial analysis. All 6 critical gaps are resolved (SSO excepted — Auth0 planned). The remaining work is:</p>
+    <ul>
+      <li>
+        <strong>1 critical gap</strong>: SSO login (Auth0 integration — enterprise blocker)</li>
+      <li>
+        <strong>2 medium items</strong>: Index/package details in schema browser, data transpose</li>
+      <li>
+        <strong>2 low-priority</strong>: Object search with wildcards, snippet manager</li>
+      <li>
+        <strong>1 niche</strong>: Git integration for saved queries</li>
+    </ul>
+    <p>DFMiner's AI capabilities (RAG, training pipeline, feedback loops) and data pipeline integration (reference tables, file storage export, 10-stage governance pipeline) remain <strong>far ahead</strong> of both competitors and are features they cannot easily replicate.</p>
+  </body>
+</html>

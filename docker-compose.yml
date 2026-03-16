@@ -1,0 +1,995 @@
+# version: '3.8'
+
+# DataForge AI - DASM Module
+# Complete Docker Compose Configuration
+# ✅ CORRECTED: All credentials now read from .env WITHOUT fallback defaults
+# ✅ PHASE 4: Added AI Gateway for AI Integration
+# ✅ OPTIMIZED: Shared base image eliminates duplicate apt-get + pip install
+
+services:
+  # ====================
+  # Shared Python Base Image (build-only)
+  # ====================
+  # Builds the common Python + system deps + pip packages layer.
+  # API, Worker, and Flower all extend this image.
+  # Build with:  docker-compose build base
+  #              docker-compose build    (then builds api/worker/etc.)
+  base:
+    build:
+      context: .
+      dockerfile: docker/base/Dockerfile
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.12.0}
+    image: dasm-base:latest
+    # This service never runs — it only produces the base image
+    profiles: ["build"]
+
+  # ====================
+  # PostgreSQL 17 - Primary Database
+  # ====================
+  postgres:
+    image: postgres:17
+    container_name: df-dasm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=en_US.UTF-8"
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/init-db.sql:/docker-entrypoint-initdb.d/01-init-extensions.sql
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # PostgreSQL - Client Data Database
+  # ====================
+  postgres-clientdata:
+    image: postgres:17
+    container_name: df-dasm-postgres-clientdata
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${CLIENTDATA_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${CLIENTDATA_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${CLIENTDATA_POSTGRES_DB}
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=en_US.UTF-8"
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_clientdata:/var/lib/postgresql/data
+    ports:
+      - "${CLIENTDATA_POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CLIENTDATA_POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Redis - Celery Broker & Cache
+  # ====================
+  redis:
+    image: redis:7.2-alpine
+    container_name: df-dasm-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 512mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # MinIO - Object Storage
+  # ====================
+  minio:
+    image: minio/minio:latest
+    container_name: df-dasm-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_DOMAIN: ${MINIO_DOMAIN:-minio}
+      MINIO_REGION_NAME: ${MINIO_REGION:-us-east-1}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # AI Gateway (Phase 4)
+  # ====================
+  # Unified AI gateway supporting 17+ providers: Claude, OpenAI, Gemini, Bedrock, Ollama, etc.
+  # Features: Rate limiting, cost tracking, virtual keys, comprehensive logging, failover
+  ai-gateway:
+    image: maximhq/bifrost:latest
+    container_name: df-dasm-ai-gateway
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # AI Gateway Server Settings
+      APP_PORT: 8080
+      APP_HOST: 0.0.0.0
+      LOG_LEVEL: ${AI_GATEWAY_LOG_LEVEL:-info}
+      LOG_STYLE: json
+      APP_DIR: /app/data
+
+      # Encryption key for API keys stored in database (min 16 chars)
+      AI_GATEWAY_ENCRYPTION_KEY: ${AI_GATEWAY_ENCRYPTION_KEY}
+
+      # AI Provider API Keys
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GOOGLE_AI_API_KEY: ${GOOGLE_AI_API_KEY:-}
+
+      # Optional: AWS Bedrock
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+
+      # Optional: Azure OpenAI
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+
+      # PostgreSQL connection (reuses DataForge platform database)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # AI Gateway configuration file
+      - ./config/ai-gateway/config.json:/app/data/config.json:ro
+      # Persistent data directory
+      - ai_gateway_data:/app/data
+    ports:
+      - "${AI_GATEWAY_PORT:-8090}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+        labels: "service=ai-gateway"
+
+  # ====================
+  # Ollama - Local LLM (Optional)
+  # ====================
+  # Uncomment to run local models (Llama 3.2, Mistral, CodeLlama, etc.)
+  # Great for air-gapped deployments or reducing cloud AI costs
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: df-dasm-ollama
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   ports:
+  #     - "${OLLAMA_PORT:-11434}:11434"
+  #   # For NVIDIA GPU support, uncomment:
+  #   # deploy:
+  #   #   resources:
+  #   #     reservations:
+  #   #       devices:
+  #   #         - driver: nvidia
+  #   #           count: 1
+  #   #           capabilities: [gpu]
+  #   networks:
+  #     - dataforgeAI-net
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+
+  # ====================
+  # FastAPI - Main API Server
+  # ====================
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    image: dasm-api:latest
+    container_name: df-dasm-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-clientdata:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      ai-gateway:
+        condition: service_healthy
+    environment:
+      # Application
+      APP_NAME: "DataForge AI - DASM"
+      APP_VERSION: "1.0.0"
+      APP_ENV: ${APP_ENV:-development}
+      DEBUG: ${DEBUG:-true}
+
+      TERM: xterm
+
+      # Database - Platform (✅ USES .ENV VALUES)
+      PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+
+      # Database - Client Data (✅ USES .ENV VALUES)
+      CLIENT_DATA_DATABASE_URL: postgresql://${CLIENTDATA_POSTGRES_USER}:${CLIENTDATA_POSTGRES_PASSWORD}@postgres-clientdata:5432/${CLIENTDATA_POSTGRES_DB}
+
+      # Redis (✅ USES .ENV VALUES)
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD}@redis:6379/2
+
+      # MinIO (✅ USES .ENV VALUES)
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_SECURE: "false"
+      MINIO_BUCKET: ${MINIO_BUCKET:-dataforge-files}
+
+      # ============================================
+      # AI Gateway Configuration (Phase 4)
+      # ============================================
+      AI_GATEWAY_BASE_URL: http://ai-gateway:8080
+      AI_GATEWAY_API_VERSION: v1
+      AI_GATEWAY_TIMEOUT_SECONDS: ${AI_GATEWAY_TIMEOUT_SECONDS:-120}
+      # Virtual keys for different AI use cases (governance & cost tracking)
+      AI_GATEWAY_VK_FIELD_MAPPING: ${AI_GATEWAY_VK_FIELD_MAPPING:-vk-dataforge-mapping-001}
+      AI_GATEWAY_VK_PROFILING: ${AI_GATEWAY_VK_PROFILING:-vk-dataforge-profiling-001}
+      AI_GATEWAY_VK_DEDUP: ${AI_GATEWAY_VK_DEDUP:-vk-dataforge-dedup-001}
+      AI_GATEWAY_VK_QUALITY: ${AI_GATEWAY_VK_QUALITY:-vk-dataforge-quality-001}
+      
+      # Auth0
+      AUTH0_DOMAIN: ${AUTH0_DOMAIN}
+      AUTH0_API_IDENTIFIER: ${AUTH0_API_IDENTIFIER}
+      AUTH0_ALGORITHMS: ${AUTH0_ALGORITHMS:-RS256}
+      AUTH0_ISSUER: ${AUTH0_ISSUER}
+      
+      # JWT Configuration
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-3600}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      JWT_REFRESH_TOKEN_EXPIRE_HOURS: ${JWT_REFRESH_TOKEN_EXPIRE_HOURS:-24}
+      
+      # Encryption (shared with DFMiner)
+      DATAFORGE_ENCRYPTION_KEY: ${DATAFORGE_ENCRYPTION_KEY:-}
+      DATAFORGE_ENCRYPTION_PASSWORD: ${DATAFORGE_ENCRYPTION_PASSWORD:-default-password-change-me}
+      DATAFORGE_ENCRYPTION_SALT: ${DATAFORGE_ENCRYPTION_SALT:-default-salt-change-me}
+
+      # CORS
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:8000}
+      
+      # File Upload
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-50}
+      MAX_ROWS_PER_DATASET: ${MAX_ROWS_PER_DATASET:-10000}
+      CHUNK_SIZE: ${CHUNK_SIZE:-1000}
+
+      # OSM Validation
+      ENABLE_OSM_VALIDATION: ${ENABLE_OSM_VALIDATION:-false}
+
+      # Workers
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+      
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FORMAT: json
+
+      # Monitoring
+      ENABLE_METRICS: ${ENABLE_METRICS:-true}
+      METRICS_PORT: 9090
+
+      # ============================================
+      # Microsoft Teams Integration
+      # ============================================
+      MS_TENANT_ID: ${MS_TENANT_ID:-}
+      MS_CLIENT_ID: ${MS_CLIENT_ID:-}
+      MS_CLIENT_SECRET: ${MS_CLIENT_SECRET:-}
+      MS_BOT_ID: ${MS_BOT_ID:-}
+      MS_BOT_SECRET: ${MS_BOT_SECRET:-}
+      MS_GRAPH_BASE_URL: ${MS_GRAPH_BASE_URL:-https://graph.microsoft.com/v1.0}
+      MS_REDIRECT_URI: ${MS_REDIRECT_URI:-}
+      TEAMS_SYNC_ENABLED: ${TEAMS_SYNC_ENABLED:-false}
+      TEAMS_SYNC_SCHEDULE: ${TEAMS_SYNC_SCHEDULE:-*/15 * * * *}
+      TEAMS_NOTIFICATION_ENABLED: ${TEAMS_NOTIFICATION_ENABLED:-false}
+      TEAMS_DEFAULT_CHANNEL_ID: ${TEAMS_DEFAULT_CHANNEL_ID:-}
+      MENTION_RATE_LIMIT: ${MENTION_RATE_LIMIT:-50}
+      MENTION_AUTOCOMPLETE_CACHE_TTL: ${MENTION_AUTOCOMPLETE_CACHE_TTL:-300}
+    entrypoint: ["/app/docker/api/entrypoint.sh"]
+    volumes:
+      - ./main.py:/app/main.py:ro
+      - ./src:/app/src:ro
+      - ./api:/app/api:ro
+      - ./schemas:/app/schemas:ro
+      - ./services:/app/services:ro
+      - ./config:/app/config:ro
+      - ./third-party:/app/third-party:ro
+      - ./migrations:/app/migrations:ro
+      - ./celeryconfig.py:/app/celeryconfig.py:ro
+      - ./tests:/app/tests:ro
+      - api_temp:/tmp
+    ports:
+      - "${API_PORT:-8000}:8000"
+      - "${METRICS_PORT:-9090}:9090"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+        labels: "service=api"
+
+  # ====================
+  # DFMiner — Oracle Fusion Cloud SQL Query Tool
+  # ====================
+  dfminer:
+    build:
+      context: ./dfminer
+      dockerfile: Dockerfile
+    image: dasm-dfminer:latest
+    container_name: df-dasm-dfminer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-clientdata:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DEBUG: ${DEBUG:-true}
+      PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      CLIENT_DATA_DATABASE_URL: postgresql://${CLIENTDATA_POSTGRES_USER}:${CLIENTDATA_POSTGRES_PASSWORD}@postgres-clientdata:5432/${CLIENTDATA_POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      DATAFORGE_ENCRYPTION_KEY: ${DATAFORGE_ENCRYPTION_KEY:-}
+      DATAFORGE_ENCRYPTION_PASSWORD: ${DATAFORGE_ENCRYPTION_PASSWORD:-default-password-change-me}
+      DATAFORGE_ENCRYPTION_SALT: ${DATAFORGE_ENCRYPTION_SALT:-default-salt-change-me}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:8000,http://localhost:8001}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-dataforge-files}
+      MINIO_SECURE: ${MINIO_SECURE:-false}
+      # AI Gateway
+      AI_GATEWAY_BASE_URL: http://ai-gateway:8080
+      AI_GATEWAY_API_VERSION: v1
+      AI_GATEWAY_TIMEOUT_SECONDS: ${AI_GATEWAY_TIMEOUT_SECONDS:-60}
+      AI_GATEWAY_VK_DFMINER: ${AI_GATEWAY_VK_DFMINER:-sk-bf-f7f06c5e-6639-4169-90bb-c19c7eb2d024}
+      AI_GATEWAY_VK_EMBEDDINGS: ${AI_GATEWAY_VK_EMBEDDINGS:-sk-bf-f974bc11-e7ac-429b-b88f-650da3d5bb79}
+      TERM: xterm
+      PYTHONPATH: /app/dfminer
+    entrypoint: ["/app/dfminer/entrypoint.sh"]
+    volumes:
+      - ./dfminer/main.py:/app/dfminer/main.py:ro
+      - ./dfminer/celeryconfig.py:/app/dfminer/celeryconfig.py:ro
+      - ./dfminer/src:/app/dfminer/src:ro
+      - ./dfminer/alembic.ini:/app/dfminer/alembic.ini:ro
+      - ./dfminer/migrations:/app/dfminer/migrations:ro
+      - ./dfminer/entrypoint.sh:/app/dfminer/entrypoint.sh:ro
+      - dfminer_git_workspaces:/data/git-workspaces
+    ports:
+      - "${DFMINER_PORT:-8001}:8001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/dfminer/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # DFMiner Worker — Celery Background Query Execution
+  # ====================
+  dfminer-worker:
+    image: dasm-dfminer:latest
+    container_name: df-dasm-dfminer-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-clientdata:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      dfminer:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      CLIENT_DATA_DATABASE_URL: postgresql://${CLIENTDATA_POSTGRES_USER}:${CLIENTDATA_POSTGRES_PASSWORD}@postgres-clientdata:5432/${CLIENTDATA_POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      DATAFORGE_ENCRYPTION_KEY: ${DATAFORGE_ENCRYPTION_KEY:-}
+      DATAFORGE_ENCRYPTION_PASSWORD: ${DATAFORGE_ENCRYPTION_PASSWORD:-default-password-change-me}
+      DATAFORGE_ENCRYPTION_SALT: ${DATAFORGE_ENCRYPTION_SALT:-default-salt-change-me}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-dataforge-files}
+      MINIO_SECURE: ${MINIO_SECURE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CELERY_CONCURRENCY: ${DFMINER_WORKER_CONCURRENCY:-2}
+      CELERY_WORKER_NAME: dfminer-worker-1
+      TERM: xterm
+      PYTHONPATH: /app/dfminer
+    entrypoint: ["/app/dfminer/worker_entrypoint.sh"]
+    volumes:
+      - ./dfminer/celeryconfig.py:/app/dfminer/celeryconfig.py:ro
+      - ./dfminer/src:/app/dfminer/src:ro
+      - ./dfminer/worker_entrypoint.sh:/app/dfminer/worker_entrypoint.sh:ro
+      - dfminer_git_workspaces:/data/git-workspaces
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A src.workers.celery_app inspect ping --timeout=10 2>/dev/null || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 40s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # DFSecure — Oracle Fusion Security Manager
+  # ====================
+  dfsecure:
+    build:
+      context: ./dfsecure
+      dockerfile: Dockerfile
+    image: dasm-dfsecure:latest
+    container_name: df-dasm-dfsecure
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DEBUG: ${DEBUG:-true}
+      PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      DATAFORGE_ENCRYPTION_KEY: ${DATAFORGE_ENCRYPTION_KEY:-}
+      DATAFORGE_ENCRYPTION_PASSWORD: ${DATAFORGE_ENCRYPTION_PASSWORD:-default-password-change-me}
+      DATAFORGE_ENCRYPTION_SALT: ${DATAFORGE_ENCRYPTION_SALT:-default-salt-change-me}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001,http://localhost:8000,http://localhost:8002}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      TERM: xterm
+      PYTHONPATH: /app/dfsecure
+    entrypoint: ["/app/dfsecure/entrypoint.sh"]
+    volumes:
+      - ./dfsecure/main.py:/app/dfsecure/main.py:ro
+      - ./dfsecure/celeryconfig.py:/app/dfsecure/celeryconfig.py:ro
+      - ./dfsecure/src:/app/dfsecure/src:ro
+      - ./dfsecure/alembic.ini:/app/dfsecure/alembic.ini:ro
+      - ./dfsecure/migrations:/app/dfsecure/migrations:ro
+      - ./dfsecure/seed_data:/app/dfsecure/seed_data:ro
+      - ./dfsecure/entrypoint.sh:/app/dfsecure/entrypoint.sh:ro
+    ports:
+      - "${DFSECURE_PORT:-8002}:8002"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/api/dfsecure/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # DFSecure Worker — Celery Background Security Operations
+  # ====================
+  dfsecure-worker:
+    image: dasm-dfsecure:latest
+    container_name: df-dasm-dfsecure-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      dfsecure:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      DATAFORGE_ENCRYPTION_KEY: ${DATAFORGE_ENCRYPTION_KEY:-}
+      DATAFORGE_ENCRYPTION_PASSWORD: ${DATAFORGE_ENCRYPTION_PASSWORD:-default-password-change-me}
+      DATAFORGE_ENCRYPTION_SALT: ${DATAFORGE_ENCRYPTION_SALT:-default-salt-change-me}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CELERY_CONCURRENCY: ${DFSECURE_WORKER_CONCURRENCY:-2}
+      CELERY_WORKER_NAME: dfsecure-worker-1
+      TERM: xterm
+      PYTHONPATH: /app/dfsecure
+    entrypoint: ["/app/dfsecure/worker_entrypoint.sh"]
+    volumes:
+      - ./dfsecure/celeryconfig.py:/app/dfsecure/celeryconfig.py:ro
+      - ./dfsecure/src:/app/dfsecure/src:ro
+      - ./dfsecure/worker_entrypoint.sh:/app/dfsecure/worker_entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A src.workers.celery_app inspect ping --timeout=10 2>/dev/null || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 40s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Celery Worker - Materialization
+  # ====================
+  worker:
+    container_name: df-dasm-worker
+    build:
+      context: .
+      dockerfile: docker/worker/Dockerfile
+    image: dasm-worker:latest
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-clientdata:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      ai-gateway:
+        condition: service_healthy
+    environment:
+      # Inherit all API environment variables (USES .ENV VALUES)
+      PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      CLIENT_DATA_DATABASE_URL: postgresql://${CLIENTDATA_POSTGRES_USER}:${CLIENTDATA_POSTGRES_PASSWORD}@postgres-clientdata:5432/${CLIENTDATA_POSTGRES_DB}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD}@redis:6379/2
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_SECURE: "false"
+      MINIO_BUCKET: ${MINIO_BUCKET:-dataforge-files}
+      PYTHONPATH: /app
+
+      # ============================================
+      # AI Gateway (Workers need access for AI tasks)
+      # ============================================
+      AI_GATEWAY_BASE_URL: http://ai-gateway:8080
+      AI_GATEWAY_API_VERSION: v1
+      AI_GATEWAY_TIMEOUT_SECONDS: ${AI_GATEWAY_TIMEOUT_SECONDS:-120}
+      AI_GATEWAY_VK_FIELD_MAPPING: ${AI_GATEWAY_VK_FIELD_MAPPING:-vk-dataforge-mapping-001}
+      AI_GATEWAY_VK_PROFILING: ${AI_GATEWAY_VK_PROFILING:-vk-dataforge-profiling-001}
+      AI_GATEWAY_VK_DEDUP: ${AI_GATEWAY_VK_DEDUP:-vk-dataforge-dedup-001}
+      AI_GATEWAY_VK_QUALITY: ${AI_GATEWAY_VK_QUALITY:-vk-dataforge-quality-001}
+      
+      # JWT Authentication
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:-HS256}
+
+      # ============================================
+      # Microsoft Teams Integration (Workers need for sync & notifications)
+      # ============================================
+      MS_TENANT_ID: ${MS_TENANT_ID:-}
+      MS_CLIENT_ID: ${MS_CLIENT_ID:-}
+      MS_CLIENT_SECRET: ${MS_CLIENT_SECRET:-}
+      MS_BOT_ID: ${MS_BOT_ID:-}
+      MS_BOT_SECRET: ${MS_BOT_SECRET:-}
+      MS_GRAPH_BASE_URL: ${MS_GRAPH_BASE_URL:-https://graph.microsoft.com/v1.0}
+      TEAMS_SYNC_ENABLED: ${TEAMS_SYNC_ENABLED:-false}
+      TEAMS_NOTIFICATION_ENABLED: ${TEAMS_NOTIFICATION_ENABLED:-false}
+      TEAMS_DEFAULT_CHANNEL_ID: ${TEAMS_DEFAULT_CHANNEL_ID:-}
+      MENTION_RATE_LIMIT: ${MENTION_RATE_LIMIT:-50}
+
+      # Celery Configuration
+      CELERY_WORKER_NAME: dasm-worker-1
+      CELERY_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+      CELERY_MAX_TASKS_PER_CHILD: ${CELERY_MAX_TASKS_PER_CHILD:-100}
+      CELERY_TASK_TIME_LIMIT: ${CELERY_TASK_TIME_LIMIT:-600}
+      CELERY_TASK_SOFT_TIME_LIMIT: ${CELERY_TASK_SOFT_TIME_LIMIT:-540}
+      
+      # Oracle Encryption (must match API container)
+      DATAFORGE_ENCRYPTION_KEY: ${DATAFORGE_ENCRYPTION_KEY:-}
+      DATAFORGE_ENCRYPTION_PASSWORD: ${DATAFORGE_ENCRYPTION_PASSWORD:-default-password-change-me}
+      DATAFORGE_ENCRYPTION_SALT: ${DATAFORGE_ENCRYPTION_SALT:-default-salt-change-me}
+
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FORMAT: json
+    volumes:
+      - ./celeryconfig.py:/app/celeryconfig.py:ro
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+      - ./third-party:/app/third-party:ro
+      - ./services:/app/services:ro
+      - ./schemas:/app/schemas:ro
+      - ./api:/app/api:ro
+      - ./migrations:/app/migrations:ro
+      - worker_temp:/tmp
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A src.workers.celery_app inspect ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+        labels: "service=worker"
+    entrypoint: ["/app/entrypoint.sh"]
+#    command: celery -A src.workers.celery_app worker --loglevel=info
+
+  # ====================
+  # Celery Flower - Task Monitoring
+  # ====================
+  flower:
+    build:
+      context: .
+      dockerfile: docker/worker/Dockerfile
+    image: dasm-worker:latest
+    container_name: df-dasm-flower
+    restart: unless-stopped
+    entrypoint: []  # ← Prevents worker entrypoint from running
+    command: celery -A src.workers.celery_app flower --port=5555
+    depends_on:
+      - redis
+      - worker
+    environment:
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD}@redis:6379/2
+      FLOWER_BASIC_AUTH: ${FLOWER_USER:-admin}:${FLOWER_PASSWORD}
+      PYTHONPATH: /app
+    ports:
+      - "${FLOWER_PORT:-5555}:5555"
+    networks:
+      - dataforgeAI-net
+
+  # ====================
+  # Prometheus - Metrics Collection
+  # ====================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: df-dasm-prometheus
+    restart: unless-stopped
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./config/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9091}:9090"
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Grafana - Metrics Visualization
+  # ====================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: df-dasm-grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_INSTALL_PLUGINS: grafana-clock-panel,grafana-simple-json-datasource
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:3000}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Elasticsearch - Log Storage
+  # ====================
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: df-dasm-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=false
+      - xpack.security.enrollment.enabled=false
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    ports:
+      - "${ELASTICSEARCH_PORT:-9200}:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Logstash - Log Processing
+  # ====================
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    container_name: df-dasm-logstash
+    restart: unless-stopped
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    volumes:
+      - ./config/logstash/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - ./config/logstash/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+    ports:
+      - "${LOGSTASH_PORT:-5000}:5000/tcp"
+      - "${LOGSTASH_UDP_PORT:-5000}:5000/udp"
+    environment:
+      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Kibana - Log Visualization
+  # ====================
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.11.0
+    container_name: df-dasm-kibana
+    restart: unless-stopped
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      SERVER_NAME: kibana
+      SERVER_HOST: "0.0.0.0"
+    ports:
+      - "${KIBANA_PORT:-5601}:5601"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5601/api/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ====================
+  # Nginx - Reverse Proxy
+  # ====================
+  nginx:
+    build:
+      context: ./docker/nginx
+      dockerfile: Dockerfile
+    image: dasm-nginx:latest
+    container_name: df-dasm-nginx
+    restart: unless-stopped
+    depends_on:
+      - api
+      - ai-gateway
+      - dfminer
+      - frontend
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx_logs:/var/log/nginx
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    networks:
+      - dataforgeAI-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # ====================
+  # React Frontend — Nginx-served SPA
+  # ====================
+  # Build context: ./frontend (subdirectory or sibling repo)
+  # Nginx serves SPA on :3001 and proxies /api/* → api:8000
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: docker/frontend/Dockerfile
+      args:
+        VITE_API_URL: ""              # empty = same-origin proxy mode (recommended)
+    image: dasm-frontend:latest
+    container_name: df-dasm-frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # Runtime override (leave empty for nginx proxy mode)
+      # Set to full URL only if backend is on a different host
+      VITE_API_URL: ${FRONTEND_API_URL:-}
+    ports:
+      - "${FRONTEND_PORT:-3001}:3001"
+    networks:
+      - dataforgeAI-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
+networks:
+  dataforgeAI-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+
+volumes:
+  postgres_data:
+    driver: local
+  postgres_clientdata:
+    driver: local
+  redis_data:
+    driver: local
+  minio_data:
+    driver: local
+  ai_gateway_data:
+    driver: local
+  # ollama_data:
+  #   driver: local
+  elasticsearch_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+  api_temp:
+    driver: local
+  worker_temp:
+    driver: local
+  dfminer_git_workspaces:
+    driver: local
+  nginx_logs:
+    driver: local

@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dataforge-migrate
+
+spec:
+  template:
+    spec:
+      containers:
+      - name: migrate
+        image: dataforge-api
+        imagePullPolicy: Never
+        command: ["alembic", "upgrade", "head"]
+
+        env:
+        - name: PLATFORM_DATABASE_URL
+          value: postgresql://dataforge:dataforge_secure_password_change_me@postgres-0.postgres:5432/dataforge_platform
+
+        - name: CLIENT_DATA_DATABASE_URL
+          value: postgresql://dataforge_client:client_secure_password_change_me@postgres-clientdata-0.postgres-clientdata:5432/dataforge_clientdata
+
+      restartPolicy: Never

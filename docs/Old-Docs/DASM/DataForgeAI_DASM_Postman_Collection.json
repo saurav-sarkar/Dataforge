@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "DataForgeAI DASM APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/dasm/projects/{{project_id}}/batches"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"batch_name\": \"Test Batch\" }"
+        }
+      }
+    },
+    {
+      "name": "Create Transform Set",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/v1/dasm/versions/{{version_id}}/transform-sets"
+        }
+      }
+    },
+    {
+      "name": "Materialize Version",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/v1/dasm/transform-sets/{{transform_set_id}}/materialize"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "role_code": "ORA_AP_ACCOUNTS_PAYABLE_MANAGER",
+    "role_name": "Accounts Payable Manager",
+    "role_type": "JOB",
+    "module": "AP",
+    "description": "Manages AP operations including invoices, payments, and supplier management",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_AP_ACCOUNTS_PAYABLE_SPECIALIST",
+    "role_name": "Accounts Payable Specialist",
+    "role_type": "JOB",
+    "module": "AP",
+    "description": "Processes AP invoices and payments",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_AP_SUPPLIER_MANAGER",
+    "role_name": "Supplier Manager",
+    "role_type": "JOB",
+    "module": "AP",
+    "description": "Manages supplier master data",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_AP_PAYMENTS_ADMINISTRATOR",
+    "role_name": "Payments Administrator",
+    "role_type": "JOB",
+    "module": "AP",
+    "description": "Administers payment processing and bank account setup",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_AR_RECEIVABLES_MANAGER",
+    "role_name": "Receivables Manager",
+    "role_type": "JOB",
+    "module": "AR",
+    "description": "Manages accounts receivable operations",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_AR_BILLING_MANAGER",
+    "role_name": "Billing Manager",
+    "role_type": "JOB",
+    "module": "AR",
+    "description": "Manages billing and invoice creation",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_ZBS_SALES_ADMINISTRATOR",
+    "role_name": "Sales Administrator",
+    "role_type": "JOB",
+    "module": "AR",
+    "description": "Administers CRM sales operations including account creation",
+    "requires_data_access": false
+  },
+  {
+    "role_code": "ORA_GL_GENERAL_ACCOUNTING_MANAGER",
+    "role_name": "General Accounting Manager",
+    "role_type": "JOB",
+    "module": "GL",
+    "description": "Manages general ledger operations",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_GL_GENERAL_ACCOUNTANT",
+    "role_name": "General Accountant",
+    "role_type": "JOB",
+    "module": "GL",
+    "description": "Performs general ledger accounting tasks",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_EGP_PRODUCT_DATA_STEWARD",
+    "role_name": "Product Data Steward",
+    "role_type": "JOB",
+    "module": "INV",
+    "description": "Manages product/item master data",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_INV_WAREHOUSE_MANAGER",
+    "role_name": "Warehouse Manager",
+    "role_type": "JOB",
+    "module": "INV",
+    "description": "Manages warehouse operations and inventory transactions",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_INV_INVENTORY_MANAGER",
+    "role_name": "Inventory Manager",
+    "role_type": "JOB",
+    "module": "INV",
+    "description": "Manages inventory operations",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_FA_ASSET_ACCOUNTING_MANAGER",
+    "role_name": "Asset Accounting Manager",
+    "role_type": "JOB",
+    "module": "FA",
+    "description": "Manages fixed assets accounting",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_FA_ASSETS_ACCOUNTANT",
+    "role_name": "Assets Accountant",
+    "role_type": "JOB",
+    "module": "FA",
+    "description": "Performs fixed assets accounting tasks",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_PJF_PROJECT_APPLICATION_ADMINISTRATOR",
+    "role_name": "Project Application Administrator",
+    "role_type": "JOB",
+    "module": "PPM",
+    "description": "Administers project application setup and configuration",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_PJF_PROJECT_MANAGER",
+    "role_name": "Project Manager",
+    "role_type": "JOB",
+    "module": "PPM",
+    "description": "Manages project execution",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_PER_HUMAN_RESOURCE_SPECIALIST",
+    "role_name": "Human Resource Specialist",
+    "role_type": "JOB",
+    "module": "HCM",
+    "description": "Manages HR operations including worker creation",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_PER_HR_MANAGER",
+    "role_name": "HR Manager",
+    "role_type": "JOB",
+    "module": "HCM",
+    "description": "Manages human resources operations",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT",
+    "role_name": "Application Implementation Consultant",
+    "role_type": "JOB",
+    "module": "SETUP",
+    "description": "Configures and sets up applications including lookups, value sets, and DFFs",
+    "requires_data_access": false
+  },
+  {
+    "role_code": "ORA_FND_FUNCTIONAL_SETUP_MANAGER",
+    "role_name": "Functional Setup Manager",
+    "role_type": "JOB",
+    "module": "SETUP",
+    "description": "Manages functional setup including flexfields",
+    "requires_data_access": false
+  },
+  {
+    "role_code": "ORA_PO_PROCUREMENT_MANAGER",
+    "role_name": "Procurement Manager",
+    "role_type": "JOB",
+    "module": "PO",
+    "description": "Manages procurement operations including purchase orders",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_PO_BUYER",
+    "role_name": "Buyer",
+    "role_type": "JOB",
+    "module": "PO",
+    "description": "Creates and manages purchase orders",
+    "requires_data_access": true
+  },
+  {
+    "role_code": "ORA_CE_CASH_MANAGEMENT_MANAGER",
+    "role_name": "Cash Management Manager",
+    "role_type": "JOB",
+    "module": "CE",
+    "description": "Manages cash management operations",
+    "requires_data_access": true
+  }
+]

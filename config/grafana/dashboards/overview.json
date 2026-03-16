@@ -1,0 +1,15 @@
+{
+  "dashboard": {
+    "title": "DataForge DASM Overview",
+    "panels": [
+      {
+        "title": "API Requests",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total[5m])"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "framework": "SOX",
+    "control_id": "SOX-AC-01",
+    "control_name": "User Access Provisioning",
+    "description": "New and modified user access requires formal authorization and is provisioned based on least-privilege and need-to-know principles"
+  },
+  {
+    "framework": "SOX",
+    "control_id": "SOX-AC-02",
+    "control_name": "Segregation of Duties",
+    "description": "Incompatible duties are identified and segregated; compensating controls are documented where segregation is not feasible"
+  },
+  {
+    "framework": "SOX",
+    "control_id": "SOX-AC-03",
+    "control_name": "Periodic Access Review",
+    "description": "User access is reviewed periodically to ensure appropriateness and inactive accounts are disabled timely"
+  },
+  {
+    "framework": "SOX",
+    "control_id": "SOX-AC-04",
+    "control_name": "Privileged Access Management",
+    "description": "Administrative and privileged access is restricted, monitored, and reviewed more frequently than standard access"
+  },
+  {
+    "framework": "SOX",
+    "control_id": "SOX-AC-05",
+    "control_name": "Termination Access Removal",
+    "description": "Access is removed or disabled timely upon employee termination, transfer, or role change"
+  },
+  {
+    "framework": "ITGC",
+    "control_id": "ITGC-AC-01",
+    "control_name": "Logical Access Security",
+    "description": "Access to programs and data is restricted to authorized users through logical access controls (authentication, authorization)"
+  },
+  {
+    "framework": "ITGC",
+    "control_id": "ITGC-AC-02",
+    "control_name": "Password Policy Enforcement",
+    "description": "System-enforced password policies ensure adequate complexity, expiration, and lockout thresholds"
+  },
+  {
+    "framework": "ITGC",
+    "control_id": "ITGC-AC-03",
+    "control_name": "Security Monitoring and Logging",
+    "description": "Security events are logged, monitored, and investigated; audit trails are protected from unauthorized modification"
+  },
+  {
+    "framework": "ITGC",
+    "control_id": "ITGC-AC-04",
+    "control_name": "Change Management Controls",
+    "description": "Changes to application configuration and security settings follow an approved change management process"
+  },
+  {
+    "framework": "ITGC",
+    "control_id": "ITGC-AC-05",
+    "control_name": "Data Backup and Recovery",
+    "description": "Critical data and configurations are backed up regularly and recovery procedures are tested periodically"
+  },
+  {
+    "framework": "GDPR",
+    "control_id": "GDPR-AC-01",
+    "control_name": "Data Minimization in Access",
+    "description": "User access to personal data is limited to what is necessary for the specific processing purpose"
+  },
+  {
+    "framework": "GDPR",
+    "control_id": "GDPR-AC-02",
+    "control_name": "Right to Access Audit Trail",
+    "description": "All access to personal data is logged to support data subject access requests and breach investigations"
+  },
+  {
+    "framework": "HIPAA",
+    "control_id": "HIPAA-AC-01",
+    "control_name": "Workforce Access Controls",
+    "description": "Access to ePHI is granted based on role and minimum necessary standard; workforce clearance procedures are documented"
+  },
+  {
+    "framework": "HIPAA",
+    "control_id": "HIPAA-AC-02",
+    "control_name": "Audit Controls for ePHI",
+    "description": "Hardware, software, and procedural mechanisms record and examine activity in systems containing ePHI"
+  },
+  {
+    "framework": "ISO27001",
+    "control_id": "ISO-A9.2.1",
+    "control_name": "User Registration and De-registration",
+    "description": "A formal user registration and de-registration process is implemented to enable assignment of access rights"
+  },
+  {
+    "framework": "ISO27001",
+    "control_id": "ISO-A9.2.5",
+    "control_name": "Review of User Access Rights",
+    "description": "Asset owners review user access rights at regular intervals in accordance with the access control policy"
+  },
+  {
+    "framework": "ISO27001",
+    "control_id": "ISO-A9.4.1",
+    "control_name": "Information Access Restriction",
+    "description": "Access to information and application system functions is restricted in accordance with the access control policy"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "description": "Classification rules for Oracle Fusion REST/SOAP resources to DataForge entity types",
+  "domain_patterns": {
+    "fscmRestApi": {
+      "default_domain": "ERP",
+      "module_hints": {
+        "invoices": {"module": "FIN", "domain": "Financials", "category": "AP"},
+        "suppliers": {"module": "PROC", "domain": "Procurement", "category": "Supplier"},
+        "customers": {"module": "FIN", "domain": "Financials", "category": "AR"},
+        "purchaseOrders": {"module": "PROC", "domain": "Procurement", "category": "Purchasing"},
+        "purchaseRequisitions": {"module": "PROC", "domain": "Procurement", "category": "Purchasing"},
+        "projects": {"module": "PPM", "domain": "PPM", "category": "Projects"},
+        "receivables": {"module": "FIN", "domain": "Financials", "category": "AR"},
+        "payments": {"module": "FIN", "domain": "Financials", "category": "AP"},
+        "journals": {"module": "FIN", "domain": "Financials", "category": "GL"},
+        "ledgers": {"module": "FIN", "domain": "Financials", "category": "GL"},
+        "fixedAssets": {"module": "FIN", "domain": "Financials", "category": "FA"},
+        "items": {"module": "SCM", "domain": "SCM", "category": "Inventory"},
+        "inventoryOrganizations": {"module": "SCM", "domain": "SCM", "category": "Inventory"},
+        "salesOrders": {"module": "SCM", "domain": "SCM", "category": "OrderManagement"},
+        "transferOrders": {"module": "SCM", "domain": "SCM", "category": "Inventory"},
+        "workOrders": {"module": "SCM", "domain": "SCM", "category": "Manufacturing"}
+      }
+    },
+    "hcmRestApi": {
+      "default_domain": "HCM",
+      "module_hints": {
+        "workers": {"module": "HCM", "domain": "HCM", "category": "CoreHR"},
+        "absences": {"module": "HCM", "domain": "HCM", "category": "Absence"},
+        "payroll": {"module": "HCM", "domain": "HCM", "category": "Payroll"},
+        "learning": {"module": "HCM", "domain": "HCM", "category": "Learning"},
+        "recruiters": {"module": "HCM", "domain": "HCM", "category": "Recruiting"},
+        "positions": {"module": "HCM", "domain": "HCM", "category": "CoreHR"},
+        "jobs": {"module": "HCM", "domain": "HCM", "category": "CoreHR"},
+        "departments": {"module": "HCM", "domain": "HCM", "category": "CoreHR"},
+        "locations": {"module": "HCM", "domain": "HCM", "category": "CoreHR"}
+      }
+    },
+    "crmRestApi": {
+      "default_domain": "CX",
+      "module_hints": {
+        "accounts": {"module": "CX", "domain": "CX", "category": "Sales"},
+        "opportunities": {"module": "CX", "domain": "CX", "category": "Sales"},
+        "leads": {"module": "CX", "domain": "CX", "category": "Marketing"},
+        "contacts": {"module": "CX", "domain": "CX", "category": "Sales"}
+      }
+    }
+  },
+  "child_resource_indicators": [
+    "child/",
+    "/child/",
+    "{",
+    "}/child/"
+  ],
+  "entity_code_prefix_map": {
+    "FIN": "FIN_",
+    "PROC": "PROC_",
+    "PPM": "PPM_",
+    "SCM": "SCM_",
+    "HCM": "HCM_",
+    "CX": "CX_"
+  },
+  "resource_name_overrides": {
+    "invoices": "INVOICE",
+    "suppliers": "SUPPLIER",
+    "customers": "CUSTOMER",
+    "purchaseOrders": "PO",
+    "purchaseRequisitions": "REQ",
+    "projects": "PROJECT",
+    "workers": "WORKER"
+  }
+}

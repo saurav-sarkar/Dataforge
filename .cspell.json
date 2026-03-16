@@ -1,0 +1,41 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "PGUUID",
+    "onupdate",
+    "ondelete",
+    "backref",
+    "opco",
+    "FBDI",
+    "DASM",
+    "HANA",
+    "Financials",
+    "sqlalchemy",
+    "alembic",
+    "timedelta",
+    "datetime",
+    "asyncio",
+    "fastapi",
+    "pydantic",
+    "uvicorn",
+    "structlog",
+    "Celery",
+    "minio",
+    "JSONB",
+    "PostgreSQL",
+    "Nominatim",
+    "geocoder",
+    "PREPROD",
+    "baselined",
+    "geocoding"
+  ],
+  "ignorePaths": [
+    "node_modules/**",
+    "venv/**",
+    ".venv/**",
+    "__pycache__/**",
+    "*.pyc",
+    ".git/**"
+  ]
+}

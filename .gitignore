@@ -1,0 +1,110 @@
+# Environment
+.env.local
+.env.*.local
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+!frontend/src/lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+_python-env/
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment Variables (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Docker
+docker/volumes/
+*.pid
+
+# Temporary files
+*.tmp
+*.backup
+*.bak
+~*
+*_FIXED.sql
+cleanup_*.sql
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Alembic - local test migrations (optional)
+# migrations/versions/*_test_*.py
+
+# Third-party
+third-party/downloads/
+third-party/temp/
+
+# Docker
+.dockerignore
+
+# Build artifacts
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+
+*.zip
+*.log

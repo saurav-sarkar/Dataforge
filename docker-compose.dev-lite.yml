@@ -1,0 +1,87 @@
+# ═══════════════════════════════════════════════════════════
+# DataForge AI — Dev-Lite Override
+# Disables ELK stack, monitoring, flower, and nginx.
+# Adds memory limits to all core services (~3.5 GB total).
+#
+# Usage:
+#   .\dev-lite-build.ps1                     # Build dev-lite services
+#   .\dev-lite-build.ps1 -Clean              # Clean rebuild
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev-lite.yml up -d
+#   docker compose -f docker-compose.yml -f docker-compose.dev-lite.yml down
+#
+# Core services: postgres, postgres-clientdata, redis, minio,
+#                ai-gateway, api, worker, frontend
+# ═══════════════════════════════════════════════════════════
+
+services:
+  # ── Disabled services (require --profile full to start) ──
+  elasticsearch:
+    profiles: ["full"]
+  logstash:
+    profiles: ["full"]
+  kibana:
+    profiles: ["full"]
+  prometheus:
+    profiles: ["full"]
+  grafana:
+    profiles: ["full"]
+  flower:
+    profiles: ["full"]
+  nginx:
+    profiles: ["full"]
+
+  # ── Core services with memory limits ─────────────────────
+  postgres:
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  postgres-clientdata:
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  redis:
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD}
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+
+  minio:
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  ai-gateway:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  api:
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  worker:
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  frontend:
+    deploy:
+      resources:
+        limits:
+          memory: 128M

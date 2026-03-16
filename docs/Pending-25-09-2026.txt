@@ -1,0 +1,99 @@
+  Unwired Objects Audit — Frontend to Backend
+
+  A. Placeholder Pages (8 — No UI, No Backend)
+
+  These are in the sidebar but render a "Coming Soon" placeholder:
+
+  ┌─────────────────┬─────────────────┬────────────────────────────┐
+  │  Sidebar Label  │     Nav ID      │           Status           │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Enrichment      │ enrichment      │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Deduplication   │ dedup           │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Transformations │ transformations │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Sign-offs       │ signoffs        │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Reconciliation  │ reconciliation  │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Audit Trail     │ audit           │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Quality Scores  │ quality         │ STUB — no page, no backend │
+  ├─────────────────┼─────────────────┼────────────────────────────┤
+  │ Organizations   │ organizations   │ STUB — no page, no backend │
+  └─────────────────┴─────────────────┴────────────────────────────┘
+
+  B. Mock Data Pages (3 — UI exists, hardcoded data, no API calls)
+
+  ┌───────────────┬─────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │     Page      │      File       │                                                                     What's Mock                                                                      │
+  ├───────────────┼─────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Reports       │ ReportsPage.tsx │ 6 hardcoded reports, static KPIs (72% readiness, 98.4% load). "Generate New" and "Download" buttons have no handlers                                 │
+  ├───────────────┼─────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Users & Roles │ UsersPage.tsx   │ 6 hardcoded users, 6 roles. "Invite User" button has no handler. No backend user management wired                                                    │
+  ├───────────────┼─────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Oracle Fusion │ OraclePage.tsx  │ 6 hardcoded endpoints, 5 mock load batches. "Sync Schemas", "Config", "Load" buttons are dead. Superseded by OracleDiscoveryPage + LoadExecutionPage │
+  └───────────────┴─────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  C. Simulated AI (1 — UI works, fake backend)
+
+  ┌──────────────┬─────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │     Page     │        File         │                                                                  What's Stub                                                                  │
+  ├──────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ AI Assistant │ AiAssistantPage.tsx │ Chat UI works but responses are hardcoded with 1s setTimeout. Comment says "will connect to MCP-based AI service". No real AI endpoint called │
+  └──────────────┴─────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  D. Backend TODOs (2 — Endpoints exist but incomplete)
+
+  ┌───────────────────────────────────┬───────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │             Endpoint              │       File:Line       │                                                                    Issue                                                                     │
+  ├───────────────────────────────────┼───────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ POST /api/v1/rule-executions      │ rule_executions.py:97 │ Has # TODO: Trigger async Celery worker — creates record but doesn't queue task. Note: The real rule execution goes through                  │
+  │                                   │                       │ source-table-rules/execute which IS wired                                                                                                    │
+  ├───────────────────────────────────┼───────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ POST                              │ qualification.py:248  │ Hardcoded overridden_by="admin" instead of using authenticated user                                                                          │
+  │ /api/v1/qualification/qualify     │                       │                                                                                                                                              │
+  └───────────────────────────────────┴───────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  E. Dead Buttons (6 — UI elements with no handlers)
+
+  ┌─────────────┬─────────────────────────┬──────┐
+  │    Page     │         Button          │ Line │
+  ├─────────────┼─────────────────────────┼──────┤
+  │ ReportsPage │ "Generate New"          │ ~104 │
+  ├─────────────┼─────────────────────────┼──────┤
+  │ ReportsPage │ "Download" (per report) │ ~127 │
+  ├─────────────┼─────────────────────────┼──────┤
+  │ OraclePage  │ "Sync Schemas"          │ ~46  │
+  ├─────────────┼─────────────────────────┼──────┤
+  │ OraclePage  │ "Config"                │ ~47  │
+  ├─────────────┼─────────────────────────┼──────┤
+  │ OraclePage  │ "Load" (per batch)      │ ~109 │
+  ├─────────────┼─────────────────────────┼──────┤
+  │ UsersPage   │ "Invite User"           │ ~37  │
+  └─────────────┴─────────────────────────┴──────┘
+
+  F. Summary
+
+  ┌─────────────────────────────────────┬───────┬───────────────────────┐
+  │              Category               │ Count │        Status         │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Placeholder pages (no UI at all)    │ 8     │ Future development    │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Mock data pages (UI only)           │ 3     │ Need backend wiring   │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Simulated AI page                   │ 1     │ Needs MCP integration │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Backend TODOs                       │ 2     │ Minor fixes           │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Dead buttons                        │ 6     │ Inside mock pages     │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Fully wired pages                   │ 20    │ Working end-to-end    │
+  ├─────────────────────────────────────┼───────┼───────────────────────┤
+  │ Fully wired backend endpoint groups │ 60+   │ All functional        │
+  └─────────────────────────────────────┴───────┴───────────────────────┘
+
+  The system is ~85% wired. The 8 placeholder pages represent future pipeline phases (enrichment, dedup, transformations, sign-offs, reconciliation, audit). The 3 mock pages (Reports, Users, Oracle) need API
+  integration. Everything else — Projects, Files, Profiling, Source Tables, Cleansing, Mapping, Load Execution, Governance, Shoutouts, DFMiner, AI Gateway, Oracle Discovery, Settings — is fully connected
+  end-to-end.

@@ -1,0 +1,6 @@
+id,schema_id,endpoint_code,suggested_field_mappings,suggested_response_mapping,required_source_fields,optional_source_fields,template_request_payload,validation_rules,implementation_notes,common_issues,is_recommended,confidence_score,generated_at,generated_by
+a9c364e4-909e-5a17-a5fd-1551a391f9fa,9ab41ae6-72c4-5014-8fed-ec38f09a5712,FIN_INVOICE,{},{},[],[],{},[],Populate mappings after extracting /describe schema from your pod.,,True,,2026-02-08T00:00:00+00:00,system
+ff11fac2-8a4c-56f2-9886-647121bc5c3e,8d5b5e94-1dc9-52d4-9af8-fafe62162978,FIN_SUPPLIER,{},{},[],[],{},[],Populate mappings after extracting /describe schema from your pod.,,True,,2026-02-08T00:00:00+00:00,system
+ff533732-b456-59c3-b54f-5b3bb1b7696d,57af41ef-4bc6-5e56-9b19-ddb4c77e31bc,PROC_PO,{},{},[],[],{},[],Populate mappings after extracting /describe schema from your pod.,,True,,2026-02-08T00:00:00+00:00,system
+d116014f-5124-59a2-ab7d-8e6e794b7606,3fcc530a-3cb6-55e5-91ef-bdb0856e2ae2,PPM_PROJECT,{},{},[],[],{},[],Populate mappings after extracting /describe schema from your pod.,,True,,2026-02-08T00:00:00+00:00,system
+e2fa635a-33e5-56f6-991f-123186826a17,59188966-fa99-5d0d-90cd-80f2953ae010,HCM_WORKER,{},{},[],[],{},[],Populate mappings after extracting /describe schema from your pod.,,True,,2026-02-08T00:00:00+00:00,system

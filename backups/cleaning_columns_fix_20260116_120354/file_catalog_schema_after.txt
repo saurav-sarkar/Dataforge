@@ -1,0 +1,10 @@
+        column_name         |        data_type         | is_nullable 
+----------------------------+--------------------------+-------------
+ cleaning_completed_at      | timestamp with time zone | YES
+ cleaning_duration_seconds  | numeric                  | YES
+ cleaning_error_message     | text                     | YES
+ cleaning_records_modified  | integer                  | YES
+ cleaning_records_processed | integer                  | YES
+ cleaning_started_at        | timestamp with time zone | YES
+(6 rows)
+

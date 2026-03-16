@@ -1,0 +1,20 @@
+# DFMiner — Extra Dependencies
+# Most dependencies are already in dasm-base:latest (FastAPI, SQLAlchemy,
+# Alembic, cryptography, httpx, requests, pyjwt, etc.)
+# This file lists ONLY packages that dasm-base does NOT include.
+
+pyotp>=2.9.0  # TOTP/HOTP for MFA (RFC 6238, pure Python, zero deps)
+pgpy>=0.6.0   # Pure Python OpenPGP (RFC 4880) — PGP key management + data export encryption
+vanna>=0.7.0,<1.0  # RAG-based SQL generation (Vanna AI)
+
+# -- Multi-Source Adapter Dependencies (optional) --
+# Wave 1: Direct DB adapters (most drivers in dasm-base:latest already)
+pymssql>=2.2.0        # Microsoft SQL Server (lightweight, no ODBC needed)
+pymysql>=1.1.0        # MySQL/MariaDB (pure Python)
+# cx_Oracle / oracledb — already in dasm-base
+# psycopg2 — already in dasm-base
+# ibm_db_sa — install separately if Db2 support needed
+# pyrfc — requires SAP NW RFC SDK, install separately if SAP RFC needed
+
+# Wave 2: SaaS adapters (optional)
+simple-salesforce>=1.12.0  # Salesforce SOQL + Bulk API

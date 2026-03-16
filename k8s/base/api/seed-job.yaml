@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dataforge-seed
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+      - name: seed
+        image: dataforge-api
+        imagePullPolicy: Never
+
+        command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Running seed data scripts..."
+            ls -la /app/migrations/seed_data
+
+            for f in /app/migrations/seed_data/*.sql
+            do
+              echo "Executing $f"
+              psql $PLATFORM_DATABASE_URL -f $f
+            done
+
+            echo "Seed data completed."
+
+        envFrom:
+        - configMapRef:
+            name: dataforge-config
+        - secretRef:
+            name: dataforge-secrets
+
+        env:
+        - name: PLATFORM_DATABASE_URL
+          value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)
+
+

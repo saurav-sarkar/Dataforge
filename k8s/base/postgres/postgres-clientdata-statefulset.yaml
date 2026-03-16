@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres-clientdata
+
+spec:
+  serviceName: postgres-clientdata
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: postgres-clientdata
+
+  template:
+    metadata:
+      labels:
+        app: postgres-clientdata
+
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:17
+
+        ports:
+        - containerPort: 5432
+
+        env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: dataforge-secrets
+              key: CLIENTDATA_POSTGRES_USER
+
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: dataforge-secrets
+              key: CLIENTDATA_POSTGRES_PASSWORD
+
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              name: dataforge-secrets
+              key: CLIENTDATA_POSTGRES_DB
+
+        volumeMounts:
+        - name: postgres-clientdata
+          mountPath: /var/lib/postgresql/data
+
+  volumeClaimTemplates:
+  - metadata:
+      name: postgres-clientdata
+
+    spec:
+      accessModes: ["ReadWriteOnce"]
+
+      resources:
+        requests:
+          storage: 10Gi

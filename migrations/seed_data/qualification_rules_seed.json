@@ -1,0 +1,320 @@
+{
+  "description": "Baseline qualification scoring rules per entity type (D1-D7 dimensions with weights)",
+  "load_method": "REST_API",
+  "entities": {
+    "SUPPLIER_MASTER": {
+      "dimensions": [
+        {
+          "dimension_code": "D1",
+          "dimension_name": "Structural Integrity",
+          "weight": 0.15,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates file structure: malformed rows, row-shifts, encoding errors, special characters, multiline data, commas in cells",
+          "config": {
+            "row_shift_block_pct": 5.0,
+            "special_char_threshold_pct": 10.0,
+            "multiline_threshold_pct": 5.0,
+            "comma_in_cell_threshold_pct": 10.0,
+            "malformed_penalty_factor": 50,
+            "row_shift_penalty_factor": 40,
+            "encoding_error_penalty": 10
+          }
+        },
+        {
+          "dimension_code": "D2",
+          "dimension_name": "Mandatory Field Completeness",
+          "weight": 0.30,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Checks that mandatory columns are present and populated above threshold (Oracle REST API)",
+          "config": {
+            "mandatory_columns": [
+              "supplier_name",
+              "supplier_number",
+              "supplier_type",
+              "country",
+              "address_name",
+              "procurement_bu"
+            ],
+            "min_completeness_pct": 95.0
+          }
+        },
+        {
+          "dimension_code": "D3",
+          "dimension_name": "Domain Validity",
+          "weight": 0.10,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates data patterns, max lengths, and allowed values per column",
+          "config": {
+            "max_lengths": {
+              "supplier_name": 240,
+              "supplier_number": 30,
+              "country": 60,
+              "procurement_bu": 240
+            },
+            "patterns": {
+              "email": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+              "phone": "^[+]?[0-9\\s\\-().]{7,20}$"
+            },
+            "valid_values": {}
+          }
+        },
+        {
+          "dimension_code": "D4",
+          "dimension_name": "Reference Data Validity",
+          "weight": 0.20,
+          "is_stub": true,
+          "load_method": "REST_API",
+          "description": "Validates cross-entity references (stub: returns 100.0 — future phase)",
+          "config": {}
+        },
+        {
+          "dimension_code": "D5",
+          "dimension_name": "Uniqueness & Duplicates",
+          "weight": 0.15,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Detects duplicate records based on natural key columns",
+          "config": {
+            "natural_key_columns": ["supplier_number"],
+            "block_threshold_pct": 1.0
+          }
+        },
+        {
+          "dimension_code": "D6",
+          "dimension_name": "Mapping Coverage",
+          "weight": 0.10,
+          "is_stub": true,
+          "load_method": "REST_API",
+          "description": "Validates source-to-target mapping completeness (stub: returns 100.0 — future phase)",
+          "config": {}
+        }
+      ]
+    },
+    "CUSTOMER_MASTER": {
+      "dimensions": [
+        {
+          "dimension_code": "D1",
+          "dimension_name": "Structural Integrity",
+          "weight": 0.10,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates file structure: malformed rows, row-shifts, encoding errors, special characters, multiline data, commas in cells",
+          "config": {
+            "row_shift_block_pct": 5.0,
+            "special_char_threshold_pct": 10.0,
+            "multiline_threshold_pct": 5.0,
+            "comma_in_cell_threshold_pct": 10.0,
+            "malformed_penalty_factor": 50,
+            "row_shift_penalty_factor": 40,
+            "encoding_error_penalty": 10
+          }
+        },
+        {
+          "dimension_code": "D2",
+          "dimension_name": "Mandatory Field Completeness",
+          "weight": 0.25,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Checks that mandatory columns are present and populated above threshold (Oracle REST API)",
+          "config": {
+            "mandatory_columns": [
+              "party_name",
+              "party_type",
+              "account_number",
+              "source_system_ref",
+              "country",
+              "customer_class",
+              "currency",
+              "payment_terms"
+            ],
+            "min_completeness_pct": 97.0
+          }
+        },
+        {
+          "dimension_code": "D3",
+          "dimension_name": "Domain Validity",
+          "weight": 0.10,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates data patterns, max lengths, and allowed values per column",
+          "config": {
+            "max_lengths": {
+              "party_name": 360,
+              "account_number": 30,
+              "country": 60,
+              "currency": 15
+            },
+            "patterns": {
+              "email": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+              "phone": "^[+]?[0-9\\s\\-().]{7,20}$"
+            },
+            "valid_values": {
+              "party_type": ["ORGANIZATION", "PERSON"]
+            }
+          }
+        },
+        {
+          "dimension_code": "D4",
+          "dimension_name": "Reference Data Validity",
+          "weight": 0.25,
+          "is_stub": true,
+          "load_method": "REST_API",
+          "description": "Validates cross-entity references (stub: returns 100.0 — future phase)",
+          "config": {}
+        },
+        {
+          "dimension_code": "D5",
+          "dimension_name": "Uniqueness & Duplicates",
+          "weight": 0.20,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Detects duplicate records based on natural key columns",
+          "config": {
+            "natural_key_columns": ["source_system_ref"],
+            "composite_keys": [["party_name", "country"]],
+            "party_dup_block_pct": 0.5,
+            "acct_dup_block_pct": 1.0,
+            "block_threshold_pct": 1.0
+          }
+        },
+        {
+          "dimension_code": "D6",
+          "dimension_name": "Mapping Coverage",
+          "weight": 0.10,
+          "is_stub": true,
+          "load_method": "REST_API",
+          "description": "Validates source-to-target mapping completeness (stub: returns 100.0 — future phase)",
+          "config": {}
+        }
+      ]
+    },
+    "EMPLOYEE_MASTER": {
+      "dimensions": [
+        {
+          "dimension_code": "D1",
+          "dimension_name": "Structural Integrity",
+          "weight": 0.05,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates file structure: malformed rows, row-shifts, encoding errors, special characters, multiline data, commas in cells",
+          "config": {
+            "row_shift_block_pct": 5.0,
+            "special_char_threshold_pct": 10.0,
+            "multiline_threshold_pct": 5.0,
+            "comma_in_cell_threshold_pct": 10.0,
+            "malformed_penalty_factor": 50,
+            "row_shift_penalty_factor": 40,
+            "encoding_error_penalty": 10
+          }
+        },
+        {
+          "dimension_code": "D2",
+          "dimension_name": "Mandatory Field Completeness",
+          "weight": 0.20,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Checks that mandatory columns are present and populated above threshold (Oracle REST API)",
+          "config": {
+            "mandatory_columns": [
+              "person_number",
+              "last_name",
+              "first_name",
+              "legislation_code",
+              "legal_employer",
+              "worker_type",
+              "business_unit",
+              "start_date",
+              "assignment_number",
+              "assignment_status",
+              "date_of_birth",
+              "gender",
+              "job",
+              "grade",
+              "location"
+            ],
+            "min_completeness_pct": 98.0
+          }
+        },
+        {
+          "dimension_code": "D3",
+          "dimension_name": "Domain Validity",
+          "weight": 0.10,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates data patterns, max lengths, and allowed values per column",
+          "config": {
+            "max_lengths": {
+              "person_number": 30,
+              "first_name": 150,
+              "last_name": 150,
+              "assignment_number": 30,
+              "business_unit": 240,
+              "job": 240,
+              "grade": 240,
+              "location": 240
+            },
+            "patterns": {
+              "email": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+            },
+            "valid_values": {
+              "gender": ["M", "F", "X"],
+              "worker_type": ["E", "C"]
+            }
+          }
+        },
+        {
+          "dimension_code": "D4",
+          "dimension_name": "Reference Data Validity",
+          "weight": 0.20,
+          "is_stub": true,
+          "load_method": "REST_API",
+          "description": "Validates cross-entity references (stub: returns 100.0 — future phase)",
+          "config": {}
+        },
+        {
+          "dimension_code": "D5",
+          "dimension_name": "Uniqueness & Duplicates",
+          "weight": 0.15,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Detects duplicate records based on natural key columns. Zero tolerance for HCM.",
+          "config": {
+            "natural_key_columns": ["person_number"],
+            "block_threshold_pct": 0.0
+          }
+        },
+        {
+          "dimension_code": "D6",
+          "dimension_name": "Mapping Coverage",
+          "weight": 0.10,
+          "is_stub": true,
+          "load_method": "REST_API",
+          "description": "Validates source-to-target mapping completeness (stub: returns 100.0 — future phase)",
+          "config": {}
+        },
+        {
+          "dimension_code": "D7",
+          "dimension_name": "Date Effectivity",
+          "weight": 0.20,
+          "is_stub": false,
+          "load_method": "REST_API",
+          "description": "Validates date columns for format compliance, null dates, future dates, overlapping effective dates (HCM only)",
+          "config": {
+            "date_columns": [
+              "start_date",
+              "hire_date",
+              "effective_start_date",
+              "termination_date"
+            ],
+            "date_format": "YYYY-MM-DD",
+            "future_date_tolerance_days": 365,
+            "check_overlapping": true
+          }
+        }
+      ]
+    }
+  }
+}

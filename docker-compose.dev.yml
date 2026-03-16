@@ -1,0 +1,23 @@
+# version: '3.8'
+
+# Development-specific overrides
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  api:
+    environment:
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+      - RELOAD=true
+    volumes:
+      - ./src:/app/src:rw  # Enable hot reload
+      - ./tests:/app/tests:rw
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload --log-level debug
+
+  worker:
+    environment:
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./src:/app/src:rw
+      - ./tests:/app/tests:rw
+    command: celery -A src.workers.celery_app worker --loglevel=DEBUG --concurrency=2

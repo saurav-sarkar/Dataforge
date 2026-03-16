@@ -1,0 +1,41 @@
+# ═══════════════════════════════════════════════════════════
+# DataForge AI — Frontend Service
+# Add to existing docker-compose.yml OR use:
+#   docker compose -f docker-compose.yml -f docker-compose.frontend.yml up
+# ═══════════════════════════════════════════════════════════
+
+services:
+  # ====================
+  # React Frontend — Nginx-served SPA
+  # ====================
+  frontend:
+    build:
+      context: ../df-DASM-frontend    # path to the frontend repo
+      dockerfile: docker/frontend/Dockerfile
+      args:
+        VITE_API_URL: ""              # empty = same-origin proxy (recommended)
+    image: dasm-frontend:latest
+    container_name: df-dasm-frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # Runtime override (optional, overrides build-time VITE_API_URL)
+      # Set this if frontend and backend are on different hosts
+      VITE_API_URL: ${FRONTEND_API_URL:-}
+    ports:
+      - "${FRONTEND_PORT:-3001}:3001"
+    networks:
+      - dataforgeAI-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

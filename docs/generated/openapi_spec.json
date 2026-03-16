@@ -1,0 +1,554 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "DataForge AI API",
+    "description": "Intelligent Data Conversion & Governance Workbench",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nCreate a new user (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet list of users with pagination and filters",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "put": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nUpdate an Oracle payload template.\nOnly provided fields will be updated. Omitted fields remain unchanged.\n**Note:** If updating payload_template or field_mappings, the template\nstructure will be revalidated automatically.",
+        "tags": [
+          "Oracle Templates"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "delete": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nDelete an Oracle payload template.\n**Warning:** This cannot be undone. Templates used in load jobs\nwill lose their reference.",
+        "tags": [
+          "Oracle Templates"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "patch": {
+        "summary": "\"\"\"Update file attributes in catalog.\"\"\"",
+        "description": "\"\"\"Update file attributes in catalog.\"\"\"\ntry:\nservice = FileCatalogService(db)\nresult = await service.update_file(file_id, request, current_user)\nlogger.info(f\"File attributes updated: {file_id}\")\nreturn result\nexcept ValueError as e:\nraise HTTPException(\nstatus_code=status.HTTP_404_NOT_FOUND,\ndetail=str(e)\n)\nexcept Exception as e:\nlogger.error(f\"Failed to update file: {str(e)}\", exc_info=True)\nraise HTTPException(\nstatus_code=status.HTTP_500_INTERNAL_SERVER_ERROR,\ndetail=f\"Failed to update file: {str(e)}\"\n)\n@router.delete(\n\"/{file_id}\",\nstatus_code=status.HTTP_204_NO_CONTENT,\nsummary=\"Delete file\",\ndescription=\"Soft delete file (can be recovered) or hard delete (permanent removal)\"\n)\nasync def delete_file(\nfile_id: UUID,\nhard_delete: bool = False,",
+        "tags": [
+          "File Management"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/items": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nyield from db_config.get_platform_session()",
+        "tags": [
+          "Database"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/clean/{file_id}": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nStart data cleaning for a file\nQueues a Celery task to clean the data using Rules Engine.\nReturns immediately with task ID for status checking.\n**Process:**\n1. Validates file exists\n2. Queues Celery cleaning task\n3. Returns task ID for progress tracking\n**Parameters:**\n- file_id: UUID of file in file_catalog\n- entity_type: CUSTOMER, SUPPLIER, or EMPLOYEE\n- project_id: Optional project ID for project-specific rules\n- config: Optional configuration overrides\n**Returns:**\n- task_id: Celery task ID\n- status: PENDING\n**Handbook Rules Applied:**\n- ADDR-G-xxx: Address normalization\n- CUST-G-xxx/SUPP-G-xxx: Entity name cleaning\n- CUST-COMM-xxx/SUPP-COMM-xxx: Contact information",
+        "tags": [
+          "Data Cleaning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/status/{task_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet status of cleaning task\nCheck the progress of a running cleaning task.\n**Parameters:**\n- task_id: Celery task ID from /clean endpoint\n**Returns:**\n- Progress information with current record and percentage\n**Status Values:**\n- PENDING: Task queued but not started\n- RUNNING: Task is processing records\n- COMPLETED: Task finished successfully\n- FAILED: Task encountered an error",
+        "tags": [
+          "Data Cleaning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/results/{file_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet cleaning results for a file\nReturns statistics and metadata about the cleaning operation.\n**Parameters:**\n- file_id: UUID of file\n**Returns:**\n- Execution statistics\n- Quality score\n- Transformation counts\n- Download URL",
+        "tags": [
+          "Data Cleaning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/download/{file_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nDownload cleaned file\nReturns a pre-signed URL to download the cleaned CSV from MinIO.\n**Parameters:**\n- file_id: UUID of file\n**Returns:**\n- Pre-signed MinIO URL (valid for 1 hour)\n- Or direct file stream",
+        "tags": [
+          "Data Cleaning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/execution-history/{file_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet detailed execution history for a file\nReturns rule-by-rule execution details showing what changed.\n**Parameters:**\n- file_id: UUID of file\n- limit: Number of sample changes per rule\n**Returns:**\n- List of rules executed\n- Sample changes for each rule\n- Before/after values\n- Confidence scores",
+        "tags": [
+          "Data Cleaning"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nHealth check endpoint.\nReturns the status of the API and database connections.",
+        "tags": [
+          "API"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{role_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet role by ID",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "put": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nUpdate role (admin only, limited updates for system roles)",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "delete": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nDelete role (admin only, cannot delete system roles)",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/code/{role_code}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet role by code (e.g., PM, DC_LEAD, etc.)",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/assignments": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nAssign a role to a user (with optional project/wave context)",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet user-role assignments with filters",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/assignments/{assignment_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet user-role assignment by ID",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "put": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nUpdate user-role assignment",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "delete": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nRevoke role from user (delete assignment)",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/assignments/bulk/assign": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nAssign role to multiple users",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/assignments/bulk/revoke": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nRevoke role from multiple users",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/raci/activity/{activity_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet RACI matrix for a specific activity (e.g., DCV-01)\nShows which roles are R (Responsible), A (Accountable), C (Consulted), I (Informed), S (Sign-off)",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{role_id}/activities": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet all activities for a role, grouped by RACI type\nReturns: {\"R\": [...], \"A\": [...], \"C\": [...], \"I\": [...], \"S\": [...]}",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/statistics/overview": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet user statistics (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/sign-off-authority/{scope}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet all roles that have sign-off authority for a specific scope\nScopes: project_governance, dcv_cycles, domain, technical, environment,\ntest_readiness, volume_acceptance, cutover, financial, hypercare_exit",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nAuthenticate user and return JWT token",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/logout": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nLogout current user (client should discard token)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet current user's profile with roles and permissions",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{user_id}": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet user by ID",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "put": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nUpdate user",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "delete": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nDelete user (soft delete - deactivate) (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{user_id}/profile": {
+      "get": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nGet user profile with roles and permissions",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{user_id}/change-password": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nChange user password (users can only change their own password)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{user_id}/activate": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nActivate user (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/{user_id}/deactivate": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nDeactivate user (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/check-permission": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nCheck if a user has specific permission",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/bulk/activate": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nActivate multiple users (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/bulk/deactivate": {
+      "post": {
+        "summary": "\"\"\"",
+        "description": "\"\"\"\nDeactivate multiple users (admin only)",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    }
+  }
+}

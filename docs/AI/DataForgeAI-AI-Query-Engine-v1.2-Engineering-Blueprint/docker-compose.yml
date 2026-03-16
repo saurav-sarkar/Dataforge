@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-df_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-df_ai_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-df_ai_password}
+    ports:
+      - "54321:5432"
+    volumes:
+      - df_ai_pgdata:/var/lib/postgresql/data
+      - ./df-ai-query/app/db/pgvector_schema.sql:/docker-entrypoint-initdb.d/001_pgvector_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-df_ai_user} -d ${POSTGRES_DB:-df_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "63791:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - df_ai_redis:/data
+
+  df-ai-query:
+    build:
+      context: ./df-ai-query
+      dockerfile: Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "8091:8091"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  df_ai_pgdata:
+  df_ai_redis:

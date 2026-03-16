@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Business Unit Access — AP",
+    "module": "Payables",
+    "security_context": "Business Unit",
+    "description": "Grants AP operations within specified Business Units",
+    "oracle_policy": "BU_ACCESS",
+    "applicable_roles": ["ORA_AP_INVOICES_MANAGER", "ORA_AP_PAYMENT_MANAGER", "ORA_AP_SUPPLIER_MANAGER"],
+    "required_parameters": ["business_unit_name"]
+  },
+  {
+    "name": "Business Unit Access — AR",
+    "module": "Receivables",
+    "security_context": "Business Unit",
+    "description": "Grants AR operations within specified Business Units",
+    "oracle_policy": "BU_ACCESS",
+    "applicable_roles": ["ORA_AR_BILLING_SPECIALIST", "ORA_AR_RECEIPTS_SPECIALIST"],
+    "required_parameters": ["business_unit_name"]
+  },
+  {
+    "name": "Ledger Access — GL",
+    "module": "General Ledger",
+    "security_context": "Ledger",
+    "description": "Grants GL journal and reporting access for specified Ledgers",
+    "oracle_policy": "LEDGER_ACCESS",
+    "applicable_roles": ["ORA_GL_JOURNAL_ENTRY", "ORA_GL_JOURNAL_APPROVAL", "ORA_GL_MANAGER"],
+    "required_parameters": ["ledger_name"]
+  },
+  {
+    "name": "Inventory Organization Access",
+    "module": "Inventory",
+    "security_context": "Inventory Organization",
+    "description": "Grants inventory transaction access within specified Organizations",
+    "oracle_policy": "INV_ORG_ACCESS",
+    "applicable_roles": ["ORA_INV_WAREHOUSE_MANAGER", "ORA_INV_RECEIVING_AGENT"],
+    "required_parameters": ["inventory_org_name"]
+  },
+  {
+    "name": "Procurement BU Access",
+    "module": "Procurement",
+    "security_context": "Business Unit",
+    "description": "Grants procurement operations within specified Procurement BUs",
+    "oracle_policy": "BU_ACCESS",
+    "applicable_roles": ["ORA_PO_REQUISITIONER", "ORA_PO_BUYER", "ORA_PO_MANAGER"],
+    "required_parameters": ["business_unit_name"]
+  },
+  {
+    "name": "Legal Entity Access — FA",
+    "module": "Fixed Assets",
+    "security_context": "Legal Entity",
+    "description": "Grants Fixed Assets operations within specified Legal Entities",
+    "oracle_policy": "LE_ACCESS",
+    "applicable_roles": ["ORA_FA_ACCOUNTANT", "ORA_FA_MANAGER"],
+    "required_parameters": ["legal_entity_name"]
+  },
+  {
+    "name": "Reference Data Set Access",
+    "module": "Common",
+    "security_context": "Reference Set",
+    "description": "Grants access to reference data within specified Reference Data Sets",
+    "oracle_policy": "SET_ACCESS",
+    "applicable_roles": [],
+    "required_parameters": ["reference_set_name"]
+  },
+  {
+    "name": "Cash Management BU Access",
+    "module": "Cash Management",
+    "security_context": "Business Unit",
+    "description": "Grants cash management operations within specified Business Units",
+    "oracle_policy": "BU_ACCESS",
+    "applicable_roles": ["ORA_CE_CASH_MANAGER"],
+    "required_parameters": ["business_unit_name"]
+  }
+]

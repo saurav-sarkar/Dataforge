@@ -1,0 +1,35 @@
+docker-compose down
+docker rmi dasm-api:latest
+docker-compose build --no-cache api
+docker-compose up -d
+
+
+
+Endpoints: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\api\v1\endpoints
+Schemas: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\schemas
+Services: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\services
+Routes: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\api\v1\router.py
+Migrations: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\migrations\versions
+Seed Data: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\migrations\seed_data
+Core: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\src\core
+Models: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\src\models
+Database: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\src\core\database.py
+Dependencies: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\api\dependencies\auth.py
+Workers: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\src\workers
+Unit Tests: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\tests\unit
+e2e Tests: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\tests\e2e
+Integration Tests: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\tests\integration
+Environment file: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\.env
+Docker-Compose: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\docker-compose.yml
+Requirements: C:\MyWorkspace\DataForgeAI\dataforgeAI-repos\df-DASM\requirements.txt
+
+
+Can you make sure these files have proper file placement structure as per the above folder structure.
+Also give me an implementation.md file which will help me __init__.py updates for each of the attached file.
+
+Also give me one file explaining the implementation.
+
+Modus Operandi for file merge to existing source code is to Make sure if its existing file, then I will need to upload the existing file and you can then merge the new implementation without skipping the previous implementations.
+
+New files can be added as is. but make sure above folder structure is maintained.
+Check the attached file list and ask if you need any specific file for merge.

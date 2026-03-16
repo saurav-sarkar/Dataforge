@@ -1,0 +1,15 @@
+React 18 + TypeScript
+Vite
+Material UI (MUI)
+TanStack Query
+TanStack Table
+WebSockets / SSE
+     - Job progress	- SSE 
+     - Live logs	- WebSockets
+     - Chat / AI interaction	- WebSockets
+     - Dashboard refresh	- SSE 
+Recharts / ECharts
+     - Simple dashboards	Recharts
+     - Advanced analytics	ECharts
+     - AI explainability	ECharts
+     - Geospatial / heatmaps	ECharts

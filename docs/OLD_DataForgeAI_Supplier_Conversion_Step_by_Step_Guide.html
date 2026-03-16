@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataForgeAI — Supplier Conversion Step-by-Step Guide</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --step-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ─── Hero Header ─── */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #2563eb 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    opacity: 0.85;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .hero .version {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 0.85rem;
+    position: relative;
+  }
+
+  /* ─── Container ─── */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ─── Pipeline Overview ─── */
+  .pipeline-overview {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 48px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .pipeline-overview h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+  }
+  .pipeline-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pipeline-stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .pipeline-stage.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .pipeline-arrow {
+    color: #cbd5e1;
+    font-size: 1.2rem;
+  }
+
+  /* ─── Prerequisites ─── */
+  .prereq-box {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+  .prereq-box h3 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+  .prereq-box ul {
+    padding-left: 20px;
+  }
+  .prereq-box li {
+    margin-bottom: 6px;
+    color: #334155;
+  }
+
+  /* ─── Step Card ─── */
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+  .step-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .step-header {
+    background: var(--step-gradient);
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .step-number {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-title-area h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .step-title-area .step-location {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .step-body {
+    padding: 28px;
+  }
+  .step-body p {
+    margin-bottom: 16px;
+    color: #475569;
+  }
+
+  /* ─── Sub-steps ─── */
+  .substeps {
+    counter-reset: substep;
+    padding: 0;
+    list-style: none;
+    margin: 16px 0;
+  }
+  .substeps li {
+    counter-increment: substep;
+    padding: 10px 0 10px 40px;
+    position: relative;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+  }
+  .substeps li:last-child { border-bottom: none; }
+  .substeps li::before {
+    content: counter(substep);
+    position: absolute;
+    left: 0;
+    top: 10px;
+    background: #e0e7ff;
+    color: var(--primary);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* ─── Info/Tip/Warning Boxes ─── */
+  .info-box, .tip-box, .warning-box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.92rem;
+  }
+  .info-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    color: #1e40af;
+  }
+  .tip-box {
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    color: #166534;
+  }
+  .warning-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--accent);
+    color: #92400e;
+  }
+
+  /* ─── Screenshots ─── */
+  .screenshot-group {
+    margin: 20px 0;
+  }
+  .screenshot-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .screenshot-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .screenshot-caption {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ─── Navigation Bar ─── */
+  .nav-path {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+  }
+  .nav-path .sep { color: #94a3b8; }
+
+  /* ─── Field Table ─── */
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  .field-table th {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 2px solid var(--border);
+  }
+  .field-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+  }
+  .field-table tr:hover td {
+    background: #fafbfd;
+  }
+
+  /* ─── Badge ─── */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+
+  /* ─── Footer ─── */
+  .doc-footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+  .toc h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .toc ol {
+    padding-left: 20px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+  }
+  .toc a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .toc .toc-stage {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-left: 6px;
+  }
+
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    color: #7c3aed;
+  }
+
+  strong { color: var(--text); }
+
+  @media print {
+    .hero { padding: 30px 20px; }
+    .step-card { break-inside: avoid; }
+    .screenshot-wrapper img { max-height: 400px; object-fit: contain; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HERO ═══════════════════════════════════════════ -->
+<div class="hero">
+  <h1>DataForgeAI — Supplier Conversion</h1>
+  <p class="subtitle">
+    Step-by-Step Navigation Guide for converting EBS Supplier data into Oracle Fusion Cloud
+    using the DataForgeAI Data Conversion Workbench.
+  </p>
+  <span class="version">Version 1.0 &mdash; March 2026</span>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════ TABLE OF CONTENTS ═══════════════════════════════════ -->
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#step1">Create Conversion Project</a> <span class="toc-stage">Setup</span></li>
+    <li><a href="#step2">Create Wave &amp; Define Scope</a> <span class="toc-stage">Setup</span></li>
+    <li><a href="#step3">Configure Oracle Fusion Credentials</a> <span class="toc-stage">Setup</span></li>
+    <li><a href="#step4">Upload EBS Source Data File</a> <span class="toc-stage">Acquire</span></li>
+    <li><a href="#step5">Qualify the Source File</a> <span class="toc-stage">Acquire &rarr; Profiling</span></li>
+    <li><a href="#step6">Review Qualification &amp; Promote to Source Table</a> <span class="toc-stage">Acquire &rarr; Profiling</span></li>
+    <li><a href="#step7">View Source Table Data</a> <span class="toc-stage">Acquire &rarr; Source Tables</span></li>
+    <li><a href="#step8">Configure Transformation Rules</a> <span class="toc-stage">Transform</span></li>
+    <li><a href="#step9">Discover Endpoint &amp; Generate Load Table</a> <span class="toc-stage">Endpoint Discovery</span></li>
+    <li><a href="#step10">Check Reference Tables</a> <span class="toc-stage">Reference Table Manager</span></li>
+    <li><a href="#step11">Create Mapping &amp; Auto-Map Fields</a> <span class="toc-stage">Map</span></li>
+    <li><a href="#step12">Execute Mapping Transformation</a> <span class="toc-stage">Map &rarr; Execute</span></li>
+    <li><a href="#step13">Load Records to Oracle Fusion</a> <span class="toc-stage">Load</span></li>
+    <li><a href="#step14">Verify &amp; Reconcile</a> <span class="toc-stage">Recon</span></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════ PIPELINE OVERVIEW ═══════════════════════════════════ -->
+<div class="pipeline-overview">
+  <h2>Data Conversion Pipeline</h2>
+  <p style="margin-bottom:16px; color:#64748b; font-size:0.92rem;">
+    DataForgeAI organizes the conversion lifecycle into pipeline stages. Each stage is represented
+    in the top navigation bar of the Data Pipeline page.
+  </p>
+  <div class="pipeline-stages">
+    <span class="pipeline-stage active">Acquire</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">Cleanse</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage active">Transform</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">Enrich</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">DeDupe</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage active">Map</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage active">Load</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">Recon</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">Govern</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">Sign-Off</span>
+    <span class="pipeline-arrow">&rarr;</span>
+    <span class="pipeline-stage">Cut Over</span>
+  </div>
+  <p style="margin-top:12px; font-size:0.82rem; color:#94a3b8;">
+    Highlighted stages are covered in this Supplier Conversion guide.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════ PREREQUISITES ═══════════════════════════════════ -->
+<div class="prereq-box">
+  <h3>Prerequisites</h3>
+  <ul>
+    <li>DataForgeAI platform is deployed and accessible (default: <code>http://localhost:3001</code>)</li>
+    <li>A valid user account with <strong>System Administrator</strong> or <strong>Project Manager</strong> role</li>
+    <li>Oracle Fusion Cloud instance URL and REST API credentials (username/password)</li>
+    <li>EBS source data file in <strong>.xlsx</strong> or <strong>.csv</strong> format (e.g., <code>EBS_Vendor_Listing.xlsx</code>)</li>
+    <li>Entity types configured: <strong>Supplier</strong> entity under the <strong>Procurement</strong> module (pre-seeded)</li>
+    <li>Oracle Fusion endpoints fetched via Endpoint Discovery (auto-fetched on first project use)</li>
+  </ul>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                               STEP 1 — CREATE PROJECT                                 -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step1">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-title-area">
+      <h2>Create Conversion Project</h2>
+      <div class="step-location">Projects &amp; Waves &rarr; New Project</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Sidebar <span class="sep">&rsaquo;</span> Projects &amp; Waves <span class="sep">&rsaquo;</span> + New Project
+    </div>
+
+    <p>Every data conversion begins with creating a <strong>Project</strong>. The project is the top-level container
+    that holds waves, files, source tables, mappings, and load configurations.</p>
+
+    <ol class="substeps">
+      <li>Click <strong>Projects &amp; Waves</strong> in the left sidebar to open the Projects page.</li>
+      <li>Click the <strong>+ New Project</strong> button in the top-right corner.</li>
+      <li>Fill in the project details in the dialog:
+        <table class="field-table">
+          <tr><th>Field</th><th>Example Value</th><th>Notes</th></tr>
+          <tr><td>Project Code</td><td><code>SUPP-CONV-001</code></td><td>Unique short code for identification</td></tr>
+          <tr><td>Project Name</td><td><code>Supplier Conversion Project</code></td><td>Descriptive name</td></tr>
+          <tr><td>Client Name</td><td><code>Acme Corporation</code></td><td>Customer/client organization</td></tr>
+          <tr><td>Target ERP System</td><td><code>Oracle Fusion Cloud</code></td><td>Select Oracle Fusion as target</td></tr>
+          <tr><td>Status</td><td><code>Active</code></td><td>Default status for new projects</td></tr>
+        </table>
+      </li>
+      <li>Click <strong>Create Project</strong>. The project will appear in the project list.</li>
+    </ol>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/01-step01-projects-page.png" alt="Projects page">
+        <div class="screenshot-caption">Projects &amp; Waves page — click + New Project to begin</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/03-step01-new-project-dialog-filled.png" alt="New project dialog filled">
+        <div class="screenshot-caption">New Project dialog — filled with Supplier Conversion details</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/04-step01-project-created.png" alt="Project created">
+        <div class="screenshot-caption">Project created successfully — now visible in the project list</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                         STEP 2 — CREATE WAVE & DEFINE SCOPE                           -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step2">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-title-area">
+      <h2>Create Wave &amp; Define Scope</h2>
+      <div class="step-location">Project Detail &rarr; Waves &rarr; Scope</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Projects &amp; Waves <span class="sep">&rsaquo;</span> [Project] <span class="sep">&rsaquo;</span> Waves tab <span class="sep">&rsaquo;</span> + Create Wave
+    </div>
+
+    <p>A <strong>Wave</strong> represents a batch of entities to be converted together. You need to create a wave,
+    create a Business Unit (Operating Company), and then assign the BU and Supplier entity to the wave scope.</p>
+
+    <h3 style="margin:20px 0 12px; font-size:1rem; color:var(--primary);">2a. Create a Wave</h3>
+    <ol class="substeps">
+      <li>Click on your project to open the Project Detail view.</li>
+      <li>Navigate to the <strong>Waves</strong> tab.</li>
+      <li>Click <strong>+ Create Wave</strong> and fill in:
+        <table class="field-table">
+          <tr><th>Field</th><th>Example Value</th></tr>
+          <tr><td>Wave Code</td><td><code>W1</code></td></tr>
+          <tr><td>Wave Name</td><td><code>Wave 1 — Suppliers</code></td></tr>
+          <tr><td>Wave Number</td><td><code>1</code></td></tr>
+          <tr><td>Planned Start Date</td><td><code>2026-03-01</code></td></tr>
+          <tr><td>Planned End Date</td><td><code>2026-06-30</code></td></tr>
+        </table>
+      </li>
+      <li>Click <strong>Create Wave</strong>.</li>
+    </ol>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/07-step02-create-wave-dialog-filled.png" alt="Create wave dialog">
+        <div class="screenshot-caption">Create Wave dialog — define wave code, name, and date range</div>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 0 12px; font-size:1rem; color:var(--primary);">2b. Create a Business Unit (Operating Company)</h3>
+    <ol class="substeps">
+      <li>Navigate to the <strong>Business Units</strong> tab within the project.</li>
+      <li>Click <strong>+ Create BU</strong> and enter:
+        <table class="field-table">
+          <tr><th>Field</th><th>Example Value</th></tr>
+          <tr><td>OpCo Code</td><td><code>US-CORP</code></td></tr>
+          <tr><td>OpCo Name</td><td><code>US Corporate</code></td></tr>
+        </table>
+      </li>
+      <li>Click <strong>Create</strong>.</li>
+    </ol>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/10-step02-create-bu-dialog-filled.png" alt="Create BU dialog">
+        <div class="screenshot-caption">Create Business Unit dialog</div>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 0 12px; font-size:1rem; color:var(--primary);">2c. Assign Wave Scope (BU + Entity)</h3>
+    <ol class="substeps">
+      <li>Click into your wave to open the Wave Detail view.</li>
+      <li>Navigate to the <strong>Scope</strong> tab.</li>
+      <li>Click <strong>Assign Business Unit</strong> &mdash; select your BU (e.g., <code>US Corporate</code>) and confirm.</li>
+      <li>Click <strong>Assign Entity</strong> &mdash; select the <strong>Supplier</strong> entity from the Procurement module and confirm.</li>
+    </ol>
+
+    <div class="tip-box">
+      <strong>Tip:</strong> The entity list is filtered by the project's target ERP system. Only entities belonging
+      to Oracle Fusion modules (Procurement, Financials, etc.) will appear.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/16-step02-bu-assigned.png" alt="BU assigned to wave">
+        <div class="screenshot-caption">Business Unit assigned to wave scope</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/19-step02-entity-assigned.png" alt="Entity assigned to wave">
+        <div class="screenshot-caption">Supplier entity assigned to wave scope — both BU and Entity now visible</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                      STEP 3 — CONFIGURE ORACLE CREDENTIALS                            -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step3">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-title-area">
+      <h2>Configure Oracle Fusion Credentials</h2>
+      <div class="step-location">Project Detail &rarr; Settings &rarr; Oracle Credentials</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Projects &amp; Waves <span class="sep">&rsaquo;</span> [Project] <span class="sep">&rsaquo;</span> Settings tab <span class="sep">&rsaquo;</span> + Add Credential
+    </div>
+
+    <p>Before DataForgeAI can extract schemas or load data into Oracle Fusion, you must register
+    the target environment's REST API credentials.</p>
+
+    <ol class="substeps">
+      <li>Open your project and navigate to the <strong>Settings</strong> tab.</li>
+      <li>In the Oracle Credentials section, click <strong>+ Add Credential</strong>.</li>
+      <li>Fill in the credential details:
+        <table class="field-table">
+          <tr><th>Field</th><th>Example Value</th><th>Notes</th></tr>
+          <tr><td>Environment Name</td><td><code>Oracle Fusion TEST</code></td><td>Label for this environment</td></tr>
+          <tr><td>Instance URL</td><td><code>https://fa-xxxx-test.fa.ocs.oraclecloud.com</code></td><td>Oracle Fusion pod base URL</td></tr>
+          <tr><td>Username</td><td><code>dataforge_integration</code></td><td>Service account with REST API access</td></tr>
+          <tr><td>Password</td><td><code>••••••••</code></td><td>Stored encrypted in DataForgeAI</td></tr>
+          <tr><td>Environment Type</td><td><code>TEST</code></td><td>TEST, DEV, or PROD</td></tr>
+        </table>
+      </li>
+      <li>Click <strong>Save Credential</strong>.</li>
+      <li>Click <strong>Test Connection</strong> on the saved credential to verify connectivity.</li>
+      <li>Wait for the green <span class="badge badge-green">Connected</span> status to confirm.</li>
+    </ol>
+
+    <div class="warning-box">
+      <strong>Important:</strong> The Oracle Fusion user must have the appropriate REST API roles
+      (e.g., <code>Integration Specialist</code>) to execute POST operations for supplier creation.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/22-step03-add-credential-dialog-filled.png" alt="Credential dialog filled">
+        <div class="screenshot-caption">Add Oracle Credential dialog — all fields populated</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/25-step03-connection-tested-success.png" alt="Connection test success">
+        <div class="screenshot-caption">Connection tested successfully — green "Connected" status confirmed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                         STEP 4 — UPLOAD EBS SOURCE DATA                               -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step4">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-title-area">
+      <h2>Upload EBS Source Data File</h2>
+      <div class="step-location">Data Pipeline &rarr; Acquire &rarr; File Management</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Sidebar <span class="sep">&rsaquo;</span> Data Pipeline <span class="sep">&rsaquo;</span> Acquire <span class="sep">&rsaquo;</span> File Management <span class="sep">&rsaquo;</span> Upload File
+    </div>
+
+    <p>Upload the EBS Vendor Listing extract file. This is your source data that will be profiled,
+    qualified, and eventually mapped to the Oracle Fusion Supplier structure.</p>
+
+    <ol class="substeps">
+      <li>Click <strong>Data Pipeline</strong> in the left sidebar.</li>
+      <li>Select your project from the project selector at the top.</li>
+      <li>You will be on the <strong>Acquire</strong> stage &rarr; <strong>File Management</strong> tab.</li>
+      <li>Click <strong>Upload File</strong> to open the upload dialog.</li>
+      <li>Drag and drop your file (e.g., <code>EBS_Vendor_Listing.xlsx</code>) or click to browse.</li>
+      <li>Select the <strong>Wave</strong> (Wave 1 — Suppliers).</li>
+      <li>Select the <strong>Entity</strong> (Supplier) and optionally a <strong>Batch</strong>.</li>
+      <li>Click <strong>Upload</strong>. The file will appear in the File Management list with status <span class="badge badge-blue">Uploaded</span>.</li>
+    </ol>
+
+    <div class="info-box">
+      <strong>Supported formats:</strong> .xlsx, .csv, .xls. Maximum file size depends on server configuration
+      (default: 100MB). Files are stored in MinIO (S3-compatible object storage).
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/30-step04-upload-form-complete.png" alt="Upload form complete">
+        <div class="screenshot-caption">Upload dialog — file selected, wave and entity assigned, ready to upload</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/31-step04-file-uploaded-visible.png" alt="File uploaded">
+        <div class="screenshot-caption">File uploaded successfully — visible in File Management with row/column counts</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                          STEP 5 — QUALIFY THE SOURCE FILE                             -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step5">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <div class="step-title-area">
+      <h2>Qualify the Source File</h2>
+      <div class="step-location">Data Pipeline &rarr; Acquire &rarr; Data Profiling</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Pipeline <span class="sep">&rsaquo;</span> Acquire <span class="sep">&rsaquo;</span> Data Profiling <span class="sep">&rsaquo;</span> Run Qualification
+    </div>
+
+    <p>Qualification (Data Profiling) analyzes the uploaded file to assess data quality, completeness,
+    and suitability for conversion. It generates a detailed profiling report with recommendations.</p>
+
+    <ol class="substeps">
+      <li>Switch to the <strong>Data Profiling</strong> tab under Acquire.</li>
+      <li>Locate your uploaded file in the profiling list.</li>
+      <li>Click <strong>Run Qualification</strong> (or <strong>Qualify</strong>) to start the profiling process.</li>
+      <li>Wait for the qualification to complete. The status will change from
+        <span class="badge badge-amber">In Progress</span> to <span class="badge badge-green">Complete</span>.</li>
+      <li>The system will display a qualification summary showing:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Total rows and columns analyzed</li>
+          <li>Data quality score</li>
+          <li>Column-level statistics (nulls, uniqueness, data types)</li>
+          <li>Recommendation: <span class="badge badge-green">Accept</span> or <span class="badge badge-red">Reject</span></li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="info-box">
+      <strong>Note:</strong> Qualification runs as a background Celery task. The page will auto-refresh
+      when the task completes. For large files (100K+ rows), this may take a few minutes.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/34-step05-qualification-in-progress.png" alt="Qualification in progress">
+        <div class="screenshot-caption">Qualification running — progress indicator shown</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/35-step05-qualification-complete.png" alt="Qualification complete">
+        <div class="screenshot-caption">Qualification complete — summary results displayed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                  STEP 6 — REVIEW QUALIFICATION & PROMOTE                             -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step6">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <div class="step-title-area">
+      <h2>Review Qualification &amp; Promote to Source Table</h2>
+      <div class="step-location">Data Profiling &rarr; Report &rarr; Decision &rarr; Promote</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Profiling <span class="sep">&rsaquo;</span> Expand Report <span class="sep">&rsaquo;</span> Accept/Override <span class="sep">&rsaquo;</span> Promote
+    </div>
+
+    <p>After qualification, review the profiling report, make an accept/reject decision,
+    and then <strong>promote</strong> the file data into a structured Source Table for downstream mapping.</p>
+
+    <ol class="substeps">
+      <li>Click <strong>Expand</strong> on the qualification result to view the full profiling report.</li>
+      <li>Review the column-level statistics, data type inference, null percentages, and pattern analysis.</li>
+      <li>If the system recommends <span class="badge badge-red">Reject</span> but you want to proceed anyway,
+        click <strong>Override Decision</strong> and select <strong>Accept</strong> with a justification note.</li>
+      <li>Once the decision is <span class="badge badge-green">Accepted</span>, the <strong>Promote to Source Table</strong> button appears.</li>
+      <li>Click <strong>Promote to Source Table</strong>. A confirmation dialog will appear.</li>
+      <li>Confirm the promotion. The system will:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Create a new database table with all columns as <code>TEXT</code> type</li>
+          <li>Load all rows from the file into the source table</li>
+          <li>Register the table in the Table Registry</li>
+        </ul>
+      </li>
+      <li>Wait for promotion to complete. Status changes to <span class="badge badge-green">Promoted</span>.</li>
+    </ol>
+
+    <div class="warning-box">
+      <strong>Important:</strong> Promotion creates a physical database table in the Client Data DB.
+      All columns are stored as <code>TEXT</code> to preserve raw data exactly as extracted from the source system.
+      Type conversion happens during the mapping/transformation phase.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/36-step06-qualification-report-expanded.png" alt="Qualification report">
+        <div class="screenshot-caption">Expanded qualification report — column-level statistics and data patterns</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/37-step06-accept-dialog-filled.png" alt="Accept decision dialog">
+        <div class="screenshot-caption">Override decision dialog — accepting with justification</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/40-step06-promote-dialog.png" alt="Promote dialog">
+        <div class="screenshot-caption">Promote to Source Table confirmation dialog</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/42-step06-promotion-complete.png" alt="Promotion complete">
+        <div class="screenshot-caption">Promotion complete — source table created and registered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                          STEP 7 — VIEW SOURCE TABLE DATA                             -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step7">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <div class="step-title-area">
+      <h2>View Source Table Data</h2>
+      <div class="step-location">Data Pipeline &rarr; Acquire &rarr; Source Tables</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Pipeline <span class="sep">&rsaquo;</span> Acquire <span class="sep">&rsaquo;</span> Source Tables <span class="sep">&rsaquo;</span> View Data
+    </div>
+
+    <p>After promotion, verify the source data by browsing the newly created source table.
+    The Data Viewer provides a full-featured grid with search, sort, and column visibility controls.</p>
+
+    <ol class="substeps">
+      <li>Switch to the <strong>Source Tables</strong> tab under Acquire.</li>
+      <li>Your promoted source table will appear in the list (e.g., <code>src_260309_se__sls_supplier_batch_...</code>).</li>
+      <li>Click the <strong>View</strong> icon (eye icon) to open the Data Viewer.</li>
+      <li>Verify the data: row count, column names, and sample values match your source file.</li>
+    </ol>
+
+    <div class="tip-box">
+      <strong>Tip:</strong> The Data Viewer supports full-screen mode and row-level transpose (Record Detail Drawer).
+      Click on any row to see all field values in a vertical layout.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/43-step07-source-tables-tab.png" alt="Source tables tab">
+        <div class="screenshot-caption">Source Tables tab — promoted table with 1,227 rows and 14 columns</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/44-step07-source-table-data-view.png" alt="Source table data view">
+        <div class="screenshot-caption">Data Viewer — browsing EBS Vendor Listing source data</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                       STEP 8 — TRANSFORMATION RULES                                  -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step8">
+  <div class="step-header">
+    <div class="step-number">8</div>
+    <div class="step-title-area">
+      <h2>Configure Transformation Rules (Optional)</h2>
+      <div class="step-location">Rules Catalog</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Sidebar <span class="sep">&rsaquo;</span> Rules Catalog
+    </div>
+
+    <p>DataForgeAI includes a <strong>Rules Catalog</strong> with pre-built data cleansing and transformation
+    rules. For a basic supplier conversion, this step is optional — the source data can be mapped directly.
+    For complex conversions, you can configure rules to clean, standardize, or enrich the data before mapping.</p>
+
+    <ol class="substeps">
+      <li>Navigate to <strong>Rules Catalog</strong> in the left sidebar.</li>
+      <li>Browse available rules organized by category:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li><strong>Data Cleansing</strong>: Remove whitespace, standardize phone numbers, validate emails</li>
+          <li><strong>Contact Data Management</strong>: Parse names, format addresses</li>
+          <li><strong>Address Validation</strong>: State/country code standardization</li>
+        </ul>
+      </li>
+      <li>To apply rules, use the <strong>Transform</strong> stage in the Data Pipeline (covered in later conversions).</li>
+    </ol>
+
+    <div class="info-box">
+      <strong>Note:</strong> For this Supplier Conversion walkthrough, we proceed directly to Endpoint Discovery
+      and Mapping without applying transformation rules. Rules can always be applied later and the pipeline re-executed.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/45-step08-transform-rules-tab.png" alt="Rules catalog">
+        <div class="screenshot-caption">Rules Catalog — pre-built data cleansing and transformation rules</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--               STEP 9 — ENDPOINT DISCOVERY & LOAD TABLE GENERATION                    -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step9">
+  <div class="step-header">
+    <div class="step-number">9</div>
+    <div class="step-title-area">
+      <h2>Discover Endpoint &amp; Generate Load Table</h2>
+      <div class="step-location">Endpoint Discovery &rarr; Schema &rarr; Load Table</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Sidebar <span class="sep">&rsaquo;</span> Endpoint Discovery <span class="sep">&rsaquo;</span> Search "Supplier" <span class="sep">&rsaquo;</span> Suppliers &mdash; Create
+    </div>
+
+    <p>DataForgeAI discovers Oracle Fusion REST/SOAP endpoints automatically. You need to find the
+    correct Supplier POST endpoint, extract its schema, and generate a <strong>Load Table</strong> that
+    will hold the transformed data ready for Oracle Fusion loading.</p>
+
+    <h3 style="margin:20px 0 12px; font-size:1rem; color:var(--primary);">9a. Find the Supplier Endpoint</h3>
+    <ol class="substeps">
+      <li>Click <strong>Endpoint Discovery</strong> in the left sidebar.</li>
+      <li>The Endpoint Catalog shows all discovered Oracle Fusion endpoints organized by domain
+        (Accounts Receivable, Financials, Procurement, etc.).</li>
+      <li>Type <code>Supplier</code> in the search box to filter endpoints.</li>
+      <li>Expand the <strong>Procurement</strong> domain to see Supplier-related endpoints.</li>
+      <li>Click on <strong>Suppliers &mdash; Create</strong> (the POST endpoint for creating suppliers).</li>
+    </ol>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/46-step09-endpoint-discovery-page.png" alt="Endpoint Discovery">
+        <div class="screenshot-caption">Endpoint Discovery — 97 total endpoints across 8 domains</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/47-step09-endpoint-search-supplier.png" alt="Supplier search">
+        <div class="screenshot-caption">Search results for "Supplier" — showing POST, Read, Update, Delete endpoints</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/48-step09-supplier-endpoint-selected.png" alt="Supplier endpoint detail">
+        <div class="screenshot-caption">Suppliers — Create endpoint detail — POST /fscmRestApi/resources/11.13.18.05/suppliers</div>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 0 12px; font-size:1rem; color:var(--primary);">9b. Extract Schema</h3>
+    <ol class="substeps">
+      <li>Click the <strong>Schema</strong> tab on the endpoint detail page.</li>
+      <li>Select the <strong>Oracle Environment</strong> from the dropdown (e.g., <code>Oracle Fusion TEST</code>).</li>
+      <li>Click <strong>Re-extract Schema</strong> (or <strong>Extract Schema</strong> if first time).</li>
+      <li>The system will call the Oracle Fusion <code>/describe</code> endpoint to extract the REST schema fields.</li>
+      <li>Once complete, the schema summary shows: total fields, required fields, optional fields.</li>
+    </ol>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/49-step09-before-extract-schema.png" alt="Before schema extraction">
+        <div class="screenshot-caption">Schema tab — ready to extract (select Oracle environment first)</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/50-step09-schema-extracted.png" alt="Schema extracted">
+        <div class="screenshot-caption">Schema extracted — showing field count and extraction status</div>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 0 12px; font-size:1rem; color:var(--primary);">9c. Generate Load Table</h3>
+    <ol class="substeps">
+      <li>Click the <strong>Load Table</strong> tab on the endpoint detail page.</li>
+      <li>Click <strong>Generate Load Table</strong>. The system will:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Create a DDL based on the extracted schema (only POST-insertable fields)</li>
+          <li>Create the physical table in the Client Data DB</li>
+          <li>Register it in the Table Registry</li>
+        </ul>
+      </li>
+      <li>The generated load table appears in the list (e.g., <code>load_suppliers_post_v1_v1</code>).</li>
+      <li>Click <strong>Preview DDL</strong> to inspect the table structure.</li>
+    </ol>
+
+    <div class="tip-box">
+      <strong>Tip:</strong> The load table DDL includes system columns for tracking: <code>_load_id</code>,
+      <code>_load_status</code>, <code>_oracle_id</code>, <code>_oracle_response</code>, <code>_retry_count</code>,
+      <code>_error_message</code>. These are managed automatically during the load process.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/51-step09-load-table-tab.png" alt="Load Table tab">
+        <div class="screenshot-caption">Load Table tab — showing existing load tables with Generate button</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/53-step09-load-table-generated.png" alt="Load table generated with DDL">
+        <div class="screenshot-caption">Load table generated — DDL preview showing table structure</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                       STEP 10 — REFERENCE TABLE MANAGER                              -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step10">
+  <div class="step-header">
+    <div class="step-number">10</div>
+    <div class="step-title-area">
+      <h2>Check Reference Tables</h2>
+      <div class="step-location">Reference Table Manager</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Sidebar <span class="sep">&rsaquo;</span> Reference Table Manager
+    </div>
+
+    <p>Reference tables provide lookup data for value mappings (e.g., EBS supplier type codes to
+    Oracle Fusion supplier type codes). For a basic supplier conversion, reference tables may not
+    be required. Check if any have been populated from DFMiner queries or manual uploads.</p>
+
+    <ol class="substeps">
+      <li>Click <strong>Reference Table Manager</strong> in the left sidebar.</li>
+      <li>Select your project from the project dropdown.</li>
+      <li>Review any existing reference tables. If none exist, you can:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Use <strong>DFMiner</strong> to query Oracle Fusion and save results as reference tables</li>
+          <li>Use <strong>Fusion References</strong> tab to extract Oracle Fusion lookup values</li>
+          <li>Upload reference data manually via <strong>Extraction Templates</strong></li>
+        </ul>
+      </li>
+      <li>For a simple supplier conversion with direct field mapping, proceed to Step 11.</li>
+    </ol>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/54-step10-reference-table-manager.png" alt="Reference Table Manager">
+        <div class="screenshot-caption">Reference Table Manager — no reference tables yet for this project</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                    STEP 11 — CREATE MAPPING & AUTO-MAP FIELDS                        -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step11">
+  <div class="step-header">
+    <div class="step-number">11</div>
+    <div class="step-title-area">
+      <h2>Create Mapping &amp; Auto-Map Fields</h2>
+      <div class="step-location">Data Pipeline &rarr; Map &rarr; Schema Mappings</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Pipeline <span class="sep">&rsaquo;</span> Map <span class="sep">&rsaquo;</span> Schema Mappings <span class="sep">&rsaquo;</span> Select Mapping <span class="sep">&rsaquo;</span> Create New
+    </div>
+
+    <p>Create a <strong>Source-to-Load Mapping</strong> that defines how columns from your EBS source table
+    map to fields in the Oracle Fusion load table. DataForgeAI can auto-map fields by name similarity.</p>
+
+    <ol class="substeps">
+      <li>Navigate to <strong>Data Pipeline</strong> and click the <strong>Map</strong> stage in the pipeline bar.</li>
+      <li>You'll see the <strong>Schema Mappings</strong> view with Source Fields (left) and Target Fields (right).</li>
+      <li>Click the <strong>Select Mapping...</strong> dropdown in the toolbar.</li>
+      <li>Click <strong>+ Create New Mapping</strong> at the bottom of the dropdown.</li>
+      <li>In the Create New Mapping dialog, fill in:
+        <table class="field-table">
+          <tr><th>Field</th><th>Example Value</th></tr>
+          <tr><td>Mapping Name</td><td><code>EBS Vendor → Supplier</code></td></tr>
+          <tr><td>Source Table</td><td>Select your promoted source table (e.g., <code>src_260309_se__sls_supplier_...</code>)</td></tr>
+          <tr><td>Load Table (Target)</td><td>Select the generated load table (e.g., <code>Load Suppliers Post V1 V2</code>)</td></tr>
+        </table>
+      </li>
+      <li>Click <strong>Create Mapping</strong>. The mapping is created and field mapping details are auto-scaffolded.</li>
+      <li>Click <strong>Auto Map</strong> in the toolbar. DataForgeAI will match source fields to target fields
+        based on name similarity (fuzzy matching).</li>
+      <li>Review the auto-mapped fields. Manually adjust any incorrect mappings by:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Clicking a target field to select it</li>
+          <li>Choosing the correct source field from the Source Fields panel</li>
+          <li>Setting transformation expressions if needed (e.g., <code>UPPER(source_value)</code>)</li>
+        </ul>
+      </li>
+      <li>Click <strong>Save</strong> to persist the mapping configuration.</li>
+    </ol>
+
+    <div class="tip-box">
+      <strong>Tip:</strong> Use the <strong>AI Suggest</strong> button to get AI-powered mapping suggestions
+      for fields that couldn't be auto-mapped by name alone. The AI considers data patterns, column descriptions,
+      and Oracle Fusion field semantics.
+    </div>
+
+    <div class="screenshot-group">
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/55-step11-pipeline-map-stage.png" alt="Map stage initial">
+        <div class="screenshot-caption">Map stage — initial view with Source Fields and Target Fields panels</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/56-step11-mapping-selector-dropdown.png" alt="Mapping selector">
+        <div class="screenshot-caption">Mapping selector dropdown — click "+ Create New Mapping"</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/57-step11-create-mapping-dialog-empty.png" alt="Create mapping dialog">
+        <div class="screenshot-caption">Create New Mapping dialog — select source table and load table (target)</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/59-step11-source-table-selected.png" alt="Source table selected">
+        <div class="screenshot-caption">Source table selected — showing table name with row count</div>
+      </div>
+      <div class="screenshot-wrapper">
+        <img src="../frontend/e2e/screenshots/supplier-load-guide/60-step11-load-table-dropdown.png" alt="Load table dropdown">
+        <div class="screenshot-caption">Load Table dropdown — select the Supplier load table (V1 or V2)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                    STEP 12 — EXECUTE MAPPING TRANSFORMATION                          -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step12">
+  <div class="step-header">
+    <div class="step-number">12</div>
+    <div class="step-title-area">
+      <h2>Execute Mapping Transformation</h2>
+      <div class="step-location">Data Pipeline &rarr; Map &rarr; Execute</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Pipeline <span class="sep">&rsaquo;</span> Map <span class="sep">&rsaquo;</span> Execute
+    </div>
+
+    <p>After configuring and saving the mapping, <strong>execute</strong> it to transform source data
+    into the load table format. This reads every row from the source table, applies the mapping
+    transformations, and inserts the results into the load table.</p>
+
+    <ol class="substeps">
+      <li>With your mapping selected, click the <strong>Execute</strong> button in the mapping toolbar.</li>
+      <li>A confirmation dialog will appear showing:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Source table name and row count</li>
+          <li>Target load table name</li>
+          <li>Number of mapped fields</li>
+        </ul>
+      </li>
+      <li>Click <strong>Execute</strong> to start. The transformation runs as a background Celery task.</li>
+      <li>Monitor progress in the <strong>Data Preview</strong> tab or wait for the toast notification.</li>
+      <li>Once complete, check the <strong>Data Preview</strong> tab to verify transformed data in the load table.</li>
+    </ol>
+
+    <div class="warning-box">
+      <strong>Important:</strong> Execution overwrites any existing data in the load table with a fresh
+      transformation. Ensure your mapping is correct before executing. You can always re-execute after
+      adjusting mappings.
+    </div>
+
+    <div class="info-box">
+      <strong>Validation:</strong> Before execution, click <strong>Validate</strong> to check for mapping
+      completeness — ensure all required Oracle Fusion fields have source mappings or default values.
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                    STEP 13 — LOAD RECORDS TO ORACLE FUSION                           -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step13">
+  <div class="step-header">
+    <div class="step-number">13</div>
+    <div class="step-title-area">
+      <h2>Load Records to Oracle Fusion</h2>
+      <div class="step-location">Data Pipeline &rarr; Load</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Pipeline <span class="sep">&rsaquo;</span> Load <span class="sep">&rsaquo;</span> Select Records <span class="sep">&rsaquo;</span> Execute Load
+    </div>
+
+    <p>The final data operation: send transformed records from the load table to Oracle Fusion Cloud
+    via REST API POST calls. DataForgeAI handles batching, threading, retries, and response capture
+    automatically.</p>
+
+    <ol class="substeps">
+      <li>Click the <strong>Load</strong> stage in the pipeline bar.</li>
+      <li>Select the load table and Oracle environment (credential) to use.</li>
+      <li>Choose which records to load:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li><strong>All pending</strong>: Load all records with status <code>pending</code></li>
+          <li><strong>Selected records</strong>: Pick specific rows from the data grid</li>
+          <li><strong>Failed retries</strong>: Re-attempt previously failed records</li>
+        </ul>
+      </li>
+      <li>Click <strong>Execute Load</strong>. The load runs as a Celery background task.</li>
+      <li>Monitor the load progress:
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Each record's status updates: <span class="badge badge-amber">pending</span> &rarr;
+            <span class="badge badge-blue">loading</span> &rarr;
+            <span class="badge badge-green">success</span> or <span class="badge badge-red">failed</span></li>
+          <li>Oracle response (including the new <code>SupplierId</code>) is captured in the <code>_oracle_response</code> column</li>
+          <li>Failed records show error details in <code>_error_message</code></li>
+        </ul>
+      </li>
+      <li>Review the load summary: total loaded, succeeded, failed, skipped.</li>
+    </ol>
+
+    <div class="tip-box">
+      <strong>Load Configuration:</strong> The endpoint detail page shows load configuration parameters:
+      <strong>Batch Size</strong> (default: 100), <strong>Max Threads</strong> (default: 5),
+      <strong>Retry Count</strong> (default: 3), <strong>Timeout</strong> (default: 300s).
+      These can be adjusted on the endpoint's Description tab before loading.
+    </div>
+
+    <div class="info-box">
+      <strong>Response Capture:</strong> Every Oracle Fusion REST API response is captured and stored.
+      For successful supplier creation, the response includes the new <code>SupplierId</code>,
+      <code>SupplierNumber</code>, and other system-assigned values. This enables full traceability
+      and reconciliation.
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<!--                       STEP 14 — VERIFY & RECONCILE                                   -->
+<!-- ════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="step-card" id="step14">
+  <div class="step-header">
+    <div class="step-number">14</div>
+    <div class="step-title-area">
+      <h2>Verify &amp; Reconcile</h2>
+      <div class="step-location">Data Pipeline &rarr; Recon / Oracle Fusion UI</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="nav-path">
+      Data Pipeline <span class="sep">&rsaquo;</span> Recon <span class="sep">&rsaquo;</span> Load Results
+    </div>
+
+    <p>After loading, verify that the suppliers were created correctly in Oracle Fusion Cloud
+    and reconcile the source data against the loaded records.</p>
+
+    <ol class="substeps">
+      <li><strong>In DataForgeAI:</strong>
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Review the load table data — check <code>_load_status</code> = <code>success</code> for all records</li>
+          <li>Inspect <code>_oracle_id</code> column for the assigned Oracle Supplier IDs</li>
+          <li>Review any <code>failed</code> records and their <code>_error_message</code></li>
+          <li>Navigate to <strong>Recon</strong> stage for source-to-target reconciliation counts</li>
+        </ul>
+      </li>
+      <li><strong>In Oracle Fusion Cloud:</strong>
+        <ul style="margin-top:6px; padding-left:20px;">
+          <li>Log into Oracle Fusion Cloud</li>
+          <li>Navigate to <strong>Procurement &rarr; Suppliers</strong></li>
+          <li>Search for the loaded suppliers by name or supplier number</li>
+          <li>Verify the supplier hierarchy: Header, Sites, Site Assignments, Contacts</li>
+          <li>Confirm all required fields populated correctly</li>
+        </ul>
+      </li>
+      <li><strong>Reconciliation checklist:</strong>
+        <table class="field-table">
+          <tr><th>Check</th><th>Source</th><th>Expected</th></tr>
+          <tr><td>Total records sent</td><td>Load table row count</td><td>Matches source table row count</td></tr>
+          <tr><td>Successful loads</td><td><code>_load_status = 'success'</code></td><td>Matches total or close to it</td></tr>
+          <tr><td>Oracle IDs assigned</td><td><code>_oracle_id IS NOT NULL</code></td><td>Every success record has an Oracle ID</td></tr>
+          <tr><td>Supplier visible in Fusion</td><td>Oracle Fusion UI search</td><td>Suppliers appear in procurement module</td></tr>
+        </table>
+      </li>
+    </ol>
+
+    <div class="tip-box">
+      <strong>Tip:</strong> For failed records, common issues include:
+      <strong>duplicate supplier names</strong> (Oracle enforces uniqueness),
+      <strong>invalid lookup values</strong> (country codes, supplier types), or
+      <strong>missing required fields</strong>. Fix the source data or mapping, then re-execute the load
+      for failed records only.
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ SUMMARY ═══════════════════════════════════ -->
+<div class="pipeline-overview" style="background: linear-gradient(135deg, #f0fdf4, #ecfdf5); border-color: #86efac;">
+  <h2 style="color: #166534;">Conversion Complete</h2>
+  <p style="color: #334155; margin-bottom: 16px;">
+    You have successfully completed the end-to-end Supplier Conversion using DataForgeAI:
+  </p>
+  <table class="field-table">
+    <tr><th style="width:40%;">Phase</th><th>What was accomplished</th></tr>
+    <tr><td><strong>Setup</strong> (Steps 1-3)</td><td>Project, wave, scope, and Oracle credentials configured</td></tr>
+    <tr><td><strong>Acquire</strong> (Steps 4-7)</td><td>EBS data uploaded, profiled, qualified, and promoted to source table</td></tr>
+    <tr><td><strong>Transform</strong> (Step 8)</td><td>Rules reviewed (optional cleansing/standardization)</td></tr>
+    <tr><td><strong>Discover &amp; Map</strong> (Steps 9-11)</td><td>Oracle endpoint discovered, load table generated, fields mapped</td></tr>
+    <tr><td><strong>Load</strong> (Steps 12-13)</td><td>Data transformed, loaded to Oracle Fusion via REST API</td></tr>
+    <tr><td><strong>Verify</strong> (Step 14)</td><td>Records verified in Oracle Fusion, reconciliation complete</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════ APPENDIX ═══════════════════════════════════ -->
+<div class="step-card">
+  <div class="step-header" style="background: linear-gradient(135deg, #475569, #334155);">
+    <div class="step-number">A</div>
+    <div class="step-title-area">
+      <h2>Appendix — Quick Reference</h2>
+      <div class="step-location">Navigation paths and keyboard shortcuts</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <h3 style="margin-bottom: 12px; font-size: 1rem;">Key Navigation Paths</h3>
+    <table class="field-table">
+      <tr><th>Action</th><th>Navigation Path</th></tr>
+      <tr><td>Create Project</td><td>Sidebar &rarr; Projects &amp; Waves &rarr; + New Project</td></tr>
+      <tr><td>Upload File</td><td>Data Pipeline &rarr; Acquire &rarr; File Management &rarr; Upload</td></tr>
+      <tr><td>Qualify File</td><td>Data Pipeline &rarr; Acquire &rarr; Data Profiling &rarr; Qualify</td></tr>
+      <tr><td>Promote to Source Table</td><td>Data Profiling &rarr; Report &rarr; Accept &rarr; Promote</td></tr>
+      <tr><td>View Source Data</td><td>Data Pipeline &rarr; Acquire &rarr; Source Tables &rarr; View</td></tr>
+      <tr><td>Discover Endpoint</td><td>Sidebar &rarr; Endpoint Discovery &rarr; Search</td></tr>
+      <tr><td>Extract Schema</td><td>Endpoint Detail &rarr; Schema tab &rarr; Extract</td></tr>
+      <tr><td>Generate Load Table</td><td>Endpoint Detail &rarr; Load Table tab &rarr; Generate</td></tr>
+      <tr><td>Create Mapping</td><td>Data Pipeline &rarr; Map &rarr; Select Mapping &rarr; Create New</td></tr>
+      <tr><td>Execute Mapping</td><td>Data Pipeline &rarr; Map &rarr; Execute</td></tr>
+      <tr><td>Load to Oracle</td><td>Data Pipeline &rarr; Load &rarr; Execute Load</td></tr>
+      <tr><td>Reference Tables</td><td>Sidebar &rarr; Reference Table Manager</td></tr>
+      <tr><td>Rules Catalog</td><td>Sidebar &rarr; Rules Catalog</td></tr>
+      <tr><td>Oracle Credentials</td><td>Projects &amp; Waves &rarr; [Project] &rarr; Settings tab</td></tr>
+    </table>
+
+    <h3 style="margin: 24px 0 12px; font-size: 1rem;">Pipeline Stages Reference</h3>
+    <table class="field-table">
+      <tr><th>Stage</th><th>Purpose</th><th>Status in this Guide</th></tr>
+      <tr><td>Acquire</td><td>File upload, profiling, qualification, source table promotion</td><td><span class="badge badge-green">Covered</span></td></tr>
+      <tr><td>Cleanse</td><td>Data cleansing operations</td><td><span class="badge badge-amber">Future</span></td></tr>
+      <tr><td>Transform</td><td>Rule-based data transformation</td><td><span class="badge badge-amber">Optional</span></td></tr>
+      <tr><td>Enrich</td><td>Data enrichment from external sources</td><td><span class="badge badge-amber">Future</span></td></tr>
+      <tr><td>DeDupe</td><td>Duplicate detection and resolution</td><td><span class="badge badge-amber">Future</span></td></tr>
+      <tr><td>Map</td><td>Source-to-load field mapping</td><td><span class="badge badge-green">Covered</span></td></tr>
+      <tr><td>Load</td><td>Send data to Oracle Fusion via REST API</td><td><span class="badge badge-green">Covered</span></td></tr>
+      <tr><td>Recon</td><td>Source-to-target reconciliation</td><td><span class="badge badge-green">Covered</span></td></tr>
+      <tr><td>Govern</td><td>Mapping governance, approvals, versioning</td><td><span class="badge badge-amber">Future</span></td></tr>
+      <tr><td>Sign-Off</td><td>Formal sign-off and audit trail</td><td><span class="badge badge-amber">Future</span></td></tr>
+      <tr><td>Cut Over</td><td>Production cutover management</td><td><span class="badge badge-amber">Future</span></td></tr>
+    </table>
+  </div>
+</div>
+
+
+</div><!-- /container -->
+
+<div class="doc-footer">
+  <p><strong>DataForgeAI</strong> &mdash; Intelligent Data Conversion &amp; Governance Workbench</p>
+  <p>Document Version 1.0 &bull; March 2026 &bull; Generated for Supplier Conversion Process</p>
+  <p style="margin-top:8px; font-size:0.8rem; color:#94a3b8;">
+    For support: contact your DataForgeAI administrator or refer to the platform documentation.
+  </p>
+</div>
+
+</body>
+</html>

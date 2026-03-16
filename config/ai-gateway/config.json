@@ -1,0 +1,290 @@
+{
+  "$schema": "https://www.getbifrost.ai/schema",
+  "encryption_key": "env.AI_GATEWAY_ENCRYPTION_KEY",
+  
+  "client": {
+    "enable_logging": true,
+    "disable_content_logging": false,
+    "enable_governance": true,
+    "enforce_governance_header": false,
+    "allow_direct_keys": false,
+    "log_retention_days": 365,
+    "initial_pool_size": 100,
+    "max_request_body_size_mb": 10,
+    "allowed_origins": ["*"]
+  },
+  
+  "config_store": {
+    "enabled": true,
+    "type": "postgres",
+    "config": {
+      "host": "postgres",
+      "port": 5432,
+      "user": "dataforge",
+      "password": "env.POSTGRES_PASSWORD",
+      "db_name": "dataforge_platform",
+      "ssl_mode": "disable",
+      "max_idle_conns": 5,
+      "max_open_conns": 25
+    }
+  },
+  
+  "logs_store": {
+    "enabled": true,
+    "type": "postgres",
+    "config": {
+      "host": "postgres",
+      "port": 5432,
+      "user": "dataforge",
+      "password": "env.POSTGRES_PASSWORD",
+      "db_name": "dataforge_platform",
+      "ssl_mode": "disable",
+      "max_idle_conns": 5,
+      "max_open_conns": 50
+    }
+  },
+  
+  "providers": {
+    "anthropic": {
+      "keys": [
+        {
+          "name": "claude-primary",
+          "value": "env.ANTHROPIC_API_KEY",
+          "weight": 1,
+          "models": [
+            "claude-sonnet-4-20250514",
+            "claude-3-5-sonnet-20241022",
+            "claude-3-5-haiku-20241022",
+            "claude-3-opus-20240229",
+            "claude-3-haiku-20240307"
+          ]
+        }
+      ]
+    },
+    "openai": {
+      "keys": [
+        {
+          "name": "openai-primary",
+          "value": "env.OPENAI_API_KEY",
+          "weight": 1,
+          "models": [
+            "gpt-4o",
+            "gpt-4o-mini",
+            "gpt-4-turbo",
+            "gpt-4",
+            "gpt-3.5-turbo",
+            "text-embedding-3-small",
+            "text-embedding-3-large"
+          ]
+        }
+      ]
+    },
+    "gemini": {
+      "keys": [
+        {
+          "name": "gemini-primary",
+          "value": "env.GOOGLE_AI_API_KEY",
+          "weight": 1,
+          "models": [
+            "gemini-1.5-pro",
+            "gemini-1.5-flash",
+            "gemini-1.0-pro"
+          ]
+        }
+      ]
+    },
+    "ollama": {
+      "keys": [
+        {
+          "name": "ollama-local",
+          "value": "",
+          "weight": 1
+        }
+      ],
+      "network_config": {
+        "base_url": "http://ollama:11434"
+      }
+    }
+  },
+  
+  "governance": {
+    "budgets": [
+      {
+        "id": "dataforge-monthly",
+        "max_limit": 500.00,
+        "reset_duration": "1M"
+      },
+      {
+        "id": "dataforge-daily",
+        "max_limit": 50.00,
+        "reset_duration": "1d"
+      },
+      {
+        "id": "dataforge-hourly",
+        "max_limit": 10.00,
+        "reset_duration": "1h"
+      }
+    ],
+    "rate_limits": [
+      {
+        "id": "standard-rate",
+        "request_max_limit": 1000,
+        "request_reset_duration": "1h",
+        "token_max_limit": 100000,
+        "token_reset_duration": "1h"
+      },
+      {
+        "id": "premium-rate",
+        "request_max_limit": 5000,
+        "request_reset_duration": "1h",
+        "token_max_limit": 500000,
+        "token_reset_duration": "1h"
+      },
+      {
+        "id": "batch-rate",
+        "request_max_limit": 100,
+        "request_reset_duration": "1h",
+        "token_max_limit": 1000000,
+        "token_reset_duration": "1h"
+      }
+    ],
+    "virtual_keys": [
+      {
+        "id": "vk-dataforge-mapping-001",
+        "name": "Field Mapping Service",
+        "description": "Virtual key for AI-assisted field mapping suggestions",
+        "value": "vk-dataforge-mapping-001",
+        "is_active": true,
+        "budget_id": "dataforge-monthly",
+        "rate_limit_id": "standard-rate",
+        "provider_configs": [
+          {
+            "provider": "anthropic",
+            "allowed_models": ["claude-sonnet-4-20250514", "claude-3-5-sonnet-20241022"],
+            "default_model": "claude-sonnet-4-20250514"
+          },
+          {
+            "provider": "openai",
+            "allowed_models": ["gpt-4o", "gpt-4o-mini"],
+            "default_model": "gpt-4o"
+          }
+        ]
+      },
+      {
+        "id": "vk-dataforge-profiling-001",
+        "name": "Data Profiling Service",
+        "description": "Virtual key for AI-assisted data profiling and analysis",
+        "value": "vk-dataforge-profiling-001",
+        "is_active": true,
+        "budget_id": "dataforge-daily",
+        "rate_limit_id": "standard-rate",
+        "provider_configs": [
+          {
+            "provider": "anthropic",
+            "allowed_models": ["claude-sonnet-4-20250514", "claude-3-5-haiku-20241022"],
+            "default_model": "claude-3-5-haiku-20241022"
+          },
+          {
+            "provider": "openai",
+            "allowed_models": ["gpt-4o-mini"],
+            "default_model": "gpt-4o-mini"
+          }
+        ]
+      },
+      {
+        "id": "vk-dataforge-dedup-001",
+        "name": "Deduplication Service",
+        "description": "Virtual key for AI-assisted record deduplication and matching",
+        "value": "vk-dataforge-dedup-001",
+        "is_active": true,
+        "budget_id": "dataforge-daily",
+        "rate_limit_id": "batch-rate",
+        "provider_configs": [
+          {
+            "provider": "anthropic",
+            "allowed_models": ["claude-sonnet-4-20250514"],
+            "default_model": "claude-sonnet-4-20250514"
+          }
+        ]
+      },
+      {
+        "id": "vk-dataforge-quality-001",
+        "name": "Data Quality Assessment",
+        "description": "Virtual key for AI-assisted data quality analysis",
+        "value": "vk-dataforge-quality-001",
+        "is_active": true,
+        "budget_id": "dataforge-daily",
+        "rate_limit_id": "standard-rate",
+        "provider_configs": [
+          {
+            "provider": "anthropic",
+            "allowed_models": ["claude-3-5-haiku-20241022"],
+            "default_model": "claude-3-5-haiku-20241022"
+          },
+          {
+            "provider": "openai",
+            "allowed_models": ["gpt-4o-mini"],
+            "default_model": "gpt-4o-mini"
+          }
+        ]
+      },
+      {
+        "id": "vk-dataforge-embeddings-001",
+        "name": "Embeddings Service",
+        "description": "Virtual key for generating text embeddings (semantic search, similarity)",
+        "value": "vk-dataforge-embeddings-001",
+        "is_active": true,
+        "budget_id": "dataforge-monthly",
+        "rate_limit_id": "premium-rate",
+        "provider_configs": [
+          {
+            "provider": "openai",
+            "allowed_models": ["text-embedding-3-small", "text-embedding-3-large"],
+            "default_model": "text-embedding-3-small"
+          }
+        ]
+      },
+      {
+        "id": "vk-dataforge-dfminer-001",
+        "name": "DFMiner SQL Assistant",
+        "description": "Virtual key for DFMiner AI-assisted SQL generation and fixing",
+        "value": "vk-dataforge-dfminer-001",
+        "is_active": true,
+        "budget_id": "dataforge-daily",
+        "rate_limit_id": "standard-rate",
+        "provider_configs": [
+          {
+            "provider": "anthropic",
+            "allowed_models": ["claude-sonnet-4-20250514", "claude-3-5-sonnet-20241022"],
+            "default_model": "claude-sonnet-4-20250514"
+          },
+          {
+            "provider": "openai",
+            "allowed_models": ["gpt-4o", "gpt-4o-mini"],
+            "default_model": "gpt-4o"
+          }
+        ]
+      }
+    ]
+  },
+  
+  "plugins": [
+    {
+      "enabled": true,
+      "name": "logging",
+      "config": {}
+    },
+    {
+      "enabled": true,
+      "name": "governance",
+      "config": {
+        "is_vk_mandatory": false
+      }
+    },
+    {
+      "enabled": true,
+      "name": "telemetry",
+      "config": {}
+    }
+  ]
+}

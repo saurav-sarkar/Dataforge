@@ -1,0 +1,4752 @@
+openapi: 3.0.3
+info:
+  title: DataForge AI - DASM API (Complete Specification)
+  description: |
+    # DataForge AI - Data Acquisition & Structuring Module (DASM)
+    
+    Complete API specification for managing end-to-end data conversion from raw CSV/Excel
+    files to governed, structured, canonical datasets.
+    
+    ## Key Features
+    - **Multi-source ingestion**: CSV, Excel (XLSX) with automatic schema detection
+    - **Version control**: Immutable dataset versions with full lineage
+    - **Smart transformations**: 8+ operation types with filtering and row-level precision
+    - **Governance**: Issue tracking, decision management, audit trails
+    - **Quality checks**: Automated profiling and readiness validation
+    - **Templates**: Reusable transformation patterns across batches
+    
+    ## Dataset Size
+    - Optimized for datasets up to 10,000 records
+    - Chunked processing for reliability
+    - Sub-minute processing for most operations
+    
+    ## Authentication
+    All endpoints require Bearer token authentication via JWT.
+    
+    ## Rate Limits
+    - Standard tier: 100 requests/minute
+    - Upload endpoints: 10 requests/minute
+    - Materialization: 5 concurrent jobs per project
+    
+    ## API Conventions
+    - RESTful resource design
+    - ISO 8601 timestamps (UTC)
+    - Cursor-based pagination for lists
+    - Async jobs for long-running operations
+    - Idempotent POST/PUT operations
+    
+  version: 1.0.0
+  contact:
+    name: DataForge AI Support
+    email: api-support@dataforge.ai
+    url: https://docs.dataforge.ai
+  license:
+    name: Proprietary
+    url: https://dataforge.ai/license
+
+servers:
+  - url: https://api.dataforge.ai/v1/dasm
+    description: Production
+  - url: https://staging.api.dataforge.ai/v1/dasm
+    description: Staging
+  - url: http://localhost:8000/api/v1/dasm
+    description: Local Development
+
+tags:
+  - name: Health
+    description: System health and status endpoints
+  - name: Projects
+    description: Project lifecycle management
+  - name: Batches
+    description: Batch creation and file ingestion
+  - name: Files
+    description: File upload and management
+  - name: Datasets
+    description: Dataset and version management
+  - name: Schema
+    description: Column schema and tagging
+  - name: Transforms
+    description: Transform sets and operations
+  - name: Rows
+    description: Row data access and anomalies
+  - name: Readiness
+    description: Quality checks and publishing
+  - name: Templates
+    description: Reusable transform templates
+  - name: Exports
+    description: Data export capabilities
+  - name: Admin
+    description: Administrative operations
+
+security:
+  - BearerAuth: []
+
+paths:
+  # ==================== HEALTH & STATUS ====================
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check endpoint
+      operationId: healthCheck
+      security: []  # Public endpoint
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded, unhealthy]
+                  version:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+                  services:
+                    type: object
+                    properties:
+                      database:
+                        type: string
+                        enum: [up, down]
+                      object_store:
+                        type: string
+                        enum: [up, down]
+                      worker_queue:
+                        type: string
+                        enum: [up, down]
+              example:
+                status: healthy
+                version: "1.0.0"
+                timestamp: "2025-01-20T14:30:00Z"
+                services:
+                  database: up
+                  object_store: up
+                  worker_queue: up
+
+  /status:
+    get:
+      tags: [Health]
+      summary: Detailed system status
+      operationId: systemStatus
+      responses:
+        '200':
+          description: Detailed status information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  active_jobs:
+                    type: integer
+                  queued_jobs:
+                    type: integer
+                  worker_count:
+                    type: integer
+                  database_connections:
+                    type: integer
+                  uptime_seconds:
+                    type: integer
+              example:
+                active_jobs: 3
+                queued_jobs: 7
+                worker_count: 4
+                database_connections: 12
+                uptime_seconds: 86400
+
+  # ==================== PROJECTS ====================
+  /projects:
+    post:
+      tags: [Projects]
+      summary: Create a new project
+      operationId: createProject
+      description: |
+        Create a new data conversion project. Each project represents a distinct
+        conversion initiative (e.g., ERP migration, system consolidation).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProjectRequest'
+            examples:
+              basic:
+                summary: Basic project creation
+                value:
+                  project_code: "PROJ-2025-001"
+                  project_name: "Oracle Fusion Customer Migration"
+                  client_name: "Acme Corporation"
+              
+              with_metadata:
+                summary: Project with additional metadata
+                value:
+                  project_code: "PROJ-2025-002"
+                  project_name: "SAP S/4HANA Vendor Conversion"
+                  client_name: "TechCorp Industries"
+                  description: "Multi-wave vendor master data conversion for SAP S/4HANA"
+                  target_system: "SAP S/4HANA"
+                  go_live_date: "2025-06-15"
+      responses:
+        '201':
+          description: Project created successfully
+          headers:
+            Location:
+              schema:
+                type: string
+              description: URI of the created project
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+              example:
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                project_code: "PROJ-2025-001"
+                project_name: "Oracle Fusion Customer Migration"
+                client_name: "Acme Corporation"
+                status: "ACTIVE"
+                created_at: "2025-01-20T10:00:00Z"
+                updated_at: "2025-01-20T10:00:00Z"
+                created_by: "650e8400-e29b-41d4-a716-446655440001"
+        
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                duplicate_code:
+                  value:
+                    error_code: "DUPLICATE_PROJECT_CODE"
+                    message: "Project code 'PROJ-2025-001' already exists"
+                    timestamp: "2025-01-20T10:00:00Z"
+                
+                invalid_code:
+                  value:
+                    error_code: "INVALID_PROJECT_CODE"
+                    message: "Project code must match pattern: PROJ-YYYY-NNN"
+                    details:
+                      pattern: "^PROJ-\\d{4}-\\d{3}$"
+                    timestamp: "2025-01-20T10:00:00Z"
+        
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    
+    get:
+      tags: [Projects]
+      summary: List all projects
+      operationId: listProjects
+      description: |
+        Retrieve a paginated list of projects. Supports filtering by status,
+        client name, and date ranges.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (1-indexed)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        
+        - name: page_size
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        
+        - name: status
+          in: query
+          description: Filter by project status
+          schema:
+            type: string
+            enum: [ACTIVE, COMPLETED, ARCHIVED, ON_HOLD]
+        
+        - name: client_name
+          in: query
+          description: Filter by client name (partial match)
+          schema:
+            type: string
+        
+        - name: created_after
+          in: query
+          description: Filter projects created after this date
+          schema:
+            type: string
+            format: date-time
+        
+        - name: sort
+          in: query
+          description: Sort field and direction
+          schema:
+            type: string
+            enum: [created_at_asc, created_at_desc, name_asc, name_desc]
+            default: created_at_desc
+      
+      responses:
+        '200':
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectList'
+              example:
+                projects:
+                  - project_id: "550e8400-e29b-41d4-a716-446655440000"
+                    project_code: "PROJ-2025-001"
+                    project_name: "Oracle Fusion Customer Migration"
+                    client_name: "Acme Corporation"
+                    status: "ACTIVE"
+                    created_at: "2025-01-15T10:00:00Z"
+                    updated_at: "2025-01-20T14:30:00Z"
+                  
+                  - project_id: "550e8400-e29b-41d4-a716-446655440001"
+                    project_code: "PROJ-2025-002"
+                    project_name: "SAP S/4HANA Vendor Conversion"
+                    client_name: "TechCorp Industries"
+                    status: "ACTIVE"
+                    created_at: "2025-01-18T09:00:00Z"
+                    updated_at: "2025-01-20T11:00:00Z"
+                
+                pagination:
+                  page: 1
+                  page_size: 20
+                  total_items: 2
+                  total_pages: 1
+                  has_next: false
+                  has_previous: false
+
+  /projects/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectIdParam'
+    
+    get:
+      tags: [Projects]
+      summary: Get project details
+      operationId: getProject
+      description: Retrieve detailed information about a specific project
+      parameters:
+        - name: include
+          in: query
+          description: Include related data
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [batches, datasets, statistics]
+          style: form
+          explode: false
+          example: "batches,datasets"
+      
+      responses:
+        '200':
+          description: Project details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDetail'
+              example:
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                project_code: "PROJ-2025-001"
+                project_name: "Oracle Fusion Customer Migration"
+                client_name: "Acme Corporation"
+                status: "ACTIVE"
+                description: "Multi-wave customer master migration"
+                target_system: "Oracle Fusion Cloud"
+                created_at: "2025-01-15T10:00:00Z"
+                updated_at: "2025-01-20T14:30:00Z"
+                created_by: "650e8400-e29b-41d4-a716-446655440001"
+                statistics:
+                  total_batches: 3
+                  total_files: 8
+                  total_datasets: 2
+                  total_records: 18543
+                  ready_versions: 4
+                batches:
+                  - batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                    batch_name: "Wave 1 - Customers"
+                    status: "COMPLETED"
+                    received_date: "2025-01-15"
+                datasets:
+                  - dataset_id: "850e8400-e29b-41d4-a716-446655440000"
+                    dataset_code: "CUSTOMERS"
+                    dataset_name: "Customer Master"
+                    latest_version: 3
+                    ready_version: 2
+        
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    patch:
+      tags: [Projects]
+      summary: Update project
+      operationId: updateProject
+      description: |
+        Update project metadata. Status transitions have validation rules:
+        - ACTIVE → COMPLETED: All datasets must have READY versions
+        - ACTIVE → ARCHIVED: Project must be COMPLETED for 30+ days
+        - COMPLETED → ACTIVE: Requires admin approval
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProjectRequest'
+            examples:
+              update_status:
+                summary: Mark project as completed
+                value:
+                  status: "COMPLETED"
+                  completion_notes: "All data migrated successfully. Go-live 2025-06-15."
+              
+              update_metadata:
+                summary: Update project details
+                value:
+                  project_name: "Oracle Fusion Customer & Contact Migration"
+                  description: "Expanded scope to include contact records"
+      
+      responses:
+        '200':
+          description: Project updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        
+        '400':
+          description: Invalid update
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalid_status_transition:
+                  value:
+                    error_code: "INVALID_STATUS_TRANSITION"
+                    message: "Cannot transition from ACTIVE to ARCHIVED directly"
+                    details:
+                      current_status: "ACTIVE"
+                      requested_status: "ARCHIVED"
+                      allowed_transitions: ["COMPLETED", "ON_HOLD"]
+    
+    delete:
+      tags: [Projects]
+      summary: Delete project
+      operationId: deleteProject
+      description: |
+        Soft delete a project. Only projects with status DRAFT or ON_HOLD can be deleted.
+        This will cascade to all batches, files, datasets, and versions.
+      responses:
+        '204':
+          description: Project deleted successfully
+        
+        '400':
+          description: Cannot delete project
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "CANNOT_DELETE_ACTIVE_PROJECT"
+                message: "Active projects cannot be deleted. Archive first."
+
+  # ==================== BATCHES ====================
+  /projects/{projectId}/batches:
+    parameters:
+      - $ref: '#/components/parameters/ProjectIdParam'
+    
+    post:
+      tags: [Batches]
+      summary: Create a new batch
+      operationId: createBatch
+      description: |
+        Create a new batch within a project. A batch represents a single upload event
+        and can contain multiple files for different datasets.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBatchRequest'
+            examples:
+              basic:
+                summary: Basic batch creation
+                value:
+                  batch_name: "Wave 1 - Customer Data"
+                  source_system: "Legacy CRM"
+                  extract_date: "2025-01-15"
+              
+              detailed:
+                summary: Batch with metadata
+                value:
+                  batch_name: "Wave 2 - Vendor Master (Delta)"
+                  source_system: "SAP ECC"
+                  extract_date: "2025-01-20"
+                  notes: "Delta extract containing only changed records since last extract"
+                  metadata:
+                    wave_number: 2
+                    extract_type: "DELTA"
+                    source_db: "PROD"
+      
+      responses:
+        '201':
+          description: Batch created successfully
+          headers:
+            Location:
+              schema:
+                type: string
+              description: URI of the created batch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Batch'
+              example:
+                batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                batch_name: "Wave 1 - Customer Data"
+                source_system: "Legacy CRM"
+                extract_date: "2025-01-15"
+                received_date: "2025-01-20"
+                status: "RECEIVED"
+                created_at: "2025-01-20T10:30:00Z"
+                updated_at: "2025-01-20T10:30:00Z"
+                uploader_user_id: "650e8400-e29b-41d4-a716-446655440001"
+    
+    get:
+      tags: [Batches]
+      summary: List batches in project
+      operationId: listBatches
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [RECEIVED, PROCESSING, COMPLETED, FAILED]
+        - name: source_system
+          in: query
+          schema:
+            type: string
+      
+      responses:
+        '200':
+          description: List of batches
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchList'
+              example:
+                batches:
+                  - batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                    batch_name: "Wave 1 - Customer Data"
+                    source_system: "Legacy CRM"
+                    extract_date: "2025-01-15"
+                    status: "COMPLETED"
+                    file_count: 3
+                    total_records: 8543
+                  
+                  - batch_id: "750e8400-e29b-41d4-a716-446655440001"
+                    batch_name: "Wave 2 - Vendor Master"
+                    source_system: "SAP ECC"
+                    extract_date: "2025-01-20"
+                    status: "PROCESSING"
+                    file_count: 2
+                    total_records: 5234
+                
+                pagination:
+                  page: 1
+                  page_size: 20
+                  total_items: 2
+                  total_pages: 1
+
+  /batches/{batchId}:
+    parameters:
+      - name: batchId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Batches]
+      summary: Get batch details
+      operationId: getBatch
+      parameters:
+        - name: include
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [files, versions]
+      
+      responses:
+        '200':
+          description: Batch details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDetail'
+              example:
+                batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                batch_name: "Wave 1 - Customer Data"
+                source_system: "Legacy CRM"
+                extract_date: "2025-01-15"
+                received_date: "2025-01-20"
+                status: "COMPLETED"
+                created_at: "2025-01-20T10:30:00Z"
+                uploader_user_id: "650e8400-e29b-41d4-a716-446655440001"
+                files:
+                  - file_id: "850e8400-e29b-41d4-a716-446655440000"
+                    original_filename: "customers_extract_20250115.csv"
+                    file_type: "CSV"
+                    file_size_bytes: 5242880
+                    row_count: 8543
+                    status: "COMPLETED"
+                statistics:
+                  total_files: 3
+                  total_records: 8543
+                  datasets_created: 1
+                  versions_created: 1
+
+  # ==================== FILE UPLOAD ====================
+  /batches/{batchId}/files:
+    parameters:
+      - name: batchId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Files]
+      summary: Upload file to batch
+      operationId: uploadFile
+      description: |
+        Upload a CSV or Excel file to a batch. The file will be:
+        1. Validated for format and integrity
+        2. Parsed and profiled
+        3. Associated with a dataset
+        4. Used to create dataset version v1 (DRAFT)
+        
+        **File Requirements:**
+        - Format: CSV (UTF-8, UTF-16) or Excel (.xlsx)
+        - Max size: 50MB (adjustable per tier)
+        - Max rows: 10,000 (DASM optimization target)
+        - Headers: First row must contain column names
+        
+        **CSV Requirements:**
+        - Delimiter: Auto-detected (comma, pipe, tab, semicolon)
+        - Encoding: UTF-8 preferred (auto-detected)
+        - Line endings: Any (CRLF, LF, CR)
+        
+        **Excel Requirements:**
+        - Format: .xlsx only (not .xls)
+        - Max sheets: 10
+        - Sheet selection: Required if multiple sheets exist
+      
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+                - dataset_code
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: CSV or Excel file to upload
+                
+                dataset_code:
+                  type: string
+                  description: Target dataset code (alphanumeric, underscores, max 120 chars)
+                  pattern: '^[A-Z0-9_]+$'
+                  example: "CUSTOMERS_MASTER"
+                
+                dataset_name:
+                  type: string
+                  description: Human-readable dataset name
+                  example: "Customer Master Data"
+                
+                sheet_name:
+                  type: string
+                  description: Sheet name for Excel files with multiple sheets
+                  example: "Customer Data"
+                
+                delimiter:
+                  type: string
+                  description: Force specific CSV delimiter (optional, auto-detected)
+                  enum: [",", "|", "\t", ";"]
+                
+                encoding:
+                  type: string
+                  description: Force specific encoding (optional, auto-detected)
+                  enum: ["utf-8", "utf-16", "iso-8859-1", "windows-1252"]
+                
+                skip_rows:
+                  type: integer
+                  description: Number of rows to skip before header row
+                  default: 0
+                  minimum: 0
+                  maximum: 10
+            
+            encoding:
+              file:
+                contentType: text/csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      
+      responses:
+        '201':
+          description: File uploaded and processed successfully
+          headers:
+            Location:
+              schema:
+                type: string
+              description: URI of the created file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileUploadResponse'
+              example:
+                file:
+                  file_id: "850e8400-e29b-41d4-a716-446655440000"
+                  batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                  original_filename: "customers_extract_20250115.csv"
+                  file_type: "CSV"
+                  mime_type: "text/csv"
+                  file_size_bytes: 5242880
+                  sha256_hash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  row_count: 8543
+                  detected_delimiter: ","
+                  encoding: "utf-8"
+                  header_signature_hash: "a1b2c3d4e5f6"
+                  status: "COMPLETED"
+                  created_at: "2025-01-20T10:35:00Z"
+                  processing_duration_ms: 1243
+                
+                dataset:
+                  dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                  dataset_code: "CUSTOMERS_MASTER"
+                  dataset_name: "Customer Master Data"
+                  domain: "CUSTOMER"
+                  created_at: "2025-01-20T10:35:00Z"
+                
+                dataset_version:
+                  version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                  dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                  version_number: 1
+                  status: "DRAFT"
+                  record_count: 8543
+                  column_count: 12
+                  created_at: "2025-01-20T10:35:01Z"
+                
+                profile_summary:
+                  total_rows: 8543
+                  total_columns: 12
+                  null_percentage: 2.3
+                  data_quality_score: 95.7
+                  issues_detected:
+                    - type: "HIGH_NULL_PERCENTAGE"
+                      column: "phone_number"
+                      severity: "WARN"
+                      details:
+                        null_percent: 45.2
+        
+        '400':
+          description: Invalid file or parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                file_too_large:
+                  summary: File exceeds size limit
+                  value:
+                    error_code: "FILE_TOO_LARGE"
+                    message: "File size 73400320 bytes exceeds maximum allowed 52428800 bytes"
+                    details:
+                      file_size: 73400320
+                      max_size: 52428800
+                      max_size_mb: 50
+                    timestamp: "2025-01-20T10:35:00Z"
+                
+                too_many_rows:
+                  summary: Dataset exceeds row limit
+                  value:
+                    error_code: "TOO_MANY_ROWS"
+                    message: "Dataset contains 15432 rows, exceeds limit of 10000"
+                    details:
+                      detected_rows: 15432
+                      max_rows: 10000
+                      recommendation: "Split file into multiple batches"
+                
+                corrupt_file:
+                  summary: File cannot be parsed
+                  value:
+                    error_code: "CORRUPT_FILE"
+                    message: "Unable to parse file: invalid CSV format at line 1543"
+                    details:
+                      parse_error: "Expected 12 columns, found 8"
+                      line_number: 1543
+                      line_content: "Acme Corp,New York,..."
+                
+                invalid_encoding:
+                  summary: Encoding detection failed
+                  value:
+                    error_code: "ENCODING_ERROR"
+                    message: "Could not detect file encoding. Please specify encoding parameter."
+                    details:
+                      tried_encodings: ["utf-8", "utf-16", "iso-8859-1"]
+                
+                duplicate_file:
+                  summary: File already uploaded
+                  value:
+                    error_code: "DUPLICATE_FILE"
+                    message: "File with same SHA256 hash already exists in this batch"
+                    details:
+                      sha256_hash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                      existing_file_id: "850e8400-e29b-41d4-a716-446655440000"
+                      uploaded_at: "2025-01-15T10:35:00Z"
+                
+                invalid_dataset_code:
+                  summary: Invalid dataset code format
+                  value:
+                    error_code: "INVALID_DATASET_CODE"
+                    message: "Dataset code must match pattern: ^[A-Z0-9_]+$"
+                    details:
+                      provided: "customers-master"
+                      pattern: "^[A-Z0-9_]+$"
+                      example: "CUSTOMERS_MASTER"
+                
+                excel_no_sheet:
+                  summary: Excel file requires sheet selection
+                  value:
+                    error_code: "SHEET_SELECTION_REQUIRED"
+                    message: "Excel file contains multiple sheets. Please specify sheet_name."
+                    details:
+                      available_sheets: ["Customers", "Addresses", "Contacts"]
+        
+        '413':
+          description: Payload too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "PAYLOAD_TOO_LARGE"
+                message: "Request body exceeds maximum size of 50MB"
+    
+    get:
+      tags: [Files]
+      summary: List files in batch
+      operationId: listBatchFiles
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [INGESTED, PROCESSING, COMPLETED, FAILED]
+      
+      responses:
+        '200':
+          description: List of files
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  files:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/File'
+              example:
+                files:
+                  - file_id: "850e8400-e29b-41d4-a716-446655440000"
+                    original_filename: "customers_extract_20250115.csv"
+                    file_type: "CSV"
+                    file_size_bytes: 5242880
+                    row_count: 8543
+                    status: "COMPLETED"
+                    created_at: "2025-01-20T10:35:00Z"
+                  
+                  - file_id: "850e8400-e29b-41d4-a716-446655440001"
+                    original_filename: "vendors_data.xlsx"
+                    file_type: "XLSX"
+                    file_size_bytes: 2048576
+                    row_count: 3421
+                    sheet_name: "Vendor Master"
+                    status: "COMPLETED"
+                    created_at: "2025-01-20T11:00:00Z"
+
+  /files/{fileId}:
+    parameters:
+      - name: fileId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Files]
+      summary: Get file details
+      operationId: getFile
+      responses:
+        '200':
+          description: File details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileDetail'
+              example:
+                file_id: "850e8400-e29b-41d4-a716-446655440000"
+                batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                original_filename: "customers_extract_20250115.csv"
+                file_type: "CSV"
+                mime_type: "text/csv"
+                file_size_bytes: 5242880
+                sha256_hash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                row_count: 8543
+                detected_delimiter: ","
+                encoding: "utf-8"
+                header_signature_hash: "a1b2c3d4e5f6"
+                status: "COMPLETED"
+                created_at: "2025-01-20T10:35:00Z"
+                sample_profile:
+                  header_row: ["customer_id", "customer_name", "city", "state_code", "postal_code", "country", "phone", "email", "industry", "revenue", "employees", "status"]
+                  sample_rows:
+                    - ["C001", "Acme Corporation", "New York", "NY", "10001", "USA", "212-555-0100", "contact@acme.com", "Manufacturing", "50000000", "500", "ACTIVE"]
+                    - ["C002", "TechCorp Inc", "San Francisco", "CA", "94102", "USA", "415-555-0200", "info@techcorp.com", "Technology", "25000000", "250", "ACTIVE"]
+                  data_types:
+                    customer_id: "STRING"
+                    customer_name: "STRING"
+                    city: "STRING"
+                    state_code: "STRING"
+                    postal_code: "STRING"
+                    country: "STRING"
+                    phone: "STRING"
+                    email: "STRING"
+                    industry: "STRING"
+                    revenue: "INTEGER"
+                    employees: "INTEGER"
+                    status: "STRING"
+                object_store_url: "s3://dataforge-files/550e8400-e29b-41d4-a716-446655440000/850e8400-e29b-41d4-a716-446655440000.csv"
+    
+    delete:
+      tags: [Files]
+      summary: Delete file
+      operationId: deleteFile
+      description: |
+        Delete a file from the batch. This will also delete any dataset versions
+        created from this file if they are in DRAFT status.
+      responses:
+        '204':
+          description: File deleted successfully
+        
+        '400':
+          description: Cannot delete file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "CANNOT_DELETE_FILE"
+                message: "File has associated READY or LOCKED dataset versions"
+                details:
+                  file_id: "850e8400-e29b-41d4-a716-446655440000"
+                  dependent_versions:
+                    - version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                      status: "READY"
+
+  /files/{fileId}/download:
+    parameters:
+      - name: fileId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Files]
+      summary: Download original file
+      operationId: downloadFile
+      description: Download the original uploaded file
+      responses:
+        '200':
+          description: File content
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== DATASETS & VERSIONS ====================
+  /projects/{projectId}/datasets:
+    parameters:
+      - $ref: '#/components/parameters/ProjectIdParam'
+    
+    get:
+      tags: [Datasets]
+      summary: List datasets in project
+      operationId: listDatasets
+      parameters:
+        - name: domain
+          in: query
+          description: Filter by domain
+          schema:
+            type: string
+            enum: [CUSTOMER, VENDOR, HCM, ITEM, FINANCIAL, OTHER]
+        
+        - name: has_ready_version
+          in: query
+          description: Filter datasets with READY versions
+          schema:
+            type: boolean
+      
+      responses:
+        '200':
+          description: List of datasets
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  datasets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DatasetSummary'
+              example:
+                datasets:
+                  - dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                    dataset_code: "CUSTOMERS_MASTER"
+                    dataset_name: "Customer Master Data"
+                    domain: "CUSTOMER"
+                    version_count: 3
+                    latest_version_number: 3
+                    latest_version_status: "READY"
+                    ready_version_number: 2
+                    record_count: 8543
+                    created_at: "2025-01-20T10:35:00Z"
+                    updated_at: "2025-01-21T14:20:00Z"
+                  
+                  - dataset_id: "950e8400-e29b-41d4-a716-446655440001"
+                    dataset_code: "VENDORS_MASTER"
+                    dataset_name: "Vendor Master Data"
+                    domain: "VENDOR"
+                    version_count: 2
+                    latest_version_number: 2
+                    latest_version_status: "DRAFT"
+                    ready_version_number: 1
+                    record_count: 3421
+                    created_at: "2025-01-20T11:00:00Z"
+                    updated_at: "2025-01-21T09:15:00Z"
+
+  /datasets/{datasetId}:
+    parameters:
+      - name: datasetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Datasets]
+      summary: Get dataset details
+      operationId: getDataset
+      parameters:
+        - name: include
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [versions, lineage, statistics]
+      
+      responses:
+        '200':
+          description: Dataset details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetDetail'
+              example:
+                dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                dataset_code: "CUSTOMERS_MASTER"
+                dataset_name: "Customer Master Data"
+                domain: "CUSTOMER"
+                description: "Customer master records from legacy CRM"
+                created_at: "2025-01-20T10:35:00Z"
+                updated_at: "2025-01-21T14:20:00Z"
+                statistics:
+                  total_versions: 3
+                  latest_version: 3
+                  ready_version: 2
+                  locked_version: null
+                  total_records: 8543
+                  total_columns: 15
+                  transform_sets_applied: 2
+                versions:
+                  - version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                    version_number: 1
+                    status: "DRAFT"
+                    record_count: 8543
+                    created_at: "2025-01-20T10:35:01Z"
+                    source: "Raw upload"
+                  
+                  - version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                    version_number: 2
+                    status: "READY"
+                    record_count: 8543
+                    created_at: "2025-01-21T10:00:00Z"
+                    source: "Transform set: Address normalization"
+                  
+                  - version_id: "a50e8400-e29b-41d4-a716-446655440002"
+                    version_number: 3
+                    status: "DRAFT"
+                    record_count: 8543
+                    created_at: "2025-01-21T14:20:00Z"
+                    source: "Transform set: Column tagging"
+
+  /datasets/{datasetId}/versions:
+    parameters:
+      - name: datasetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Datasets]
+      summary: List dataset versions
+      operationId: listDatasetVersions
+      description: Get all versions of a dataset with lineage information
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [DRAFT, READY, LOCKED, ARCHIVED]
+      
+      responses:
+        '200':
+          description: List of versions with lineage graph
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionList'
+              example:
+                versions:
+                  - version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                    version_number: 1
+                    status: "DRAFT"
+                    record_count: 8543
+                    column_count: 12
+                    parent_version_id: null
+                    created_at: "2025-01-20T10:35:01Z"
+                    created_by: "user-650e8400"
+                  
+                  - version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                    version_number: 2
+                    status: "READY"
+                    record_count: 8543
+                    column_count: 15
+                    parent_version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                    created_at: "2025-01-21T10:00:00Z"
+                    created_by: "user-650e8400"
+                    transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+                  
+                  - version_id: "a50e8400-e29b-41d4-a716-446655440002"
+                    version_number: 3
+                    status: "DRAFT"
+                    record_count: 8543
+                    column_count: 15
+                    parent_version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                    created_at: "2025-01-21T14:20:00Z"
+                    created_by: "user-650e8400"
+                    transform_set_id: "b50e8400-e29b-41d4-a716-446655440001"
+                
+                lineage:
+                  nodes:
+                    - id: "v1"
+                      version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                      version_number: 1
+                      status: "DRAFT"
+                    - id: "v2"
+                      version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                      version_number: 2
+                      status: "READY"
+                    - id: "v3"
+                      version_id: "a50e8400-e29b-41d4-a716-446655440002"
+                      version_number: 3
+                      status: "DRAFT"
+                  edges:
+                    - from: "v1"
+                      to: "v2"
+                      transform: "Address normalization"
+                    - from: "v2"
+                      to: "v3"
+                      transform: "Column tagging"
+
+  /versions/{versionId}:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Datasets]
+      summary: Get version details
+      operationId: getVersion
+      parameters:
+        - name: include
+          in: query
+          description: Include related data
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [columns, profile, sources, transform_operations, readiness_checks, anomalies]
+          style: form
+          explode: false
+          example: "columns,profile,readiness_checks"
+      
+      responses:
+        '200':
+          description: Version details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetVersionDetail'
+              example:
+                version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                batch_id: "750e8400-e29b-41d4-a716-446655440000"
+                version_number: 2
+                parent_version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                status: "READY"
+                record_count: 8543
+                column_count: 15
+                created_at: "2025-01-21T10:00:00Z"
+                locked_at: null
+                created_by: "user-650e8400"
+                transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+                profile_summary:
+                  total_rows: 8543
+                  total_columns: 15
+                  null_percentage: 1.8
+                  data_quality_score: 97.2
+                  columns:
+                    customer_id:
+                      null_count: 0
+                      null_percent: 0.0
+                      unique_count: 8543
+                      max_length: 10
+                    customer_name:
+                      null_count: 0
+                      null_percent: 0.0
+                      unique_count: 8234
+                      max_length: 120
+                    address_line1:
+                      null_count: 12
+                      null_percent: 0.14
+                      unique_count: 8421
+                      max_length: 200
+                columns:
+                  - column_id: "c50e8400-0000"
+                    logical_column_key: "customer_id"
+                    display_name: "Customer ID"
+                    ordinal_position: 1
+                    data_type: "STRING"
+                    is_active: true
+                    is_required: true
+                    tags:
+                      - tag_code: "CUSTOMER_ID"
+                        confidence: 100
+                  - column_id: "c50e8400-0001"
+                    logical_column_key: "customer_name"
+                    display_name: "Customer Name"
+                    ordinal_position: 2
+                    data_type: "STRING"
+                    is_active: true
+                    tags:
+                      - tag_code: "PARTY_NAME"
+                        confidence: 100
+                readiness_checks:
+                  - check_code: "REQUIRED_TAGS_PRESENT"
+                    status: "PASS"
+                    message: "All required tags are present"
+                    evaluated_at: "2025-01-21T10:05:00Z"
+                  - check_code: "NO_EMPTY_HEADER_COLUMNS"
+                    status: "PASS"
+                    message: "All columns have valid headers"
+                  - check_code: "NULL_THRESHOLD_NOT_EXCEEDED"
+                    status: "PASS"
+                    message: "All columns within acceptable null thresholds"
+
+  /versions/{versionId}/rows:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Rows]
+      summary: Get rows from version
+      operationId: getVersionRows
+      description: |
+        Retrieve rows from a dataset version. Supports pagination, sampling,
+        and filtering.
+        
+        **Performance Notes:**
+        - Use `sample=true` for quick data preview
+        - Use pagination for full data access
+        - Limit is capped at 1000 rows per request
+      parameters:
+        - name: offset
+          in: query
+          description: Starting row (0-indexed)
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        
+        - name: limit
+          in: query
+          description: Number of rows to return
+          schema:
+            type: integer
+            default: 100
+            minimum: 1
+            maximum: 1000
+        
+        - name: sample
+          in: query
+          description: Return random sample instead of sequential rows
+          schema:
+            type: boolean
+            default: false
+        
+        - name: filter
+          in: query
+          description: |
+            Filter rows by column value. Format: column:operator:value
+            Examples:
+            - state_code:equals:CA
+            - revenue:greater_than:1000000
+            - status:in_list:ACTIVE,PENDING
+          schema:
+            type: string
+          example: "status:equals:ACTIVE"
+        
+        - name: row_status
+          in: query
+          description: Filter by row status
+          schema:
+            type: string
+            enum: [OK, QUARANTINED, NEEDS_REVIEW]
+        
+        - name: include_inactive
+          in: query
+          description: Include inactive columns
+          schema:
+            type: boolean
+            default: false
+      
+      responses:
+        '200':
+          description: Row data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RowsResponse'
+              example:
+                version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                total_rows: 8543
+                offset: 0
+                limit: 100
+                returned: 100
+                rows:
+                  - row_number: 1
+                    row_id: "r50e8400-0000"
+                    data:
+                      customer_id: "C001"
+                      customer_name: "Acme Corporation"
+                      address_line1: "123 Main Street"
+                      address_line2: "Suite 100"
+                      city: "New York"
+                      state_code: "NY"
+                      postal_code: "10001"
+                      country: "USA"
+                      phone: "212-555-0100"
+                      email: "contact@acme.com"
+                      industry: "Manufacturing"
+                      revenue: 50000000
+                      employees: 500
+                      status: "ACTIVE"
+                      created_date: "2020-01-15"
+                    row_status: "OK"
+                  
+                  - row_number: 2
+                    row_id: "r50e8400-0001"
+                    data:
+                      customer_id: "C002"
+                      customer_name: "TechCorp Inc"
+                      address_line1: "456 Market Street"
+                      address_line2: null
+                      city: "San Francisco"
+                      state_code: "CA"
+                      postal_code: "94102"
+                      country: "USA"
+                      phone: "415-555-0200"
+                      email: "info@techcorp.com"
+                      industry: "Technology"
+                      revenue: 25000000
+                      employees: 250
+                      status: "ACTIVE"
+                      created_date: "2019-03-20"
+                    row_status: "OK"
+                  
+                  - row_number: 3
+                    row_id: "r50e8400-0002"
+                    data:
+                      customer_id: "C003"
+                      customer_name: "Global Industries"
+                      address_line1: "789 Corporate Blvd"
+                      address_line2: "Building A"
+                      city: "12345"
+                      state_code: "Chicago"
+                      postal_code: "IL"
+                      country: "USA"
+                      phone: null
+                      email: "contact@global.com"
+                      industry: "Retail"
+                      revenue: 10000000
+                      employees: 100
+                      status: "ACTIVE"
+                      created_date: "2021-06-10"
+                    row_status: "NEEDS_REVIEW"
+                    row_notes: "Columns appear shifted: city contains ZIP, state contains city name"
+
+  # ==================== SCHEMA & COLUMNS ====================
+  /versions/{versionId}/schema:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Schema]
+      summary: Get column schema for version
+      operationId: getVersionSchema
+      description: Retrieve complete column schema including tags, statistics, and metadata
+      parameters:
+        - name: include_inactive
+          in: query
+          description: Include inactive/hidden columns
+          schema:
+            type: boolean
+            default: false
+        
+        - name: tagged_only
+          in: query
+          description: Return only tagged columns
+          schema:
+            type: boolean
+            default: false
+      
+      responses:
+        '200':
+          description: Column schema
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionSchema'
+              example:
+                version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                column_count: 15
+                active_column_count: 15
+                tagged_column_count: 8
+                columns:
+                  - column_id: "c50e8400-0000"
+                    version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                    logical_column_key: "customer_id"
+                    source_column_name: "cust_id"
+                    display_name: "Customer ID"
+                    ordinal_position: 1
+                    data_type: "STRING"
+                    format_hint: "alphanumeric"
+                    is_active: true
+                    is_required: true
+                    tags:
+                      - tag_id: "tag-001"
+                        tag_code: "CUSTOMER_ID"
+                        tag_group: "IDENTIFIER"
+                        confidence: 100
+                        tagged_by: "user-650e8400"
+                        tagged_at: "2025-01-21T10:00:00Z"
+                    stats:
+                      null_count: 0
+                      null_percent: 0.0
+                      unique_count: 8543
+                      unique_percent: 100.0
+                      max_length: 10
+                      min_length: 4
+                      avg_length: 6.2
+                      patterns:
+                        - pattern: "^C\\d{3,6}$"
+                          count: 8543
+                          percentage: 100.0
+                    created_at: "2025-01-21T10:00:00Z"
+                  
+                  - column_id: "c50e8400-0004"
+                    logical_column_key: "address_line1"
+                    display_name: "Address Line 1"
+                    ordinal_position: 5
+                    data_type: "STRING"
+                    is_active: true
+                    is_required: false
+                    tags:
+                      - tag_code: "ADDRESS_LINE1"
+                        confidence: 95
+                    stats:
+                      null_count: 12
+                      null_percent: 0.14
+                      unique_count: 8421
+                      max_length: 200
+                  
+                  - column_id: "c50e8400-0006"
+                    logical_column_key: "city"
+                    display_name: "City"
+                    ordinal_position: 7
+                    data_type: "STRING"
+                    is_active: true
+                    tags:
+                      - tag_code: "CITY"
+                        confidence: 100
+                    stats:
+                      null_count: 8
+                      null_percent: 0.09
+                      unique_count: 2134
+                      patterns:
+                        - pattern: "^[A-Za-z\\s]+$"
+                          count: 8234
+                          percentage: 96.4
+                        - pattern: "^\\d{5}$"
+                          count: 45
+                          percentage: 0.5
+                          note: "Possible data quality issue - city contains ZIP codes"
+
+  /columns/{columnId}:
+    parameters:
+      - name: columnId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Schema]
+      summary: Get column details
+      operationId: getColumn
+      responses:
+        '200':
+          description: Column details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionColumn'
+    
+    patch:
+      tags: [Schema]
+      summary: Update column metadata
+      operationId: updateColumn
+      description: |
+        Update column display name or mark as required/inactive.
+        Note: This creates a new dataset version with updated metadata.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                display_name:
+                  type: string
+                  maxLength: 255
+                is_required:
+                  type: boolean
+                is_active:
+                  type: boolean
+            examples:
+              rename:
+                summary: Update display name
+                value:
+                  display_name: "Customer Primary ID"
+              
+              mark_required:
+                summary: Mark as required field
+                value:
+                  is_required: true
+              
+              deactivate:
+                summary: Hide column
+                value:
+                  is_active: false
+                  notes: "Column not needed for conversion"
+      
+      responses:
+        '200':
+          description: Column updated (new version created)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  column:
+                    $ref: '#/components/schemas/VersionColumn'
+                  new_version_id:
+                    type: string
+                    format: uuid
+                    description: ID of newly created version with updated column
+              example:
+                column:
+                  column_id: "c50e8400-new"
+                  logical_column_key: "customer_id"
+                  display_name: "Customer Primary ID"
+                  is_active: true
+                  is_required: true
+                new_version_id: "a50e8400-e29b-41d4-a716-446655440003"
+
+  /columns/{columnId}/tags:
+    parameters:
+      - name: columnId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Schema]
+      summary: Add tag to column
+      operationId: addColumnTag
+      description: |
+        Tag a column with semantic meaning for downstream processing.
+        
+        **Common Tag Groups:**
+        - IDENTIFIER: Customer ID, Vendor Number, Employee ID
+        - ADDRESS: Address Line 1/2, City, State, Postal Code, Country
+        - CONTACT: Phone, Email, Fax, Website
+        - PARTY: Party Name, Legal Entity Name
+        - FINANCIAL: Revenue, Cost, Amount
+        - DATE: Transaction Date, Created Date, Modified Date
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tag_code
+              properties:
+                tag_code:
+                  type: string
+                  description: Semantic tag code
+                  example: "ADDRESS_LINE1"
+                confidence:
+                  type: number
+                  format: float
+                  minimum: 0
+                  maximum: 100
+                  default: 100
+                  description: Confidence score (0-100)
+            examples:
+              address_tag:
+                summary: Tag as address field
+                value:
+                  tag_code: "ADDRESS_LINE1"
+                  confidence: 100
+              
+              uncertain_tag:
+                summary: Tag with low confidence
+                value:
+                  tag_code: "CITY"
+                  confidence: 75
+      
+      responses:
+        '201':
+          description: Tag added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tag_id:
+                    type: string
+                    format: uuid
+                  column_id:
+                    type: string
+                    format: uuid
+                  tag_code:
+                    type: string
+                  confidence:
+                    type: number
+                  tagged_by:
+                    type: string
+                    format: uuid
+                  tagged_at:
+                    type: string
+                    format: date-time
+              example:
+                tag_id: "tag-001"
+                column_id: "c50e8400-0004"
+                tag_code: "ADDRESS_LINE1"
+                confidence: 100
+                tagged_by: "user-650e8400"
+                tagged_at: "2025-01-21T11:00:00Z"
+        
+        '400':
+          description: Invalid tag or already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalid_tag:
+                  value:
+                    error_code: "INVALID_TAG_CODE"
+                    message: "Tag code 'INVALID_TAG' does not exist"
+                    details:
+                      available_tags: ["ADDRESS_LINE1", "ADDRESS_LINE2", "CITY", "STATE_CODE", "POSTAL_CODE"]
+                
+                duplicate_tag:
+                  value:
+                    error_code: "DUPLICATE_TAG"
+                    message: "Column already tagged with 'ADDRESS_LINE1'"
+    
+    delete:
+      tags: [Schema]
+      summary: Remove tag from column
+      operationId: removeColumnTag
+      parameters:
+        - name: tag_code
+          in: query
+          required: true
+          schema:
+            type: string
+          example: "ADDRESS_LINE1"
+      
+      responses:
+        '204':
+          description: Tag removed successfully
+        
+        '404':
+          description: Tag not found on column
+
+  /tags:
+    get:
+      tags: [Schema]
+      summary: List available tags
+      operationId: listTags
+      description: Get list of all available semantic tags
+      parameters:
+        - name: tag_group
+          in: query
+          description: Filter by tag group
+          schema:
+            type: string
+            enum: [IDENTIFIER, ADDRESS, CONTACT, PARTY, FINANCIAL, DATE, CUSTOM]
+      
+      responses:
+        '200':
+          description: List of tags
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tags:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ColumnTag'
+              example:
+                tags:
+                  - tag_id: "tag-001"
+                    tag_code: "CUSTOMER_ID"
+                    tag_group: "IDENTIFIER"
+                    description: "Unique customer identifier"
+                  
+                  - tag_id: "tag-002"
+                    tag_code: "ADDRESS_LINE1"
+                    tag_group: "ADDRESS"
+                    description: "Primary address line (street number and name)"
+                  
+                  - tag_id: "tag-003"
+                    tag_code: "CITY"
+                    tag_group: "ADDRESS"
+                    description: "City name"
+                  
+                  - tag_id: "tag-004"
+                    tag_code: "STATE_CODE"
+                    tag_group: "ADDRESS"
+                    description: "State or province code (2-letter abbreviation)"
+                  
+                  - tag_id: "tag-005"
+                    tag_code: "POSTAL_CODE"
+                    tag_group: "ADDRESS"
+                    description: "Postal/ZIP code"
+                  
+                  - tag_id: "tag-006"
+                    tag_code: "COUNTRY"
+                    tag_group: "ADDRESS"
+                    description: "Country name or ISO code"
+
+  # ==================== TRANSFORM SETS & OPERATIONS ====================
+  /versions/{versionId}/transform-sets:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        description: Parent version ID
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Transforms]
+      summary: Create transform set
+      operationId: createTransformSet
+      description: |
+        Create a new transform set from a parent version. This initiates
+        a transformation pipeline that will create a new child version.
+        
+        **Workflow:**
+        1. Create transform set (this endpoint)
+        2. Add operations to transform set
+        3. Preview transform results (optional)
+        4. Materialize to create new version
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Descriptive name for this transform set
+                  example: "Address normalization and tagging"
+                notes:
+                  type: string
+                  description: Additional notes or context
+                  example: "Split full address into components and tag for AddrAI processing"
+            examples:
+              basic:
+                value:
+                  name: "Column standardization"
+                  notes: "Rename columns to match ERP naming conventions"
+              
+              complex:
+                value:
+                  name: "Address extraction and row fixes"
+                  notes: "Extract address components, fix shifted columns in rows 45-67, apply cell overrides"
+      
+      responses:
+        '201':
+          description: Transform set created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformSet'
+              example:
+                transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+                dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                parent_version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                name: "Address normalization and tagging"
+                notes: "Split full address into components"
+                status: "DRAFT"
+                operation_count: 0
+                created_by: "user-650e8400"
+                created_at: "2025-01-21T09:00:00Z"
+                updated_at: "2025-01-21T09:00:00Z"
+
+  /transform-sets/{transformSetId}:
+    parameters:
+      - name: transformSetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Transforms]
+      summary: Get transform set details
+      operationId: getTransformSet
+      parameters:
+        - name: include
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [operations, preview, validation]
+      
+      responses:
+        '200':
+          description: Transform set details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformSetDetail'
+              example:
+                transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+                dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                parent_version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                name: "Address normalization"
+                notes: "Extract address components"
+                status: "READY_TO_MATERIALIZE"
+                operation_count: 5
+                created_by: "user-650e8400"
+                created_at: "2025-01-21T09:00:00Z"
+                updated_at: "2025-01-21T09:15:00Z"
+                operations:
+                  - operation_id: "op-001"
+                    step_order: 1
+                    op_type: "SPLIT_COLUMN"
+                    scope: "DATASET"
+                    input_columns: ["full_address"]
+                    output_columns: ["address_line1", "city", "state_zip"]
+                    parameters:
+                      strategy: "delimiter"
+                      delimiter: ","
+                  
+                  - operation_id: "op-002"
+                    step_order: 2
+                    op_type: "SPLIT_COLUMN"
+                    scope: "DATASET"
+                    input_columns: ["state_zip"]
+                    output_columns: ["state_code", "postal_code"]
+                    parameters:
+                      strategy: "delimiter"
+                      delimiter: " "
+                  
+                  - operation_id: "op-003"
+                    step_order: 3
+                    op_type: "TRIM"
+                    scope: "DATASET"
+                    input_columns: ["address_line1", "city", "state_code", "postal_code"]
+                  
+                  - operation_id: "op-004"
+                    step_order: 4
+                    op_type: "SWAP_VALUES"
+                    scope: "FILTERED"
+                    row_filter:
+                      column: "state_code"
+                      operator: "matches_pattern"
+                      value: "^\\d{5}$"
+                    parameters:
+                      colA: "state_code"
+                      colB: "postal_code"
+                  
+                  - operation_id: "op-005"
+                    step_order: 5
+                    op_type: "REORDER_COLUMNS"
+                    scope: "DATASET"
+                    parameters:
+                      order: ["customer_id", "customer_name", "address_line1", "city", "state_code", "postal_code", "country"]
+    
+    patch:
+      tags: [Transforms]
+      summary: Update transform set
+      operationId: updateTransformSet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                notes:
+                  type: string
+      
+      responses:
+        '200':
+          description: Transform set updated
+    
+    delete:
+      tags: [Transforms]
+      summary: Delete transform set
+      operationId: deleteTransformSet
+      description: Delete a transform set and all its operations (only if not yet materialized)
+      responses:
+        '204':
+          description: Transform set deleted
+        
+        '400':
+          description: Cannot delete materialized transform set
+
+  /transform-sets/{transformSetId}/operations:
+    parameters:
+      - name: transformSetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Transforms]
+      summary: Add operation to transform set
+      operationId: addOperation
+      description: |
+        Add a transformation operation to the set. Operations are executed
+        in step_order sequence.
+        
+        **Operation Types:**
+        
+        1. **RENAME_COLUMN**: Change column key and/or display name
+        2. **REORDER_COLUMNS**: Change column ordering
+        3. **TRIM**: Trim whitespace from columns
+        4. **SPLIT_COLUMN**: Split one column into multiple (delimiter, regex, position)
+        5. **MERGE_COLUMNS**: Merge multiple columns into one
+        6. **SWAP_VALUES**: Swap values between two columns
+        7. **SHIFT_COLUMNS**: Shift column values left/right (fix delimiter breaks)
+        8. **EXTRACT_PATTERN**: Extract regex pattern into new column
+        
+        **Scope Options:**
+        - `DATASET`: Apply to all rows
+        - `FILTERED`: Apply only to rows matching filter
+        - `ROWS`: Apply only to specific rows
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOperationRequest'
+            examples:
+              rename_column:
+                summary: Rename a column
+                value:
+                  op_type: "RENAME_COLUMN"
+                  scope: "DATASET"
+                  input_columns: ["cust_nm"]
+                  output_columns: ["customer_name"]
+                  parameters:
+                    display_name: "Customer Name"
+              
+              split_full_name:
+                summary: Split full name into first/last
+                value:
+                  op_type: "SPLIT_COLUMN"
+                  scope: "DATASET"
+                  input_columns: ["full_name"]
+                  output_columns: ["first_name", "last_name"]
+                  parameters:
+                    strategy: "delimiter"
+                    delimiter: " "
+                    strict: false
+              
+              split_address:
+                summary: Split address with comma delimiter
+                value:
+                  op_type: "SPLIT_COLUMN"
+                  scope: "DATASET"
+                  input_columns: ["full_address"]
+                  output_columns: ["street", "city", "state_zip"]
+                  parameters:
+                    strategy: "delimiter"
+                    delimiter: ","
+                    strict: false
+              
+              merge_columns:
+                summary: Merge city, state, zip
+                value:
+                  op_type: "MERGE_COLUMNS"
+                  scope: "DATASET"
+                  input_columns: ["city", "state_code", "postal_code"]
+                  output_columns: ["full_location"]
+                  parameters:
+                    delimiter: ", "
+                    skip_empty: true
+              
+              swap_city_zip:
+                summary: Fix rows where city and ZIP are swapped
+                value:
+                  op_type: "SWAP_VALUES"
+                  scope: "FILTERED"
+                  row_filter:
+                    column: "city"
+                    operator: "matches_pattern"
+                    value: "^\\d{5}$"
+                  parameters:
+                    colA: "city"
+                    colB: "postal_code"
+              
+              shift_columns_right:
+                summary: Shift columns right for specific rows with delimiter break
+                value:
+                  op_type: "SHIFT_COLUMNS"
+                  scope: "ROWS"
+                  row_selector:
+                    row_numbers: [45, 46, 47, 52, 53, 67]
+                  parameters:
+                    from_column: "address_line1"
+                    direction: "RIGHT"
+                    steps: 1
+              
+              extract_zip:
+                summary: Extract ZIP code from city field
+                value:
+                  op_type: "EXTRACT_PATTERN"
+                  scope: "FILTERED"
+                  row_filter:
+                    column: "city"
+                    operator: "matches_pattern"
+                    value: ".+\\s+(\\d{5})$"
+                  parameters:
+                    source: "city"
+                    regex: "(\\d{5})$"
+                    target: "postal_code"
+                    remove_from_source: true
+              
+              trim_columns:
+                summary: Trim whitespace from all address columns
+                value:
+                  op_type: "TRIM"
+                  scope: "DATASET"
+                  input_columns: ["address_line1", "address_line2", "city", "state_code", "postal_code"]
+              
+              reorder_columns:
+                summary: Reorder columns for readability
+                value:
+                  op_type: "REORDER_COLUMNS"
+                  scope: "DATASET"
+                  parameters:
+                    order:
+                      - "customer_id"
+                      - "customer_name"
+                      - "address_line1"
+                      - "address_line2"
+                      - "city"
+                      - "state_code"
+                      - "postal_code"
+                      - "country"
+                      - "phone"
+                      - "email"
+      
+      responses:
+        '201':
+          description: Operation added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformOperation'
+              example:
+                operation_id: "op-001"
+                transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+                step_order: 1
+                op_type: "SPLIT_COLUMN"
+                scope: "DATASET"
+                input_columns: ["full_address"]
+                output_columns: ["street", "city", "state_zip"]
+                parameters:
+                  strategy: "delimiter"
+                  delimiter: ","
+                  strict: false
+                created_at: "2025-01-21T09:05:00Z"
+        
+        '400':
+          description: Invalid operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalid_column:
+                  value:
+                    error_code: "COLUMN_NOT_FOUND"
+                    message: "Input column 'full_address' not found in parent version schema"
+                    details:
+                      available_columns: ["customer_id", "customer_name", "city", "state_code"]
+                
+                output_conflict:
+                  value:
+                    error_code: "OUTPUT_COLUMN_EXISTS"
+                    message: "Output column 'city' already exists in schema"
+                    details:
+                      conflicting_column: "city"
+                
+                invalid_scope:
+                  value:
+                    error_code: "INVALID_SCOPE_CONFIGURATION"
+                    message: "row_filter is required when scope is FILTERED"
+    
+    get:
+      tags: [Transforms]
+      summary: List operations in transform set
+      operationId: listOperations
+      description: Get ordered list of operations in the transform set
+      responses:
+        '200':
+          description: List of operations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  operations:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TransformOperation'
+
+  /operations/{operationId}:
+    parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Transforms]
+      summary: Get operation details
+      operationId: getOperation
+      responses:
+        '200':
+          description: Operation details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformOperation'
+    
+    patch:
+      tags: [Transforms]
+      summary: Update operation
+      operationId: updateOperation
+      description: Update operation parameters or reorder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                step_order:
+                  type: integer
+                parameters:
+                  type: object
+      
+      responses:
+        '200':
+          description: Operation updated
+    
+    delete:
+      tags: [Transforms]
+      summary: Delete operation
+      operationId: deleteOperation
+      responses:
+        '204':
+          description: Operation deleted
+
+  /transform-sets/{transformSetId}/preview:
+    parameters:
+      - name: transformSetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Transforms]
+      summary: Preview transform results
+      operationId: previewTransformSet
+      description: |
+        Execute transform operations on a sample of rows without creating a new version.
+        Returns before/after comparison and schema changes.
+        
+        **Use Cases:**
+        - Validate operations before materialization
+        - Identify potential issues
+        - Estimate success rates
+        - Review schema evolution
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sample_size:
+                  type: integer
+                  default: 100
+                  minimum: 10
+                  maximum: 1000
+                  description: Number of rows to process in preview
+                
+                sample_strategy:
+                  type: string
+                  enum: [FIRST, RANDOM, PROBLEMATIC]
+                  default: FIRST
+                  description: |
+                    - FIRST: Take first N rows
+                    - RANDOM: Random sample of N rows
+                    - PROBLEMATIC: Sample rows with known anomalies
+            examples:
+              basic:
+                value:
+                  sample_size: 100
+                  sample_strategy: "FIRST"
+              
+              random_sample:
+                value:
+                  sample_size: 200
+                  sample_strategy: "RANDOM"
+      
+      responses:
+        '200':
+          description: Preview results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreviewResponse'
+              example:
+                transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+                parent_version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                sample_size: 100
+                sample_strategy: "FIRST"
+                operations_count: 3
+                execution_time_ms: 234
+                before:
+                  columns: ["customer_id", "full_name", "full_address", "phone"]
+                  sample_rows:
+                    - customer_id: "C001"
+                      full_name: "John Doe"
+                      full_address: "123 Main St, New York, NY 10001"
+                      phone: "212-555-0100"
+                    - customer_id: "C002"
+                      full_name: "Jane Smith"
+                      full_address: "456 Market St, San Francisco, CA 94102"
+                      phone: "415-555-0200"
+                after:
+                  columns: ["customer_id", "first_name", "last_name", "address_line1", "city", "state_code", "postal_code", "phone"]
+                  sample_rows:
+                    - customer_id: "C001"
+                      first_name: "John"
+                      last_name: "Doe"
+                      address_line1: "123 Main St"
+                      city: "New York"
+                      state_code: "NY"
+                      postal_code: "10001"
+                      phone: "212-555-0100"
+                    - customer_id: "C002"
+                      first_name: "Jane"
+                      last_name: "Smith"
+                      address_line1: "456 Market St"
+                      city: "San Francisco"
+                      state_code: "CA"
+                      postal_code: "94102"
+                      phone: "415-555-0200"
+                schema_changes:
+                  columns_added: ["first_name", "last_name", "address_line1", "city", "state_code", "postal_code"]
+                  columns_removed: ["full_name", "full_address"]
+                  columns_unchanged: ["customer_id", "phone"]
+                statistics:
+                  successful_transforms: 98
+                  failed_transforms: 2
+                  warnings: 5
+                  success_rate: 98.0
+                warnings:
+                  - row_number: 15
+                    operation: "SPLIT_COLUMN"
+                    message: "Split produced only 1 part instead of expected 2"
+                    row_before:
+                      full_name: "Madonna"
+                    row_after:
+                      first_name: "Madonna"
+                      last_name: null
+                errors:
+                  - row_number: 67
+                    operation: "SPLIT_COLUMN"
+                    message: "Delimiter ',' not found in value"
+                    row_before:
+                      full_address: "Invalid address format"
+                    row_after: null
+
+  /transform-sets/{transformSetId}/validate:
+    parameters:
+      - name: transformSetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Transforms]
+      summary: Validate transform set
+      operationId: validateTransformSet
+      description: |
+        Validate transform set configuration without execution:
+        - Check all input columns exist
+        - Validate no output column conflicts
+        - Check regex patterns compile
+        - Validate operation sequences
+      responses:
+        '200':
+          description: Validation results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  is_valid:
+                    type: boolean
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                  warnings:
+                    type: array
+                    items:
+                      type: object
+              examples:
+                valid:
+                  value:
+                    is_valid: true
+                    errors: []
+                    warnings: []
+                
+                invalid:
+                  value:
+                    is_valid: false
+                    errors:
+                      - operation_id: "op-002"
+                        step_order: 2
+                        code: "COLUMN_NOT_FOUND"
+                        message: "Input column 'state_zip' not found (created by previous operation but marked inactive)"
+                      - operation_id: "op-005"
+                        step_order: 5
+                        code: "OUTPUT_CONFLICT"
+                        message: "Output column 'postal_code' conflicts with existing column"
+                    warnings:
+                      - operation_id: "op-003"
+                        step_order: 3
+                        code: "REGEX_COMPLEXITY"
+                        message: "Complex regex pattern may impact performance on large datasets"
+
+  /transform-sets/{transformSetId}/materialize:
+    parameters:
+      - name: transformSetId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Transforms]
+      summary: Materialize transform set
+      operationId: materializeTransformSet
+      description: |
+        Execute all operations in the transform set to create a new dataset version.
+        
+        **Process:**
+        1. Validate transform set
+        2. Create new version entity (DRAFT)
+        3. Process rows in chunks (typically 1000-2000 rows)
+        4. Apply all operations sequentially
+        5. Apply cell overrides (if any)
+        6. Compute column profiles
+        7. Run readiness checks
+        8. Mark version READY (if checks pass) or DRAFT (if issues found)
+        
+        **Performance:**
+        - Datasets up to 10K rows: <1 minute typical
+        - Asynchronous processing via job queue
+        - Poll `/jobs/{jobId}` for status
+        
+        **Note:** This operation is asynchronous. Returns immediately with job ID.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                run_readiness_checks:
+                  type: boolean
+                  default: true
+                  description: Run readiness checks after materialization
+                
+                auto_publish:
+                  type: boolean
+                  default: false
+                  description: Automatically mark as READY if all checks pass
+            examples:
+              basic:
+                value:
+                  run_readiness_checks: true
+                  auto_publish: false
+              
+              auto_publish:
+                value:
+                  run_readiness_checks: true
+                  auto_publish: true
+      
+      responses:
+        '202':
+          description: Materialization job started
+          headers:
+            Location:
+              schema:
+                type: string
+              description: URI to poll for job status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobResponse'
+              example:
+                job_id: "job-850e8400-e29b-41d4-a716-446655440000"
+                status: "PENDING"
+                created_at: "2025-01-21T10:00:00Z"
+                estimated_completion: "2025-01-21T10:02:00Z"
+                poll_url: "/api/v1/dasm/jobs/job-850e8400-e29b-41d4-a716-446655440000"
+        
+        '400':
+          description: Invalid transform set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                validation_failed:
+                  value:
+                    error_code: "VALIDATION_FAILED"
+                    message: "Transform set has validation errors. Call /validate endpoint for details."
+                
+                empty_transform_set:
+                  value:
+                    error_code: "EMPTY_TRANSFORM_SET"
+                    message: "Transform set has no operations. Add at least one operation."
+        
+        '409':
+          description: Conflict - already materialized or in progress
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "ALREADY_MATERIALIZED"
+                message: "Transform set has already been materialized"
+                details:
+                  materialized_at: "2025-01-21T10:00:00Z"
+                  resulting_version_id: "a50e8400-e29b-41d4-a716-446655440002"
+
+  # ==================== JOBS ====================
+  /jobs/{jobId}:
+    parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Transforms]
+      summary: Get job status
+      operationId: getJobStatus
+      description: |
+        Poll for job status and results. Recommended polling interval: 2-5 seconds.
+        
+        **Job Lifecycle:**
+        ```
+        PENDING → IN_PROGRESS → COMPLETED
+                              ↓
+                            FAILED
+        ```
+      responses:
+        '200':
+          description: Job status and result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobStatus'
+              examples:
+                pending:
+                  summary: Job pending in queue
+                  value:
+                    job_id: "job-850e8400"
+                    job_type: "MATERIALIZE_TRANSFORM_SET"
+                    status: "PENDING"
+                    progress_percent: 0
+                    message: "Waiting in queue..."
+                    created_at: "2025-01-21T10:00:00Z"
+                    updated_at: "2025-01-21T10:00:00Z"
+                    queue_position: 3
+                
+                in_progress:
+                  summary: Job executing
+                  value:
+                    job_id: "job-850e8400"
+                    job_type: "MATERIALIZE_TRANSFORM_SET"
+                    status: "IN_PROGRESS"
+                    progress_percent: 67
+                    message: "Processing operation 4 of 6"
+                    created_at: "2025-01-21T10:00:00Z"
+                    updated_at: "2025-01-21T10:00:45Z"
+                    details:
+                      current_operation: "SPLIT_COLUMN"
+                      rows_processed: 5700
+                      total_rows: 8543
+                
+                completed:
+                  summary: Job completed successfully
+                  value:
+                    job_id: "job-850e8400"
+                    job_type: "MATERIALIZE_TRANSFORM_SET"
+                    status: "COMPLETED"
+                    progress_percent: 100
+                    message: "Transform set materialized successfully"
+                    created_at: "2025-01-21T10:00:00Z"
+                    updated_at: "2025-01-21T10:01:23Z"
+                    completed_at: "2025-01-21T10:01:23Z"
+                    duration_seconds: 83
+                    result:
+                      version_id: "a50e8400-e29b-41d4-a716-446655440002"
+                      version_number: 3
+                      record_count: 8543
+                      column_count: 15
+                      operations_applied: 6
+                      readiness_status: "READY"
+                
+                failed:
+                  summary: Job failed with error
+                  value:
+                    job_id: "job-850e8400"
+                    job_type: "MATERIALIZE_TRANSFORM_SET"
+                    status: "FAILED"
+                    progress_percent: 45
+                    message: "Split operation failed"
+                    created_at: "2025-01-21T10:00:00Z"
+                    updated_at: "2025-01-21T10:00:52Z"
+                    failed_at: "2025-01-21T10:00:52Z"
+                    error:
+                      code: "OPERATION_FAILED"
+                      message: "SPLIT_COLUMN operation failed on column 'full_address'"
+                      details:
+                        operation_id: "op-002"
+                        step_order: 2
+                        failed_at_row: 234
+                        error_detail: "Delimiter ',' not found in 127 rows (strict mode enabled)"
+                        sample_failures:
+                          - row_number: 234
+                            value: "Invalid address format"
+                          - row_number: 456
+                            value: "No delimiter present"
+        
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /jobs/{jobId}/cancel:
+    parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Transforms]
+      summary: Cancel job
+      operationId: cancelJob
+      description: |
+        Attempt to cancel a running job. Only jobs in PENDING or IN_PROGRESS
+        status can be cancelled. Cancellation is best-effort and may not be immediate.
+      responses:
+        '200':
+          description: Cancellation requested
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                  message:
+                    type: string
+              example:
+                job_id: "job-850e8400"
+                status: "CANCELLING"
+                message: "Cancellation requested. Job will stop after current chunk completes."
+        
+        '400':
+          description: Cannot cancel job
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "CANNOT_CANCEL"
+                message: "Job is already COMPLETED and cannot be cancelled"
+
+  # ==================== ROW ANOMALIES ====================
+  /versions/{versionId}/anomalies:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Rows]
+      summary: List detected row anomalies
+      operationId: listAnomalies
+      description: |
+        Get list of detected row-level anomalies such as:
+        - Shifted columns (delimiter breaks)
+        - Mixed field types
+        - Unexpected patterns
+        - Duplicate keys
+      parameters:
+        - name: anomaly_type
+          in: query
+          schema:
+            type: string
+            enum: [SHIFTED_COLUMNS, DELIMITER_BREAK, MIXED_FIELD, DUPLICATE_KEY, PATTERN_MISMATCH, OTHER]
+        
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [OPEN, IN_REVIEW, RESOLVED, IGNORED]
+        
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [LOW, MEDIUM, HIGH]
+      
+      responses:
+        '200':
+          description: List of anomalies
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  anomalies:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RowAnomaly'
+              example:
+                anomalies:
+                  - anomaly_id: "anom-001"
+                    version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                    anomaly_type: "SHIFTED_COLUMNS"
+                    severity: "HIGH"
+                    detected_by: "SYSTEM"
+                    description: "Columns appear shifted right by 1 position"
+                    affected_rows: [45, 46, 47, 52, 53, 67]
+                    affected_row_count: 6
+                    evidence:
+                      pattern: "city contains ZIP code pattern"
+                      sample_rows:
+                        - row_number: 45
+                          city: "10001"
+                          state_code: "New York"
+                          postal_code: "NY"
+                    suggested_fix:
+                      operation: "SHIFT_COLUMNS"
+                      parameters:
+                        from_column: "city"
+                        direction: "LEFT"
+                        steps: 1
+                    status: "OPEN"
+                    created_at: "2025-01-20T10:35:30Z"
+                  
+                  - anomaly_id: "anom-002"
+                    anomaly_type: "MIXED_FIELD"
+                    severity: "MEDIUM"
+                    description: "City column contains numeric values in 45 rows"
+                    affected_row_count: 45
+                    evidence:
+                      expected_pattern: "^[A-Za-z\\s]+$"
+                      actual_pattern: "^\\d{5}$"
+                      sample_values: ["10001", "94102", "60601"]
+                    suggested_fix:
+                      operation: "SWAP_VALUES"
+                      parameters:
+                        colA: "city"
+                        colB: "postal_code"
+                        apply_to: "filtered rows matching ^\\d{5}$"
+                    status: "OPEN"
+    
+    post:
+      tags: [Rows]
+      summary: Run anomaly detection
+      operationId: detectAnomalies
+      description: |
+        Trigger automatic anomaly detection on the dataset version.
+        Uses heuristics to identify common data quality issues.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                detection_types:
+                  type: array
+                  items:
+                    type: string
+                    enum: [SHIFTED_COLUMNS, DELIMITER_BREAK, MIXED_FIELD, DUPLICATE_KEY, PATTERN_MISMATCH]
+                  default: ["SHIFTED_COLUMNS", "MIXED_FIELD", "PATTERN_MISMATCH"]
+      
+      responses:
+        '202':
+          description: Detection job started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobResponse'
+
+  /anomalies/{anomalyId}:
+    parameters:
+      - name: anomalyId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Rows]
+      summary: Get anomaly details
+      operationId: getAnomaly
+      responses:
+        '200':
+          description: Anomaly details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RowAnomaly'
+    
+    patch:
+      tags: [Rows]
+      summary: Update anomaly status
+      operationId: updateAnomaly
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [IN_REVIEW, RESOLVED, IGNORED]
+                resolution_notes:
+                  type: string
+            examples:
+              mark_resolved:
+                value:
+                  status: "RESOLVED"
+                  resolution_notes: "Fixed via SHIFT_COLUMNS operation in transform set ts-456"
+              
+              mark_ignored:
+                value:
+                  status: "IGNORED"
+                  resolution_notes: "Business confirmed these values are correct despite pattern mismatch"
+      
+      responses:
+        '200':
+          description: Anomaly updated
+
+  /versions/{versionId}/cell-overrides:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Rows]
+      summary: Create cell override
+      operationId: createCellOverride
+      description: |
+        Apply a manual cell-level override to fix incorrect values.
+        
+        **Important:** Cell overrides do NOT modify the version in-place.
+        They are applied when creating a new version via materialization.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - row_number
+                - logical_column_key
+                - new_value
+              properties:
+                row_number:
+                  type: integer
+                  minimum: 1
+                  description: Row number to override (1-indexed)
+                
+                logical_column_key:
+                  type: string
+                  description: Column to override
+                
+                old_value:
+                  type: string
+                  description: Current value (for verification)
+                
+                new_value:
+                  type: string
+                  description: New value to apply
+                
+                reason:
+                  type: string
+                  description: Reason for override
+                  example: "Manual correction - city was incorrectly listed as ZIP code"
+                
+                decision_id:
+                  type: string
+                  format: uuid
+                  description: Link to governance decision (if applicable)
+                
+                issue_id:
+                  type: string
+                  format: uuid
+                  description: Link to related issue
+            examples:
+              fix_city:
+                summary: Fix incorrect city value
+                value:
+                  row_number: 42
+                  logical_column_key: "city"
+                  old_value: "10001"
+                  new_value: "New York"
+                  reason: "City was incorrectly populated with ZIP code"
+                  issue_id: "issue-123"
+      
+      responses:
+        '201':
+          description: Cell override created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  override_id:
+                    type: string
+                    format: uuid
+                  version_id:
+                    type: string
+                    format: uuid
+                  row_number:
+                    type: integer
+                  logical_column_key:
+                    type: string
+                  old_value:
+                    type: string
+                  new_value:
+                    type: string
+                  reason:
+                    type: string
+                  applied_by:
+                    type: string
+                    format: uuid
+                  applied_at:
+                    type: string
+                    format: date-time
+              example:
+                override_id: "override-001"
+                version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                row_number: 42
+                logical_column_key: "city"
+                old_value: "10001"
+                new_value: "New York"
+                reason: "City was incorrectly populated with ZIP code"
+                applied_by: "user-650e8400"
+                applied_at: "2025-01-21T11:30:00Z"
+    
+    get:
+      tags: [Rows]
+      summary: List cell overrides
+      operationId: listCellOverrides
+      parameters:
+        - name: row_number
+          in: query
+          schema:
+            type: integer
+        
+        - name: column_key
+          in: query
+          schema:
+            type: string
+      
+      responses:
+        '200':
+          description: List of cell overrides
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  overrides:
+                    type: array
+                    items:
+                      type: object
+
+  # ==================== READINESS CHECKS ====================
+  /versions/{versionId}/readiness-checks:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Readiness]
+      summary: Run readiness checks
+      operationId: runReadinessChecks
+      description: |
+        Execute all configured readiness checks against the dataset version.
+        
+        **Standard Checks:**
+        1. **REQUIRED_TAGS_PRESENT**: All required semantic tags are present
+        2. **NO_EMPTY_HEADER_COLUMNS**: No columns have blank display names
+        3. **NO_MIXED_PURPOSE_COLUMNS**: Columns don't contain multiple data types
+        4. **NULL_THRESHOLD_NOT_EXCEEDED**: Null percentages within limits
+        5. **UNIQUE_KEY_CHECK**: Designated key columns have unique values
+      responses:
+        '200':
+          description: Check results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessCheckResults'
+              example:
+                version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                overall_status: "PASS"
+                total_checks: 5
+                passed: 5
+                failed: 0
+                warnings: 0
+                evaluated_at: "2025-01-21T10:05:00Z"
+                checks:
+                  - check_id: "check-001"
+                    check_code: "REQUIRED_TAGS_PRESENT"
+                    check_name: "Required Tags Present"
+                    status: "PASS"
+                    message: "All required tags are present"
+                    details:
+                      required_tags: ["CUSTOMER_ID", "ADDRESS_LINE1", "CITY", "STATE_CODE", "POSTAL_CODE"]
+                      present_tags: ["CUSTOMER_ID", "ADDRESS_LINE1", "CITY", "STATE_CODE", "POSTAL_CODE"]
+                  
+                  - check_id: "check-002"
+                    check_code: "NO_EMPTY_HEADER_COLUMNS"
+                    status: "PASS"
+                    message: "All columns have valid headers"
+                  
+                  - check_id: "check-003"
+                    check_code: "NO_MIXED_PURPOSE_COLUMNS"
+                    status: "PASS"
+                    message: "No columns contain mixed data types"
+                  
+                  - check_id: "check-004"
+                    check_code: "NULL_THRESHOLD_NOT_EXCEEDED"
+                    status: "PASS"
+                    message: "All columns within acceptable null thresholds (<50%)"
+                    details:
+                      threshold: 50
+                      highest_null_column: "phone"
+                      highest_null_percent: 12.3
+                  
+                  - check_id: "check-005"
+                    check_code: "UNIQUE_KEY_CHECK"
+                    status: "PASS"
+                    message: "Key column 'customer_id' has 100% unique values"
+                    details:
+                      key_column: "customer_id"
+                      total_rows: 8543
+                      unique_values: 8543
+                      duplicate_count: 0
+    
+    get:
+      tags: [Readiness]
+      summary: Get readiness check results
+      operationId: getReadinessChecks
+      description: Get cached readiness check results (if previously run)
+      responses:
+        '200':
+          description: Check results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessCheckResults'
+        
+        '404':
+          description: No checks have been run
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "NO_CHECKS_RUN"
+                message: "Readiness checks have not been run for this version. Call POST /readiness-checks first."
+
+  /versions/{versionId}/publish:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Readiness]
+      summary: Publish version as READY
+      operationId: publishVersion
+      description: |
+        Mark dataset version as READY for downstream consumption.
+        
+        **Prerequisites:**
+        - All required readiness checks must PASS
+        - Version must be in DRAFT status
+        - User must have publish permission
+        
+        **Effect:**
+        - Version status changes to READY
+        - Version becomes immutable (no further changes allowed)
+        - Downstream modules can discover and consume the dataset
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                publish_notes:
+                  type: string
+                  description: Notes about this publication
+                  example: "Customer data validated and ready for AddrAI processing"
+                
+                notify_downstream:
+                  type: boolean
+                  default: true
+                  description: Send notification to downstream modules
+      
+      responses:
+        '200':
+          description: Version published successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetVersion'
+              example:
+                version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                dataset_id: "950e8400-e29b-41d4-a716-446655440000"
+                version_number: 2
+                status: "READY"
+                record_count: 8543
+                published_at: "2025-01-21T14:00:00Z"
+                published_by: "user-650e8400"
+        
+        '400':
+          description: Cannot publish version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                checks_failed:
+                  value:
+                    error_code: "READINESS_CHECKS_FAILED"
+                    message: "Cannot publish version - readiness checks not passing"
+                    details:
+                      failed_checks:
+                        - check_code: "REQUIRED_TAGS_PRESENT"
+                          status: "FAIL"
+                          message: "Missing required tags: POSTAL_CODE"
+                
+                already_ready:
+                  value:
+                    error_code: "ALREADY_PUBLISHED"
+                    message: "Version is already in READY status"
+                
+                not_draft:
+                  value:
+                    error_code: "INVALID_STATUS"
+                    message: "Only DRAFT versions can be published"
+                    details:
+                      current_status: "LOCKED"
+
+  /versions/{versionId}/lock:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Readiness]
+      summary: Lock version as baseline
+      operationId: lockVersion
+      description: |
+        Lock a READY version as an immutable baseline reference.
+        
+        **Use Cases:**
+        - Approved production baselines
+        - Audit snapshots
+        - Regulatory compliance records
+        
+        **Effect:**
+        - Version status changes to LOCKED
+        - Version cannot be deleted
+        - Version serves as reference for comparison
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lock_reason:
+                  type: string
+                  description: Reason for locking
+                  example: "Production baseline approved by business - Go-Live 2025-06-15"
+                
+                decision_id:
+                  type: string
+                  format: uuid
+                  description: Link to approval decision
+      
+      responses:
+        '200':
+          description: Version locked successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetVersion'
+              example:
+                version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                status: "LOCKED"
+                locked_at: "2025-01-21T15:00:00Z"
+                locked_by: "user-650e8400"
+                lock_reason: "Production baseline approved by business"
+        
+        '400':
+          description: Cannot lock version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_code: "VERSION_NOT_READY"
+                message: "Only READY versions can be locked"
+
+  # ==================== TEMPLATES ====================
+  /projects/{projectId}/templates:
+    parameters:
+      - $ref: '#/components/parameters/ProjectIdParam'
+    
+    post:
+      tags: [Templates]
+      summary: Create transform template
+      operationId: createTemplate
+      description: |
+        Create a reusable transform template from an existing transform set.
+        Templates can be applied to future batches to enforce consistent
+        transformations across waves.
+        
+        **Use Cases:**
+        - Standardize column naming across batches
+        - Apply approved data cleansing rules
+        - Enforce governance decisions
+        - Accelerate future batch processing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - template_name
+                - dataset_code
+                - transform_set_id
+              properties:
+                template_name:
+                  type: string
+                  description: Descriptive name for template
+                  example: "Customer Address Standardization v1"
+                
+                dataset_code:
+                  type: string
+                  description: Target dataset code (must match)
+                  example: "CUSTOMERS_MASTER"
+                
+                transform_set_id:
+                  type: string
+                  format: uuid
+                  description: Source transform set to convert to template
+                
+                description:
+                  type: string
+                  description: Template description
+                  example: "Splits full address, normalizes state codes, tags columns for AddrAI"
+                
+                decision_id:
+                  type: string
+                  format: uuid
+                  description: Link to governance decision approving this template
+                
+                is_mandatory:
+                  type: boolean
+                  default: false
+                  description: Auto-apply to all new batches of this dataset
+            examples:
+              basic:
+                value:
+                  template_name: "Customer Address Standardization"
+                  dataset_code: "CUSTOMERS_MASTER"
+                  transform_set_id: "b50e8400-e29b-41d4-a716-446655440000"
+              
+              with_decision:
+                value:
+                  template_name: "Vendor Data Cleansing - Approved 2025-01-15"
+                  dataset_code: "VENDORS_MASTER"
+                  transform_set_id: "b50e8400-e29b-41d4-a716-446655440001"
+                  description: "Approved data cleansing rules per decision DEC-2025-001"
+                  decision_id: "dec-550e8400-e29b-41d4-a716-446655440000"
+                  is_mandatory: true
+      
+      responses:
+        '201':
+          description: Template created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformTemplate'
+              example:
+                template_id: "tmpl-950e8400-e29b-41d4-a716-446655440000"
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                dataset_code: "CUSTOMERS_MASTER"
+                template_name: "Customer Address Standardization v1"
+                description: "Splits full address, normalizes state codes"
+                status: "ACTIVE"
+                operation_count: 6
+                created_at: "2025-01-21T16:00:00Z"
+                created_by: "user-650e8400"
+    
+    get:
+      tags: [Templates]
+      summary: List templates in project
+      operationId: listTemplates
+      parameters:
+        - name: dataset_code
+          in: query
+          schema:
+            type: string
+        
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [ACTIVE, DEPRECATED]
+      
+      responses:
+        '200':
+          description: List of templates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  templates:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TransformTemplate'
+              example:
+                templates:
+                  - template_id: "tmpl-001"
+                    template_name: "Customer Address Standardization v1"
+                    dataset_code: "CUSTOMERS_MASTER"
+                    status: "ACTIVE"
+                    operation_count: 6
+                    times_applied: 12
+                    created_at: "2025-01-15T10:00:00Z"
+                  
+                  - template_id: "tmpl-002"
+                    template_name: "Vendor Data Cleansing"
+                    dataset_code: "VENDORS_MASTER"
+                    status: "ACTIVE"
+                    operation_count: 8
+                    times_applied: 5
+                    is_mandatory: true
+                    created_at: "2025-01-18T14:00:00Z"
+
+  /templates/{templateId}:
+    parameters:
+      - name: templateId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Templates]
+      summary: Get template details
+      operationId: getTemplate
+      parameters:
+        - name: include
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [operations, applications, decision]
+      
+      responses:
+        '200':
+          description: Template details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformTemplateDetail'
+              example:
+                template_id: "tmpl-001"
+                project_id: "550e8400-e29b-41d4-a716-446655440000"
+                dataset_code: "CUSTOMERS_MASTER"
+                template_name: "Customer Address Standardization v1"
+                description: "Standardizes customer address fields"
+                status: "ACTIVE"
+                is_mandatory: false
+                operation_count: 4
+                times_applied: 12
+                created_at: "2025-01-15T10:00:00Z"
+                created_by: "user-650e8400"
+                decision_id: "dec-001"
+                operations:
+                  - op_type: "SPLIT_COLUMN"
+                    scope: "DATASET"
+                    input_columns: ["full_address"]
+                    output_columns: ["street", "city", "state_zip"]
+                    parameters:
+                      strategy: "delimiter"
+                      delimiter: ","
+                  - op_type: "SPLIT_COLUMN"
+                    scope: "DATASET"
+                    input_columns: ["state_zip"]
+                    output_columns: ["state_code", "postal_code"]
+                    parameters:
+                      strategy: "delimiter"
+                      delimiter: " "
+                  - op_type: "TRIM"
+                    scope: "DATASET"
+                    input_columns: ["street", "city", "state_code", "postal_code"]
+                  - op_type: "SWAP_VALUES"
+                    scope: "FILTERED"
+                    row_filter:
+                      column: "state_code"
+                      operator: "matches_pattern"
+                      value: "^\\d{5}$"
+                    parameters:
+                      colA: "state_code"
+                      colB: "postal_code"
+    
+    patch:
+      tags: [Templates]
+      summary: Update template
+      operationId: updateTemplate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                template_name:
+                  type: string
+                description:
+                  type: string
+                status:
+                  type: string
+                  enum: [ACTIVE, DEPRECATED]
+                is_mandatory:
+                  type: boolean
+      
+      responses:
+        '200':
+          description: Template updated
+    
+    delete:
+      tags: [Templates]
+      summary: Delete template
+      operationId: deleteTemplate
+      description: Mark template as DEPRECATED (soft delete)
+      responses:
+        '204':
+          description: Template deprecated
+
+  /templates/{templateId}/apply:
+    parameters:
+      - name: templateId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Templates]
+      summary: Apply template to version
+      operationId: applyTemplate
+      description: |
+        Apply a template's operations to a dataset version. This creates
+        a new transform set and materializes it to create a new version.
+        
+        **Process:**
+        1. Create new transform set from template definition
+        2. Validate operations against target version schema
+        3. Materialize (asynchronous job)
+        4. Return job ID for polling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - version_id
+              properties:
+                version_id:
+                  type: string
+                  format: uuid
+                  description: Target version to apply template to
+                
+                auto_publish:
+                  type: boolean
+                  default: false
+                  description: Auto-publish if readiness checks pass
+            examples:
+              basic:
+                value:
+                  version_id: "a50e8400-e29b-41d4-a716-446655440000"
+                  auto_publish: false
+              
+              auto_publish:
+                value:
+                  version_id: "a50e8400-e29b-41d4-a716-446655440001"
+                  auto_publish: true
+      
+      responses:
+        '202':
+          description: Template application job started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobResponse'
+              example:
+                job_id: "job-950e8400"
+                job_type: "APPLY_TEMPLATE"
+                status: "PENDING"
+                created_at: "2025-01-22T10:00:00Z"
+                details:
+                  template_id: "tmpl-001"
+                  template_name: "Customer Address Standardization v1"
+                  target_version_id: "a50e8400-e29b-41d4-a716-446655440000"
+        
+        '400':
+          description: Template cannot be applied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                wrong_dataset:
+                  value:
+                    error_code: "DATASET_MISMATCH"
+                    message: "Template is for dataset 'CUSTOMERS_MASTER' but version is for 'VENDORS_MASTER'"
+                
+                schema_mismatch:
+                  value:
+                    error_code: "SCHEMA_MISMATCH"
+                    message: "Template requires column 'full_address' which does not exist in target version"
+                    details:
+                      missing_columns: ["full_address"]
+                      available_columns: ["address_line1", "city", "state_code"]
+
+  # ==================== EXPORTS ====================
+  /versions/{versionId}/export:
+    parameters:
+      - name: versionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    post:
+      tags: [Exports]
+      summary: Export version data
+      operationId: exportVersion
+      description: |
+        Export dataset version to CSV, Excel, or Parquet format.
+        Includes schema and optionally metadata.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - format
+              properties:
+                format:
+                  type: string
+                  enum: [CSV, XLSX, PARQUET]
+                  description: Export format
+                
+                include_metadata:
+                  type: boolean
+                  default: true
+                  description: Include metadata sheet/file
+                
+                include_inactive_columns:
+                  type: boolean
+                  default: false
+                  description: Include inactive/hidden columns
+                
+                compression:
+                  type: string
+                  enum: [NONE, GZIP, ZIP]
+                  default: NONE
+            examples:
+              csv:
+                value:
+                  format: "CSV"
+                  include_metadata: true
+                  compression: "GZIP"
+              
+              excel:
+                value:
+                  format: "XLSX"
+                  include_metadata: true
+              
+              parquet:
+                value:
+                  format: "PARQUET"
+                  include_metadata: false
+                  compression: "NONE"
+      
+      responses:
+        '202':
+          description: Export job started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobResponse'
+              example:
+                job_id: "job-export-001"
+                job_type: "EXPORT_VERSION"
+                status: "PENDING"
+                created_at: "2025-01-22T11:00:00Z"
+                details:
+                  format: "CSV"
+                  estimated_file_size_mb: 4.2
+
+  /exports/{exportId}/download:
+    parameters:
+      - name: exportId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    
+    get:
+      tags: [Exports]
+      summary: Download exported file
+      operationId: downloadExport
+      description: Download previously exported file (valid for 24 hours)
+      responses:
+        '200':
+          description: File download
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        
+        '404':
+          description: Export not found or expired
+
+  # ==================== ADMIN ENDPOINTS ====================
+  /admin/system-config:
+    get:
+      tags: [Admin]
+      summary: Get system configuration
+      operationId: getSystemConfig
+      security:
+        - BearerAuth: [admin]
+      responses:
+        '200':
+          description: System configuration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  max_file_size_mb:
+                    type: integer
+                  max_rows_per_dataset:
+                    type: integer
+                  chunk_size:
+                    type: integer
+                  worker_count:
+                    type: integer
+                  rate_limits:
+                    type: object
+              example:
+                max_file_size_mb: 50
+                max_rows_per_dataset: 10000
+                chunk_size: 1000
+                worker_count: 4
+                rate_limits:
+                  upload: 10
+                  api: 100
+                  materialization: 5
+    
+    patch:
+      tags: [Admin]
+      summary: Update system configuration
+      operationId: updateSystemConfig
+      security:
+        - BearerAuth: [admin]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Configuration updated
+
+  /admin/jobs/cleanup:
+    post:
+      tags: [Admin]
+      summary: Cleanup old jobs
+      operationId: cleanupJobs
+      security:
+        - BearerAuth: [admin]
+      description: Delete job records older than specified days
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                older_than_days:
+                  type: integer
+                  default: 30
+                  minimum: 7
+      responses:
+        '200':
+          description: Cleanup completed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted_count:
+                    type: integer
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        JWT token authentication. Include in Authorization header:
+        `Authorization: Bearer <token>`
+        
+        Tokens expire after 24 hours and must be refreshed.
+  
+  parameters:
+    ProjectIdParam:
+      name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Unique project identifier
+    
+    PageParam:
+      name: page
+      in: query
+      schema:
+        type: integer
+        default: 1
+        minimum: 1
+      description: Page number (1-indexed)
+    
+    PageSizeParam:
+      name: page_size
+      in: query
+      schema:
+        type: integer
+        default: 20
+        minimum: 1
+        maximum: 100
+      description: Number of items per page
+  
+  responses:
+    Unauthorized:
+      description: Authentication required or token invalid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error_code: "UNAUTHORIZED"
+            message: "Authentication token missing or invalid"
+            timestamp: "2025-01-22T10:00:00Z"
+    
+    Forbidden:
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error_code: "FORBIDDEN"
+            message: "User does not have permission to perform this action"
+            details:
+              required_permission: "project:create"
+              user_permissions: ["project:read", "dataset:read"]
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error_code: "NOT_FOUND"
+            message: "Resource not found"
+            timestamp: "2025-01-22T10:00:00Z"
+    
+    RateLimitExceeded:
+      description: Rate limit exceeded
+      headers:
+        X-RateLimit-Limit:
+          schema:
+            type: integer
+          description: Request limit per time window
+        X-RateLimit-Remaining:
+          schema:
+            type: integer
+          description: Remaining requests in current window
+        X-RateLimit-Reset:
+          schema:
+            type: integer
+          description: Unix timestamp when limit resets
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error_code: "RATE_LIMIT_EXCEEDED"
+            message: "Rate limit exceeded: 100 requests per minute"
+            details:
+              limit: 100
+              window: "1 minute"
+              reset_at: "2025-01-22T10:01:00Z"
+  
+  schemas:
+    # ==================== ERROR SCHEMA ====================
+    Error:
+      type: object
+      required:
+        - error_code
+        - message
+        - timestamp
+      properties:
+        error_code:
+          type: string
+          description: Machine-readable error code
+          example: "INVALID_REQUEST"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Invalid request parameters"
+        details:
+          type: object
+          description: Additional error context
+        timestamp:
+          type: string
+          format: date-time
+          description: When error occurred
+    
+    # ==================== PAGINATION ====================
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        page_size:
+          type: integer
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+    
+    # ==================== PROJECTS ====================
+    CreateProjectRequest:
+      type: object
+      required:
+        - project_code
+        - project_name
+      properties:
+        project_code:
+          type: string
+          pattern: '^PROJ-\\d{4}-\\d{3}$'
+          example: "PROJ-2025-001"
+        project_name:
+          type: string
+          maxLength: 255
+        client_name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        target_system:
+          type: string
+        go_live_date:
+          type: string
+          format: date
+    
+    UpdateProjectRequest:
+      type: object
+      properties:
+        project_name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, COMPLETED, ARCHIVED, ON_HOLD]
+        completion_notes:
+          type: string
+    
+    Project:
+      type: object
+      properties:
+        project_id:
+          type: string
+          format: uuid
+        project_code:
+          type: string
+        project_name:
+          type: string
+        client_name:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, COMPLETED, ARCHIVED, ON_HOLD]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_by:
+          type: string
+          format: uuid
+    
+    ProjectDetail:
+      allOf:
+        - $ref: '#/components/schemas/Project'
+        - type: object
+          properties:
+            description:
+              type: string
+            target_system:
+              type: string
+            go_live_date:
+              type: string
+              format: date
+            statistics:
+              type: object
+            batches:
+              type: array
+              items:
+                type: object
+            datasets:
+              type: array
+              items:
+                type: object
+    
+    ProjectList:
+      type: object
+      properties:
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/Project'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    
+    # ==================== BATCHES ====================
+    CreateBatchRequest:
+      type: object
+      required:
+        - batch_name
+      properties:
+        batch_name:
+          type: string
+        source_system:
+          type: string
+        extract_date:
+          type: string
+          format: date
+        notes:
+          type: string
+        metadata:
+          type: object
+    
+    Batch:
+      type: object
+      properties:
+        batch_id:
+          type: string
+          format: uuid
+        project_id:
+          type: string
+          format: uuid
+        batch_name:
+          type: string
+        source_system:
+          type: string
+        extract_date:
+          type: string
+          format: date
+        received_date:
+          type: string
+          format: date
+        uploader_user_id:
+          type: string
+          format: uuid
+        notes:
+          type: string
+        status:
+          type: string
+          enum: [RECEIVED, PROCESSING, COMPLETED, FAILED]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    
+    BatchDetail:
+      allOf:
+        - $ref: '#/components/schemas/Batch'
+        - type: object
+          properties:
+            files:
+              type: array
+              items:
+                $ref: '#/components/schemas/File'
+            statistics:
+              type: object
+    
+    BatchList:
+      type: object
+      properties:
+        batches:
+          type: array
+          items:
+            $ref: '#/components/schemas/Batch'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    
+    # ==================== FILES ====================
+    File:
+      type: object
+      properties:
+        file_id:
+          type: string
+          format: uuid
+        batch_id:
+          type: string
+          format: uuid
+        original_filename:
+          type: string
+        file_type:
+          type: string
+          enum: [CSV, XLSX]
+        mime_type:
+          type: string
+        file_size_bytes:
+          type: integer
+          format: int64
+        sha256_hash:
+          type: string
+        row_count:
+          type: integer
+          format: int64
+        sheet_name:
+          type: string
+        detected_delimiter:
+          type: string
+        encoding:
+          type: string
+        header_signature_hash:
+          type: string
+        status:
+          type: string
+          enum: [INGESTED, PROCESSING, COMPLETED, FAILED]
+        created_at:
+          type: string
+          format: date-time
+    
+    FileDetail:
+      allOf:
+        - $ref: '#/components/schemas/File'
+        - type: object
+          properties:
+            sample_profile:
+              type: object
+            object_store_url:
+              type: string
+            processing_duration_ms:
+              type: integer
+    
+    FileUploadResponse:
+      type: object
+      properties:
+        file:
+          $ref: '#/components/schemas/File'
+        dataset:
+          type: object
+        dataset_version:
+          type: object
+        profile_summary:
+          type: object
+    
+    # ==================== DATASETS ====================
+    DatasetSummary:
+      type: object
+      properties:
+        dataset_id:
+          type: string
+          format: uuid
+        dataset_code:
+          type: string
+        dataset_name:
+          type: string
+        domain:
+          type: string
+        version_count:
+          type: integer
+        latest_version_number:
+          type: integer
+        latest_version_status:
+          type: string
+        ready_version_number:
+          type: integer
+        record_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    
+    DatasetDetail:
+      type: object
+      properties:
+        dataset_id:
+          type: string
+          format: uuid
+        project_id:
+          type: string
+          format: uuid
+        dataset_code:
+          type: string
+        dataset_name:
+          type: string
+        domain:
+          type: string
+        description:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        statistics:
+          type: object
+        versions:
+          type: array
+          items:
+            type: object
+    
+    DatasetVersion:
+      type: object
+      properties:
+        version_id:
+          type: string
+          format: uuid
+        dataset_id:
+          type: string
+          format: uuid
+        batch_id:
+          type: string
+          format: uuid
+        version_number:
+          type: integer
+        parent_version_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [DRAFT, READY, LOCKED, ARCHIVED]
+        record_count:
+          type: integer
+          format: int64
+        column_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        locked_at:
+          type: string
+          format: date-time
+        created_by:
+          type: string
+          format: uuid
+        transform_set_id:
+          type: string
+          format: uuid
+    
+    DatasetVersionDetail:
+      allOf:
+        - $ref: '#/components/schemas/DatasetVersion'
+        - type: object
+          properties:
+            profile_summary:
+              type: object
+            columns:
+              type: array
+              items:
+                $ref: '#/components/schemas/VersionColumn'
+            readiness_checks:
+              type: array
+              items:
+                type: object
+    
+    VersionList:
+      type: object
+      properties:
+        versions:
+          type: array
+          items:
+            $ref: '#/components/schemas/DatasetVersion'
+        lineage:
+          type: object
+    
+    # ==================== SCHEMA & COLUMNS ====================
+    VersionColumn:
+      type: object
+      properties:
+        column_id:
+          type: string
+          format: uuid
+        version_id:
+          type: string
+          format: uuid
+        logical_column_key:
+          type: string
+        source_column_name:
+          type: string
+        display_name:
+          type: string
+        ordinal_position:
+          type: integer
+        data_type:
+          type: string
+          enum: [STRING, INTEGER, DECIMAL, DATE, BOOLEAN]
+        format_hint:
+          type: string
+        is_active:
+          type: boolean
+        is_required:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: object
+        stats:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+    
+    VersionSchema:
+      type: object
+      properties:
+        version_id:
+          type: string
+          format: uuid
+        column_count:
+          type: integer
+        active_column_count:
+          type: integer
+        tagged_column_count:
+          type: integer
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/VersionColumn'
+    
+    ColumnTag:
+      type: object
+      properties:
+        tag_id:
+          type: string
+          format: uuid
+        tag_code:
+          type: string
+        tag_group:
+          type: string
+        description:
+          type: string
+    
+    # ==================== TRANSFORMS ====================
+    TransformSet:
+      type: object
+      properties:
+        transform_set_id:
+          type: string
+          format: uuid
+        dataset_id:
+          type: string
+          format: uuid
+        parent_version_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        notes:
+          type: string
+        status:
+          type: string
+        operation_count:
+          type: integer
+        created_by:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    
+    TransformSetDetail:
+      allOf:
+        - $ref: '#/components/schemas/TransformSet'
+        - type: object
+          properties:
+            operations:
+              type: array
+              items:
+                $ref: '#/components/schemas/TransformOperation'
+    
+    CreateOperationRequest:
+      type: object
+      required:
+        - op_type
+      properties:
+        op_type:
+          type: string
+          enum:
+            - RENAME_COLUMN
+            - REORDER_COLUMNS
+            - TRIM
+            - SPLIT_COLUMN
+            - MERGE_COLUMNS
+            - SWAP_VALUES
+            - SHIFT_COLUMNS
+            - EXTRACT_PATTERN
+        scope:
+          type: string
+          enum: [DATASET, FILTERED, ROWS]
+          default: DATASET
+        row_filter:
+          type: object
+        row_selector:
+          type: object
+        input_columns:
+          type: array
+          items:
+            type: string
+        output_columns:
+          type: array
+          items:
+            type: string
+        parameters:
+          type: object
+    
+    TransformOperation:
+      type: object
+      properties:
+        operation_id:
+          type: string
+          format: uuid
+        transform_set_id:
+          type: string
+          format: uuid
+        step_order:
+          type: integer
+        op_type:
+          type: string
+        scope:
+          type: string
+        row_filter:
+          type: object
+        row_selector:
+          type: object
+        input_columns:
+          type: array
+          items:
+            type: string
+        output_columns:
+          type: array
+          items:
+            type: string
+        parameters:
+          type: object
+        preview_sample:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+    
+    PreviewResponse:
+      type: object
+      properties:
+        transform_set_id:
+          type: string
+          format: uuid
+        parent_version_id:
+          type: string
+          format: uuid
+        sample_size:
+          type: integer
+        sample_strategy:
+          type: string
+        operations_count:
+          type: integer
+        execution_time_ms:
+          type: integer
+        before:
+          type: object
+        after:
+          type: object
+        schema_changes:
+          type: object
+        statistics:
+          type: object
+        warnings:
+          type: array
+          items:
+            type: object
+        errors:
+          type: array
+          items:
+            type: object
+    
+    # ==================== JOBS ====================
+    JobResponse:
+      type: object
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        job_type:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, IN_PROGRESS, COMPLETED, FAILED, CANCELLED]
+        created_at:
+          type: string
+          format: date-time
+        estimated_completion:
+          type: string
+          format: date-time
+        poll_url:
+          type: string
+    
+    JobStatus:
+      type: object
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        job_type:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, IN_PROGRESS, COMPLETED, FAILED, CANCELLED]
+        progress_percent:
+          type: number
+          minimum: 0
+          maximum: 100
+        message:
+          type: string
+        details:
+          type: object
+        result:
+          type: object
+        error:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        failed_at:
+          type: string
+          format: date-time
+        duration_seconds:
+          type: integer
+        queue_position:
+          type: integer
+    
+    # ==================== ROWS ====================
+    RowsResponse:
+      type: object
+      properties:
+        version_id:
+          type: string
+          format: uuid
+        total_rows:
+          type: integer
+          format: int64
+        offset:
+          type: integer
+        limit:
+          type: integer
+        returned:
+          type: integer
+        rows:
+          type: array
+          items:
+            type: object
+            properties:
+              row_number:
+                type: integer
+              row_id:
+                type: string
+                format: uuid
+              data:
+                type: object
+              row_status:
+                type: string
+                enum: [OK, QUARANTINED, NEEDS_REVIEW]
+              row_notes:
+                type: string
+    
+    RowAnomaly:
+      type: object
+      properties:
+        anomaly_id:
+          type: string
+          format: uuid
+        version_id:
+          type: string
+          format: uuid
+        anomaly_type:
+          type: string
+          enum: [SHIFTED_COLUMNS, DELIMITER_BREAK, MIXED_FIELD, DUPLICATE_KEY, PATTERN_MISMATCH, OTHER]
+        severity:
+          type: string
+          enum: [LOW, MEDIUM, HIGH]
+        detected_by:
+          type: string
+          enum: [SYSTEM, USER]
+        description:
+          type: string
+        affected_rows:
+          type: array
+          items:
+            type: integer
+        affected_row_count:
+          type: integer
+        evidence:
+          type: object
+        suggested_fix:
+          type: object
+        status:
+          type: string
+          enum: [OPEN, IN_REVIEW, RESOLVED, IGNORED]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    
+    # ==================== READINESS ====================
+    ReadinessCheckResults:
+      type: object
+      properties:
+        version_id:
+          type: string
+          format: uuid
+        overall_status:
+          type: string
+          enum: [PASS, FAIL, WARN]
+        total_checks:
+          type: integer
+        passed:
+          type: integer
+        failed:
+          type: integer
+        warnings:
+          type: integer
+        evaluated_at:
+          type: string
+          format: date-time
+        checks:
+          type: array
+          items:
+            type: object
+            properties:
+              check_id:
+                type: string
+                format: uuid
+              check_code:
+                type: string
+              check_name:
+                type: string
+              status:
+                type: string
+                enum: [PASS, FAIL, WARN]
+              message:
+                type: string
+              details:
+                type: object
+    
+    # ==================== TEMPLATES ====================
+    TransformTemplate:
+      type: object
+      properties:
+        template_id:
+          type: string
+          format: uuid
+        project_id:
+          type: string
+          format: uuid
+        dataset_code:
+          type: string
+        template_name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, DEPRECATED]
+        is_mandatory:
+          type: boolean
+        operation_count:
+          type: integer
+        times_applied:
+          type: integer
+        decision_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        created_by:
+          type: string
+          format: uuid
+    
+    TransformTemplateDetail:
+      allOf:
+        - $ref: '#/components/schemas/TransformTemplate'
+        - type: object
+          properties:
+            operations:
+              type: array
+              items:
+                type: object
