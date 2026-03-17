@@ -1,0 +1,44 @@
+namespace: dataforge-dev
+
+api:
+  replicaCount: 1
+  image:
+    repository: dataforge-api
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 8000
+  containerPort: 8000
+
+worker:
+  replicaCount: 1
+  image:
+    repository: dataforge-worker
+    tag: latest
+    pullPolicy: IfNotPresent
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: dataforge-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+  containerPort: 80
+
+postgres:
+  enabled: true
+  image:
+    repository: postgres
+    tag: "16"
+  service:
+    port: 5432
+
+redis:
+  enabled: true
+
+minio:
+  enabled: true

@@ -1,0 +1,10 @@
+namespace: dataforge-prod
+
+api:
+  replicaCount: 3
+
+worker:
+  replicaCount: 3
+
+frontend:
+  replicaCount: 2
