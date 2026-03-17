@@ -18,10 +18,10 @@ images:
 
 replicas:
   - name: dataforge-api
-    count: 1
+    count: 2
 
   - name: dataforge-worker
-    count: 1
+    count: 2
 
   - name: dataforge-frontend
-    count: 1
+    count: 2
